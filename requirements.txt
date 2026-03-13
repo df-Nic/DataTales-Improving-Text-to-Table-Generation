@@ -1,0 +1,7 @@
+httpx>=0.27,<1.0
+python-dotenv>=1.0,<2.0
+PyYAML>=6.0,<7.0
+rouge-score>=0.1.2,<1.0
+sacrebleu>=2.4,<3.0
+stanza>=1.8,<2.0
+tqdm>=4.66,<5.0
