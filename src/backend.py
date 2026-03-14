@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import random
 import time
 from typing import Any
 
@@ -37,12 +38,86 @@ class OpenRouterBackend(BaseBackend):
         api_key: str | None = None,
         timeout: float = 60.0,
         max_retries: int = 3,
+        backoff_enabled: bool = True,
+        backoff_base_delay: float = 1.0,
+        backoff_max_delay: float = 60.0,
+        backoff_jitter: float = 1.0,
     ) -> None:
         self.api_key = api_key or os.getenv("OPENROUTER_API_KEY")
         self.timeout = timeout
         self.max_retries = max_retries
+        self.backoff_enabled = backoff_enabled
+        self.backoff_base_delay = backoff_base_delay
+        self.backoff_max_delay = backoff_max_delay
+        self.backoff_jitter = backoff_jitter
         if not self.api_key:
             raise ValueError("OPENROUTER_API_KEY is not set.")
+
+    def _request_with_backoff(
+        self,
+        headers: dict[str, str],
+        payload: dict[str, Any],
+    ) -> httpx.Response:
+        """Send a POST request to OpenRouter, retrying with configurable backoff."""
+
+        _RETRYABLE_STATUS_CODES = {408, 429, 500, 502, 503, 504}
+        last_exc: Exception | None = None
+
+        with httpx.Client(timeout=self.timeout) as client:
+            for attempt in range(1, self.max_retries + 1):
+                try:
+                    response = client.post(self.api_url, headers=headers, json=payload)
+                    response.raise_for_status()
+                    return response
+                except (httpx.HTTPError, ValueError) as exc:
+                    last_exc = exc
+                    status_code = getattr(getattr(exc, "response", None), "status_code", None)
+                    should_retry = status_code in _RETRYABLE_STATUS_CODES or isinstance(
+                        exc, httpx.TimeoutException
+                    )
+
+                    if status_code != 429:
+                        LOGGER.warning(
+                            "OpenRouter request failed on attempt %s/%s: %s",
+                            attempt,
+                            self.max_retries,
+                            exc,
+                        )
+
+                    if attempt == self.max_retries or not should_retry:
+                        break
+
+                    sleep_duration = self._compute_retry_delay(attempt, exc)
+                    LOGGER.info(
+                        "Rate-limited (429), retrying in %.1fs ..." if status_code == 429
+                        else "Retrying in %.1fs ...",
+                        sleep_duration,
+                    )
+                    time.sleep(sleep_duration)
+
+        raise last_exc  # type: ignore[misc]
+
+    def _compute_retry_delay(self, attempt: int, exc: Exception) -> float:
+        """Return the number of seconds to sleep before the next retry."""
+
+        if not self.backoff_enabled:
+            return 1.0
+
+        # Honour Retry-After header on 429 responses when available.
+        response = getattr(exc, "response", None)
+        if response is not None:
+            retry_after = response.headers.get("retry-after")
+            if retry_after is not None:
+                try:
+                    return max(float(retry_after), 0.0)
+                except (TypeError, ValueError):
+                    pass
+
+        delay = min(
+            self.backoff_base_delay * (2 ** (attempt - 1)),
+            self.backoff_max_delay,
+        )
+        return delay + random.uniform(0, self.backoff_jitter)
 
     def generate(self, messages: list[dict[str, Any]], config: RunConfig) -> ModelOutput:
         """Send a non-streaming chat completion request to OpenRouter."""
@@ -58,56 +133,38 @@ class OpenRouterBackend(BaseBackend):
             "max_tokens": config.max_tokens,
         }
 
-        last_error = "Unknown error"
         start_time = time.perf_counter()
-        with httpx.Client(timeout=self.timeout) as client:
-            for attempt in range(1, self.max_retries + 1):
+        try:
+            response = self._request_with_backoff(headers, payload)
+            data = response.json()
+            latency = time.perf_counter() - start_time
+            text = _extract_content(data)
+            usage = data.get("usage") or {}
+            return ModelOutput(
+                text=text,
+                model_name=str(data.get("model") or config.model),
+                backend_name=self.backend_name,
+                latency_sec=latency,
+                usage=usage,
+            )
+        except (httpx.HTTPError, ValueError) as exc:
+            resp = getattr(exc, "response", None)
+            resp_text = None
+            if resp is not None:
                 try:
-                    response = client.post(self.api_url, headers=headers, json=payload)
-                    response.raise_for_status()
-                    data = response.json()
-                    latency = time.perf_counter() - start_time
-                    text = _extract_content(data)
-                    usage = data.get("usage") or {}
-                    return ModelOutput(
-                        text=text,
-                        model_name=str(data.get("model") or config.model),
-                        backend_name=self.backend_name,
-                        latency_sec=latency,
-                        usage=usage,
-                    )
-                except (httpx.HTTPError, ValueError) as exc:
-                    response = getattr(exc, "response", None)
-                    response_text = None
-                    if response is not None:
-                        try:
-                            response_text = response.text
-                        except Exception:
-                            response_text = None
-                    last_error = str(exc) if not response_text else f"{exc}\nResponse body: {response_text}"
-                    status_code = getattr(getattr(exc, "response", None), "status_code", None)
-                    should_retry = status_code in {408, 429, 500, 502, 503, 504} or isinstance(
-                        exc, httpx.TimeoutException
-                    )
-                    LOGGER.warning(
-                        "OpenRouter request failed on attempt %s/%s: %s",
-                        attempt,
-                        self.max_retries,
-                        exc,
-                    )
-                    if attempt == self.max_retries or not should_retry:
-                        break
-                    time.sleep(2 ** (attempt - 1))
-
-        latency = time.perf_counter() - start_time
-        return ModelOutput(
-            text="",
-            model_name=config.model,
-            backend_name=self.backend_name,
-            latency_sec=latency,
-            usage={},
-            error=last_error,
-        )
+                    resp_text = resp.text
+                except Exception:
+                    resp_text = None
+            error_msg = str(exc) if not resp_text else f"{exc}\nResponse body: {resp_text}"
+            latency = time.perf_counter() - start_time
+            return ModelOutput(
+                text="",
+                model_name=config.model,
+                backend_name=self.backend_name,
+                latency_sec=latency,
+                usage={},
+                error=error_msg,
+            )
 
 
 def get_backend(config: RunConfig) -> BaseBackend:
