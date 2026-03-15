@@ -84,11 +84,10 @@ def run_generation(
             error=model_output.error,
             source_path=example.source_path,
         )
-        append_jsonl(predictions_path, prediction.to_dict())
-
         if model_output.error:
             failure_count += 1
         else:
+            append_jsonl(predictions_path, prediction.to_dict())
             success_count += 1
 
     wall_time = time.perf_counter() - started_at

@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import random
 import time
+from dotenv import load_dotenv
 from typing import Any
 
 import httpx
@@ -12,7 +13,7 @@ import httpx
 from .schemas import ModelOutput, RunConfig
 from .utils import get_logger
 
-
+load_dotenv()
 LOGGER = get_logger("backend")
 
 
