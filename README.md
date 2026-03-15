@@ -104,7 +104,7 @@ The default config uses:
 - prompt: `baseline_zero_shot`
 - linearizer: `raw`
 
-The default model is a free OpenRouter model, so runs are subject to OpenRouter free-tier request limits.
+The default model is a free OpenRouter model, so runs are subject to OpenRouter free-tier request limits. Requests that hit a rate limit (HTTP 429) are automatically retried with exponential backoff and jitter. Backoff is enabled by default and can be tuned or disabled by passing parameters to `OpenRouterBackend` (e.g. `backoff_enabled=False` if your plan has generous rate limits).
 
 Why this is the default baseline model:
 
