@@ -1,0 +1,24 @@
+dataset_root: external/DataTales
+report_filename: reports.tsv
+historical_span: 1day
+split: validate
+max_examples: 10
+prepared_dataset_path: outputs/prepared_datasets/datatales
+
+backend: openrouter
+model: google/gemma-3-27b-it:free
+prompt_name: baseline_zero_shot
+linearizer_name: raw
+
+temperature: 0.1
+max_tokens: 220
+timeout: 60
+seed: 42
+
+output_root: outputs/runs
+evaluate_after_run: true
+
+judge_model:
+few_shot_k: 0
+use_rag: false
+notes: ""
