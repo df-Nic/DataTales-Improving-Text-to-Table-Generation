@@ -5,10 +5,13 @@ from __future__ import annotations
 import time
 from pathlib import Path
 from typing import Any
+from datetime import datetime, timedelta
 
 from .backend import BaseBackend, get_backend
 from .dataset import load_examples
 from .evaluate import evaluate_saved_predictions
+from .linearize import linearize_news
+from .news_retriver import build_query, fetch_news, retrieve_news_content
 from .linearize import get_linearizer
 from .prompts import get_prompt_builder
 from .schemas import Prediction, RunConfig
@@ -32,6 +35,7 @@ except ImportError:  # pragma: no cover - fallback only if tqdm is absent.
 
 LOGGER = get_logger("pipeline")
 
+SPAN_TO_DAYS = {"1day": 1, "1week": 7, "1month": 30, "1year": 365, "2year": 730}
 
 def run_generation(
     config: RunConfig,
@@ -41,11 +45,35 @@ def run_generation(
 
     if config.few_shot_k:
         LOGGER.warning("few_shot_k=%s is configured but not implemented in this baseline.", config.few_shot_k)
-    if config.use_rag:
-        LOGGER.warning("use_rag=true is configured but not implemented in this baseline.")
 
     seed_everything(config.seed)
     examples = load_examples(config)
+
+    # Prep the news content for each loaded example
+    for example in examples:
+        asset_names = set()
+        for item in example.table:
+            asset_names.add(item["Product Name"])
+        asset_names = list(asset_names)
+
+        date_str = example.metadata["date"]
+        date_obj = datetime.strptime(date_str, "%Y-%m-%d")
+        span_str = example.metadata["historical_span"]
+        start_date = (date_obj - timedelta(days=SPAN_TO_DAYS[span_str])).strftime("%Y-%m-%d")
+        end_date = date_obj.strftime("%Y-%m-%d")
+
+        # Build our query for the web search
+        query = build_query(asset_names, start_date, end_date)
+
+        # Fetch the news content
+        news_contents = fetch_news(query)
+        if (len(news_contents) == 0):
+            example.extra_context["events"] = "No news context available."
+        else:
+            news_summarised = retrieve_news_content(news_contents, config)
+            linearized_news = linearize_news(news_summarised)
+            example.extra_context["events"] = linearized_news
+
     backend = backend or get_backend(config)
     linearizer = get_linearizer(config.linearizer_name)
     prompt_builder = get_prompt_builder(config.prompt_name)

@@ -216,3 +216,11 @@ def dedupe_preserve_order(items: list[str]) -> list[str]:
             seen.add(item)
             deduped.append(item)
     return deduped
+
+
+def to_datetime_str(date_str: str) -> str:
+    """
+    Convert 'YYYY-MM-DD' to 'YYYY-MM-DDTHH:MM:SS'.
+    """
+    dt = datetime.strptime(date_str, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    return dt.strftime("%Y-%m-%dT%H:%M:%S")

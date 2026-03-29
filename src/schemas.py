@@ -93,15 +93,21 @@ class RunConfig:
     evaluate_after_run: bool = True
 
     judge_model: str | None = None
+    news_model: str | None = None
     few_shot_k: int = 0
     use_rag: bool = False
+    reinforcement: bool = False
+    min_reinforcement: int = 0
     notes: str = ""
 
     @classmethod
     def from_dict(cls, payload: dict[str, Any]) -> "RunConfig":
-        """Instantiate config from a plain mapping."""
-
-        return cls(**payload)
+        """Instantiate config from a plain mapping, ignoring unknown keys."""
+        import inspect
+        sig = inspect.signature(cls)
+        valid_keys = set(sig.parameters.keys())
+        filtered_payload = {k: v for k, v in payload.items() if k in valid_keys}
+        return cls(**filtered_payload)
 
     def to_dict(self) -> dict[str, Any]:
         """Return a JSON-serializable representation."""
