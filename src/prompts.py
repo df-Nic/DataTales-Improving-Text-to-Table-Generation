@@ -65,7 +65,7 @@ def build_rag_prompt(example: Example, linearized_table: str, config: RunConfig)
     - Highlight the most important supported movements, comparisons, and trends.
     - Use exact prices, changes, percentages, or volumes when they are clearly available.
     - Do not speculate beyond the provided data.
-    - Use the following news context to provide relevant narrative color and explanations for market movements.
+    - Use the following news context to provide relevant narrative color and explanations for possible market movements based on the market table & recent news.
     - Write one coherent paragraph in a professional market-recap style.
 
     Table:
