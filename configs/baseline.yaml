@@ -2,13 +2,13 @@ dataset_root: external/DataTales
 report_filename: reports.tsv
 historical_span: 1day
 split: validate
-max_examples: 5
+max_examples: 1
 prepared_dataset_path: outputs/prepared_datasets/datatales
 
 backend: openrouter
 model: google/gemma-3-27b-it
 news_model: nvidia/nemotron-3-super-120b-a12b:free
-prompt_name: rag
+prompt_name: baseline_zero_shot
 linearizer_name: raw
 
 temperature: 0.1
@@ -21,7 +21,7 @@ evaluate_after_run: true
 
 judge_model:
 few_shot_k: 1
-use_rag: true
+use_rag: false
 reinforcement: false
 min_reinforcement: 1
 notes: ""

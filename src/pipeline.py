@@ -50,29 +50,30 @@ def run_generation(
     examples = load_examples(config)
 
     # Prep the news content for each loaded example
-    for example in examples:
-        asset_names = set()
-        for item in example.table:
-            asset_names.add(item["Product Name"])
-        asset_names = list(asset_names)
+    if (config.use_rag):
+        for example in examples:
+            asset_names = set()
+            for item in example.table:
+                asset_names.add(item["Product Name"])
+            asset_names = list(asset_names)
 
-        date_str = example.metadata["date"]
-        date_obj = datetime.strptime(date_str, "%Y-%m-%d")
-        span_str = example.metadata["historical_span"]
-        start_date = (date_obj - timedelta(days=SPAN_TO_DAYS[span_str])).strftime("%Y-%m-%d")
-        end_date = date_obj.strftime("%Y-%m-%d")
+            date_str = example.metadata["date"]
+            date_obj = datetime.strptime(date_str, "%Y-%m-%d")
+            span_str = example.metadata["historical_span"]
+            start_date = (date_obj - timedelta(days=SPAN_TO_DAYS[span_str])).strftime("%Y-%m-%d")
+            end_date = date_obj.strftime("%Y-%m-%d")
 
-        # Build our query for the web search
-        query = build_query(asset_names, start_date, end_date)
+            # Build our query for the web search
+            query = build_query(asset_names, start_date, end_date)
 
-        # Fetch the news content
-        news_contents = fetch_news(query)
-        if (len(news_contents) == 0):
-            example.extra_context["events"] = "No news context available."
-        else:
-            news_summarised = retrieve_news_content(news_contents, config)
-            linearized_news = linearize_news(news_summarised)
-            example.extra_context["events"] = linearized_news
+            # Fetch the news content
+            news_contents = fetch_news(query)
+            if (len(news_contents) == 0):
+                example.extra_context["events"] = "No news context available."
+            else:
+                news_summarised = retrieve_news_content(news_contents, config)
+                linearized_news = linearize_news(news_summarised)
+                example.extra_context["events"] = linearized_news
 
     backend = backend or get_backend(config)
     linearizer = get_linearizer(config.linearizer_name)
