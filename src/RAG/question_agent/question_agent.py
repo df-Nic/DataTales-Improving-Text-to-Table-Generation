@@ -14,8 +14,8 @@ load_dotenv(env_path)
 
 class QuestionAgent:
     """
-    A single-pass LangChain tool-calling agent that analyses tabular
-    market data and returns 5 targeted search queries as structured JSON.
+    A model to figure our what questions or queries we need to
+    fetch relevant data for our financial analysis.
     """
 
     system_prompt = SystemMessage(
@@ -69,11 +69,11 @@ class QuestionAgent:
     def __init__(self):
 
         self.model = init_chat_model(
-            model="nvidia/nemotron-3-super-120b-a12b:free",
-            model_provider="openrouter",
-            temperature=0.1,
-            max_tokens=2048,
-            max_retries=3,
+            model = "nvidia/nemotron-3-super-120b-a12b:free",
+            model_provider = "openrouter",
+            temperature = 0.1,
+            max_tokens = 2048,
+            max_retries = 3,
             api_key = os.getenv("OPENROUTER_API_KEY"),
             base_url = os.getenv("OPENROUTER_BASE_URL")
         )
@@ -94,15 +94,15 @@ class QuestionAgent:
 
         # Format our query with the necessary data
         query = self.user_prompt.format(
-            market_type=market_type,
-            date=date,
-            historical_span=historical_span,
-            data_table=data_table,
+            market_type = market_type,
+            date = date,
+            historical_span = historical_span,
+            data_table = data_table,
         )
 
         result = self.question_agent.invoke({"messages": [query]})
 
-        # The response will have
+        # The response will have the query and the response which is the 2nd item/last in the list
         raw_response = result["messages"][-1].content
 
         cleaned_response = self.parse_response(raw_response)
