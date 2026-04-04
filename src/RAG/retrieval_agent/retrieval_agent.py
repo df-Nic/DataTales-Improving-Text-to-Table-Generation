@@ -91,12 +91,12 @@ class RetrievalAgent:
             response_format = DataRetrieved
         )
     
-    def get_information(self, query: list[dict]):
+    def get_information(self, queries: list[dict]):
 
         # Format our user query first
         fomatted_query = ""
-        for i in range(len(query)):
-            fomatted_query += f"{i+1}. {query[i]["query"]}\n"
+        for i in range(len(queries)):
+            fomatted_query += f"{i+1}. {queries[i]["query"]}\n"
         
         # Format our user prompt
         query = self.user_prompt.format(queries = fomatted_query)
@@ -105,10 +105,31 @@ class RetrievalAgent:
         result = self.research_agent.invoke({"messages": [query]})
 
         # Get the response
-        raw_response = result["messages"][-1].content
+        response = result["messages"][-1].content
 
-        return raw_response
+        # Convert our response into a linearised format
+        linearised_response = self.linearise_response(response)
 
+        return linearised_response
+
+    def linearise_response(self, response: DataRetrieved) -> str:
+        """
+        Linearises the response from the retrieval agent.
+        """
+
+        linearized_text = "Context:\n\n"
+    
+        for i, finding in enumerate(response.detailed_findings, 1):
+            linearized_text += f"Description: {finding.primary_findings}\n"
+            
+            # Join lists into clean, comma-separated or numbered strings
+            events_str = ", ".join(finding.key_events)
+            linearized_text += f"Key Events: {events_str}\n"
+            
+            entities_str = ", ".join(finding.key_entities)
+            linearized_text += f"Key Entities: {entities_str}\n"
+        
+        return linearized_text
 
 # Uncomment this to test the agent independently
 if __name__ == "__main__":
