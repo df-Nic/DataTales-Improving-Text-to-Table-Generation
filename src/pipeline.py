@@ -68,6 +68,7 @@ def run_generation(
             table = example.table
             
             try:
+                LOGGER.info(f"\n\nGenerating queries for {market} {date} {span}\n\n")
                 queries = question_agent.query(market, date, span, table)
                 
                 # Fallback if the QuestionAgent fails to return queries
@@ -75,9 +76,8 @@ def run_generation(
                     example.extra_context["context"] = "No context available."
                     continue
 
+                LOGGER.info(f"\n\nRetrieving information for {market} {date} {span}\n\n")
                 linearise_response = retrieval_agent.get_information(queries)
-
-                print(linearise_response)
                 
                 # Store the final text in the exact spot your previous code used
                 example.extra_context["context"] = linearise_response
@@ -87,79 +87,76 @@ def run_generation(
                 example.extra_context["context"] = "No context available."
 
 
-    # LOGGER.info(f"\n\nContext:\n\n {example.extra_context['context']}")
+    backend = backend or get_backend(config)
+    linearizer = get_linearizer(config.linearizer_name)
+    prompt_builder = get_prompt_builder(config.prompt_name)
 
+    run_dir = _build_run_dir(config)
+    predictions_path = run_dir / "predictions.jsonl"
+    if predictions_path.exists():
+        predictions_path.unlink()
 
-    # backend = backend or get_backend(config)
-    # linearizer = get_linearizer(config.linearizer_name)
-    # prompt_builder = get_prompt_builder(config.prompt_name)
+    started_at = time.perf_counter()
+    success_count = 0
+    failure_count = 0
+    total_latency = 0.0
 
-    # run_dir = _build_run_dir(config)
-    # predictions_path = run_dir / "predictions.jsonl"
-    # if predictions_path.exists():
-    #     predictions_path.unlink()
+    for example in tqdm(examples, desc="Generating reports", unit="example"):
+        rendered_input = linearizer(example)
+        messages = prompt_builder(example, rendered_input, config)
+        model_output = backend.generate(messages, config)
+        total_latency += model_output.latency_sec
 
-    # started_at = time.perf_counter()
-    # success_count = 0
-    # failure_count = 0
-    # total_latency = 0.0
+        parsed_output = parse_output(model_output.text)
+        prediction = Prediction(
+            example_id=example.example_id,
+            split=example.split,
+            model_name=model_output.model_name,
+            backend_name=model_output.backend_name,
+            prompt_name=config.prompt_name,
+            linearizer_name=config.linearizer_name,
+            rendered_input=rendered_input,
+            messages=messages,
+            raw_output=model_output.text,
+            parsed_output=parsed_output,
+            reference_report=example.reference_report,
+            latency_sec=model_output.latency_sec,
+            usage=model_output.usage,
+            error=model_output.error,
+            source_path=example.source_path,
+        )
+        if model_output.error:
+            failure_count += 1
+        else:
+            append_jsonl(predictions_path, prediction.to_dict())
+            success_count += 1
 
-    # for example in tqdm(examples, desc="Generating reports", unit="example"):
-    #     rendered_input = linearizer(example)
-    #     messages = prompt_builder(example, rendered_input, config)
-    #     model_output = backend.generate(messages, config)
-    #     total_latency += model_output.latency_sec
+    wall_time = time.perf_counter() - started_at
+    metadata = {
+        "timestamp": current_timestamp(),
+        "git_hash": get_git_commit_hash(Path.cwd()),
+        "config": config.to_dict(),
+        "dataset_root": config.dataset_root,
+        "dataset_split": config.split,
+        "num_examples": len(examples),
+        "model": config.model,
+        "backend": config.backend,
+        "prompt_name": config.prompt_name,
+        "linearizer_name": config.linearizer_name,
+        "runtime": {
+            "wall_time_sec": wall_time,
+            "average_model_latency_sec": (total_latency / len(examples)) if examples else 0.0,
+            "successful_examples": success_count,
+            "failed_examples": failure_count,
+        },
+    }
+    write_json(run_dir / "run_metadata.json", metadata)
 
-    #     parsed_output = parse_output(model_output.text)
-    #     prediction = Prediction(
-    #         example_id=example.example_id,
-    #         split=example.split,
-    #         model_name=model_output.model_name,
-    #         backend_name=model_output.backend_name,
-    #         prompt_name=config.prompt_name,
-    #         linearizer_name=config.linearizer_name,
-    #         rendered_input=rendered_input,
-    #         messages=messages,
-    #         raw_output=model_output.text,
-    #         parsed_output=parsed_output,
-    #         reference_report=example.reference_report,
-    #         latency_sec=model_output.latency_sec,
-    #         usage=model_output.usage,
-    #         error=model_output.error,
-    #         source_path=example.source_path,
-    #     )
-    #     if model_output.error:
-    #         failure_count += 1
-    #     else:
-    #         append_jsonl(predictions_path, prediction.to_dict())
-    #         success_count += 1
+    if config.evaluate_after_run:
+        evaluate_saved_predictions(predictions_path, config=config, output_dir=run_dir, backend=backend)
 
-    # wall_time = time.perf_counter() - started_at
-    # metadata = {
-    #     "timestamp": current_timestamp(),
-    #     "git_hash": get_git_commit_hash(Path.cwd()),
-    #     "config": config.to_dict(),
-    #     "dataset_root": config.dataset_root,
-    #     "dataset_split": config.split,
-    #     "num_examples": len(examples),
-    #     "model": config.model,
-    #     "backend": config.backend,
-    #     "prompt_name": config.prompt_name,
-    #     "linearizer_name": config.linearizer_name,
-    #     "runtime": {
-    #         "wall_time_sec": wall_time,
-    #         "average_model_latency_sec": (total_latency / len(examples)) if examples else 0.0,
-    #         "successful_examples": success_count,
-    #         "failed_examples": failure_count,
-    #     },
-    # }
-    # write_json(run_dir / "run_metadata.json", metadata)
-
-    # if config.evaluate_after_run:
-    #     evaluate_saved_predictions(predictions_path, config=config, output_dir=run_dir, backend=backend)
-
-    # LOGGER.info("Run artifacts saved to %s", run_dir)
-    # return run_dir
+    LOGGER.info("Run artifacts saved to %s", run_dir)
+    return run_dir
 
 
 def parse_output(raw_output: str) -> dict[str, Any]:
