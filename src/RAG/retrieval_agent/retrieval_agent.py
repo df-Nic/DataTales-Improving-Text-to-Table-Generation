@@ -1,12 +1,18 @@
+import sys
+import os
+from pathlib import Path
+
+# Add the project root to sys.path to allow absolute imports from 'src'
+sys.path.append(str(Path(__file__).resolve().parent.parent.parent.parent))
+
 from dotenv import load_dotenv
 from langchain.agents import create_agent
 from langchain.chat_models import init_chat_model
 from langchain_core.messages import SystemMessage
 from langchain_core.prompts import HumanMessagePromptTemplate
-import os
 from pydantic import BaseModel, Field
-from pathlib import Path
-from src.RAG.web_search import web_search
+from src.RAG.tools.web_search import web_search
+from src.RAG.tools.macro_data import get_macro_data
 
 # Get the path to the .env file
 env_path = Path(__file__).resolve().parent.parent.parent / '.env'
@@ -28,6 +34,10 @@ class QueryFindings(BaseModel):
     key_entities: list[str] = Field(
         description = "Named Entity Recognition (NER): A list of key entities involved, such as specific people (e.g., 'Jerome Powell'), organizations ('OPEC', 'Federal Reserve'), or economic metrics ('CPI', 'DXY')."
     )
+    tools_used: list[str] = Field(
+        description = "List of tools used to retrieve the information."
+    )
+
 
 # This is for the final output of the agent
 class DataRetrieved(BaseModel):
@@ -48,6 +58,8 @@ class RetrievalAgent:
         
         Focus strictly on the facts: what happened, what data was released, or what geopolitical event occurred on the specified dates.
         Synthesize your findings into a clean, professional report.
+        For your report you must ONLY use standard ASCII characters. 
+        Do NOT use special unicode characters, smart quotes, en-dashes, em-dashes, or non-breaking hyphens. Use standard keyboard characters only.
         """
     )
 
@@ -72,7 +84,7 @@ class RetrievalAgent:
 
         self.research_agent = create_agent(
             model = self.model,
-            tools = [web_search],
+            tools = [get_macro_data, web_search],
             system_prompt = self.system_prompt,
             debug = False, # Set to True to see what the model is doing on run time
             name = "RetrievalAgent",
@@ -99,16 +111,20 @@ class RetrievalAgent:
 
 
 # Uncomment this to test the agent independently
-# if __name__ == "__main__":
-#     researcher = RetrievalAgent()
+if __name__ == "__main__":
+    researcher = RetrievalAgent()
     
-#     sample_queries = [
-#         {
-#             "query": "FOMC meeting minutes 'June 2021' inflation forecast DXY impact", 
-#             "reasoning": "Looking for specific Federal Reserve hawkish shifts that caused the Dollar Index to spike."
-#         }
-#     ]
+    sample_queries = [
+        {
+            "query": "S&P 500 massive drop 'September 13 2022' CPI inflation data release", 
+            "reasoning": "Investigating the severe market selloff to see if it was triggered by a hotter-than-expected inflation print."
+        },
+        {
+            "query": "Federal Reserve FOMC meeting 'September 21 2022' rate hike DXY impact", 
+            "reasoning": "Checking the exact size of the interest rate hike and Jerome Powell's commentary that caused the US Dollar Index to spike."
+        }
+    ]
     
-#     report = researcher.get_information(sample_queries)
-#     print("\n--- FINDINGS ---\n")
-#     print(report)
+    report = researcher.get_information(sample_queries)
+    print("\n--- FINDINGS ---\n")
+    print(report)

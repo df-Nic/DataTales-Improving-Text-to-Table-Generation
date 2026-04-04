@@ -8,8 +8,8 @@ import os
 def web_search(query: str) -> str:
     """
     Useful for searching the web for historical financial news, macroeconomic data, 
-    and geopolitical events. Input should be a specific search query.
+    and geopolitical events. Input should be a specific search query. 
+    Use this ONLY as a last resort to find news, narrative context, or if your primary tools fail.
     """
-    # Initializes the wrapper (automatically grabs SERPAPI_API_KEY from .env)
     search = SerpAPIWrapper(serpapi_api_key=os.getenv("SERPAPI_API_KEY"))
     return search.run(query)
