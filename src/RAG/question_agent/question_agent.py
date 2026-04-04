@@ -4,6 +4,7 @@ from langchain.agents import create_agent
 from langchain.chat_models import init_chat_model
 from langchain_core.messages import SystemMessage
 from langchain_core.prompts import HumanMessagePromptTemplate
+from src.RAG.utils.utils import linearise_table
 from pathlib import Path
 import os
 
@@ -58,7 +59,7 @@ class QuestionAgent:
 
         Task:
         Review the provided market data table below. Based only on the data provided for this exact 
-        timeframe, the date is in YYYY-MM-DD format. Identify the major movements and generate 5 targeted search queries to investigate
+        timeframe, the date is in YYYY-MM-DD format. Identify the major movements and generate 1 targeted search queries to investigate
         what caused them.
 
         Linearised Data Table:
@@ -86,18 +87,20 @@ class QuestionAgent:
             name = "QuestionAgent"
         )
 
-    def query(self, market_type: str, date: str, historical_span: str, data_table: str):
+    def query(self, market_type: str, date: str, historical_span: str, data_table: list) -> list[dict]:
         """
         Runs the agent against the supplied market snapshot and returns
         5 queries as a list of dicts with 'query' and 'reasoning' keys.
         """
+
+        linearised_data_table = linearise_table(data_table)
 
         # Format our query with the necessary data
         query = self.user_prompt.format(
             market_type = market_type,
             date = date,
             historical_span = historical_span,
-            data_table = data_table,
+            data_table = linearised_data_table,
         )
 
         result = self.question_agent.invoke({"messages": [query]})

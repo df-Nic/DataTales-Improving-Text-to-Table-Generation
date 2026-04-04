@@ -21,7 +21,7 @@ evaluate_after_run: true
 
 judge_model:
 few_shot_k: 1
-use_rag: false
+use_rag: true
 reinforcement: false
 min_reinforcement: 1
 notes: ""

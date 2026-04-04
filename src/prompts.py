@@ -71,8 +71,7 @@ def build_rag_prompt(example: Example, linearized_table: str, config: RunConfig)
     Table:
     {linearized_table}
 
-    Recent News Context:
-    {example.extra_context["events"]}
+    {example.extra_context["context"]}
     """
 
     return [
