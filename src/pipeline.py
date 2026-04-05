@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import random
 import time
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 from datetime import datetime, timedelta
@@ -33,7 +35,7 @@ from src.RAG.retrieval_agent.retrieval_agent import RetrievalAgent
 try:
     from tqdm import tqdm
 except ImportError:  # pragma: no cover - fallback only if tqdm is absent.
-    def tqdm(iterable, **_: Any):  # type: ignore[misc]
+    def tqdm(iterable, _: Any):  # type: ignore[misc]
         return iterable
 
 
@@ -47,14 +49,11 @@ def run_generation(
 ) -> Path:
     """Run end-to-end generation and optionally evaluate saved predictions."""
 
-    if config.few_shot_k:
-        LOGGER.warning("few_shot_k=%s is configured but not implemented in this baseline.", config.few_shot_k)
 
     seed_everything(config.seed)
     examples = load_examples(config)
 
-    # Prep the news content for each loaded example
-    if (config.use_rag):
+    if config.use_rag:
 
         question_agent = QuestionAgent()
         retrieval_agent = RetrievalAgent()
@@ -71,7 +70,6 @@ def run_generation(
                 LOGGER.info(f"\n\nGenerating queries for {market} {date} {span}\n\n")
                 queries = question_agent.query(market, date, span, table)
                 
-                # Fallback if the QuestionAgent fails to return queries
                 if not queries or len(queries) == 0:
                     example.extra_context["context"] = "No context available."
                     continue
@@ -79,14 +77,14 @@ def run_generation(
                 LOGGER.info(f"\n\nRetrieving information for {market} {date} {span}\n\n")
                 linearise_response = retrieval_agent.get_information(queries)
                 
-                # Store the final text in the exact spot your previous code used
                 example.extra_context["context"] = linearise_response
 
             except Exception as e:
                 print(f"Error processing this example: {str(e)}")
                 example.extra_context["context"] = "No context available."
 
-
+    if config.few_shot_k:
+        _assign_few_shot_examples(examples, config, linearizer=get_linearizer(config.linearizer_name))
     backend = backend or get_backend(config)
     linearizer = get_linearizer(config.linearizer_name)
     prompt_builder = get_prompt_builder(config.prompt_name)
@@ -175,3 +173,64 @@ def _build_run_dir(config: RunConfig) -> Path:
     run_dir = Path(config.output_root) / f"{timestamp}_{config.split}_{model_slug}"
     ensure_dir(run_dir)
     return run_dir
+
+
+def _assign_few_shot_examples(
+    examples: list,
+    config: RunConfig,
+    linearizer,
+) -> None:
+    """Load train examples and attach k few-shot examples to each example's extra_context.
+
+    Selection strategy: prefer same-market examples from train, fall back to
+    random train examples if there are not enough same-market ones.
+    The current example is never selected as its own shot.
+    """
+
+    train_config = replace(config, split="train", max_examples=None)
+    try:
+        train_examples = load_examples(train_config)
+    except Exception as exc:
+        LOGGER.warning("Could not load train examples for few-shot selection: %s", exc)
+        return
+
+    rng = random.Random(config.seed)
+
+    by_market: dict[str, list] = {}
+    for ex in train_examples:
+        market = ex.metadata.get("market", "")
+        by_market.setdefault(market, []).append(ex)
+
+    example_ids = {ex.example_id for ex in examples}
+
+    for example in examples:
+        market = example.metadata.get("market", "")
+        same_market = [
+            ex for ex in by_market.get(market, [])
+            if ex.example_id != example.example_id and ex.example_id not in example_ids
+        ]
+        other = [
+            ex for ex in train_examples
+            if ex.example_id != example.example_id
+            and ex.example_id not in example_ids
+            and ex.metadata.get("market", "") != market
+        ]
+
+        pool = same_market + other
+        k = min(config.few_shot_k, len(pool))
+        selected = rng.sample(pool[:len(same_market)] if len(same_market) >= k else pool, k)
+
+        example.extra_context["few_shot_examples"] = [
+            {
+                "linearized_table": linearizer(shot),
+                "reference_report": shot.reference_report,
+                "market": shot.metadata.get("market", ""),
+            }
+            for shot in selected
+        ]
+        LOGGER.debug(
+            "Assigned %d few-shot examples to %s (same-market: %d)",
+            len(selected),
+            example.example_id,
+            sum(1 for s in selected if s.metadata.get("market") == market),
+        )
