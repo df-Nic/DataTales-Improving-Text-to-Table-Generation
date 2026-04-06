@@ -15,6 +15,12 @@ from src.RAG.tools.web_search import web_search
 from src.RAG.tools.macro_data import get_macro_data
 from src.RAG.utils.utils import linearise_response
 
+from src.utils import (
+    get_logger,
+)
+
+LOGGER = get_logger("QuestionAgent")
+
 # Get the path to the .env file
 env_path = Path(__file__).resolve().parent.parent.parent / '.env'
 # Load in our enviornment file containing all the keys
@@ -59,9 +65,9 @@ class RetrievalAgent:
 
         self.research_agent = create_agent(
             model = self.model,
-            tools = [get_macro_data],
+            tools = [get_macro_data, web_search],
             system_prompt = self.system_prompt,
-            debug = False, # Set to True to see what the model is doing on run time
+            debug = True, # Set to True to see what the model is doing on run time
             name = "RetrievalAgent",
             response_format = DataRetrieved
         )
@@ -80,7 +86,7 @@ class RetrievalAgent:
         result = self.research_agent.invoke({"messages": [query]})
 
         # Get the response
-        response = result["messages"][-1].content
+        response = result["structured_response"]
 
         # Convert our response into a linearised format
         linearised_response = linearise_response(response)

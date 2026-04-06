@@ -59,7 +59,7 @@ class QuestionAgent:
 
         Task:
         Review the provided market data table below. Based only on the data provided for this exact 
-        timeframe, the date is in YYYY-MM-DD format. Identify the major movements and generate 1 targeted search queries to investigate
+        timeframe, the date is in YYYY-MM-DD format. Identify the major movements and generate 5 targeted search queries to investigate
         what caused them.
 
         Linearised Data Table:

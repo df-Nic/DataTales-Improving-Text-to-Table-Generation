@@ -8,7 +8,7 @@ prepared_dataset_path: outputs/prepared_datasets/datatales
 backend: openrouter
 model: google/gemma-3-27b-it
 news_model: nvidia/nemotron-3-super-120b-a12b:free
-prompt_name: baseline_zero_shot
+prompt_name: rag
 linearizer_name: raw
 
 temperature: 0.1

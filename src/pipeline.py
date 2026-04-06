@@ -70,14 +70,17 @@ def run_generation(
             try:
                 LOGGER.info(f"\n\nGenerating queries for {market} {date} {span}\n\n")
                 queries = question_agent.query(market, date, span, table)
+                LOGGER.info(f"\n\nQueries for {market} {date} {span}\n\n")
+                LOGGER.info(queries)
                 
                 # Fallback if the QuestionAgent fails to return queries
                 if not queries or len(queries) == 0:
                     example.extra_context["context"] = "No context available."
                     continue
 
-                LOGGER.info(f"\n\nRetrieving information for {market} {date} {span}\n\n")
                 linearise_response = retrieval_agent.get_information(queries)
+                LOGGER.info(f"\n\nLinearised response for {market} {date} {span}\n\n")
+                LOGGER.info(linearise_response)
                 
                 # Store the final text in the exact spot your previous code used
                 example.extra_context["context"] = linearise_response
