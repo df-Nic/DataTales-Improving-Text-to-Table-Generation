@@ -70,13 +70,13 @@ class QuestionAgent:
     def __init__(self):
 
         self.model = init_chat_model(
-            model = "nvidia/nemotron-3-super-120b-a12b:free",
-            model_provider = "openrouter",
+            model = "openai/gpt-oss-120b:free",
+            model_provider = "openai",
             temperature = 0.1,
             max_tokens = 2048,
             max_retries = 3,
             api_key = os.getenv("OPENROUTER_API_KEY"),
-            base_url = os.getenv("OPENROUTER_BASE_URL")
+            base_url = "https://openrouter.ai/api/v1"
         )
 
         self.question_agent = create_agent(

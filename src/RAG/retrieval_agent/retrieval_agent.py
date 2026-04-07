@@ -54,20 +54,20 @@ class RetrievalAgent:
     def __init__(self):
 
         self.model = init_chat_model(
-            model = "nvidia/nemotron-3-super-120b-a12b:free",
-            model_provider = "openrouter",
+            model = "openai/gpt-oss-120b:free",
+            model_provider = "openai",
             temperature = 0,
             max_tokens = 4096,
             max_retries = 1,
             api_key = os.getenv("OPENROUTER_API_KEY"),
-            base_url = os.getenv("OPENROUTER_BASE_URL")
+            base_url = "https://openrouter.ai/api/v1"
         )
 
         self.research_agent = create_agent(
             model = self.model,
             tools = [get_macro_data, web_search],
             system_prompt = self.system_prompt,
-            debug = True, # Set to True to see what the model is doing on run time
+            debug = False, # Set to True to see what the model is doing on run time
             name = "RetrievalAgent",
             response_format = DataRetrieved
         )
