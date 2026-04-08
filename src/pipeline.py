@@ -31,6 +31,7 @@ from .utils import (
 # Agents for RAG
 from src.RAG.question_agent.question_agent import QuestionAgent
 from src.RAG.retrieval_agent.retrieval_agent import RetrievalAgent
+from src.RAG.evaluator_agent.evaluator_agent import EvaluatorAgent
 
 try:
     from tqdm import tqdm
@@ -53,29 +54,30 @@ def run_generation(
     seed_everything(config.seed)
     examples = load_examples(config)
 
-    if config.use_rag:
+    question_agent = QuestionAgent()
+    retrieval_agent = RetrievalAgent()
+    evaluator_agent = EvaluatorAgent()
 
-        question_agent = QuestionAgent()
-        retrieval_agent = RetrievalAgent()
-    
+    if config.use_rag:
         for example in examples:
-            
             metadata = example.metadata
             market = metadata["market"]
             date  = metadata["date"]
             span = metadata["historical_span"]
             table = example.table
-            
+            example.extra_context["feedback"] = []
             try:
                 LOGGER.info(f"\n\nGenerating queries for {market} {date} {span}\n\n")
                 queries = question_agent.query(market, date, span, table)
+                example.extra_context["queries"] = queries
                 LOGGER.info(f"\n\nQueries for {market} {date} {span}\n\n")
                 LOGGER.info(queries)
                 
                 if not queries or len(queries) == 0:
                     example.extra_context["context"] = "No context available."
                     continue
-
+                
+                LOGGER.info(f"\n\nRetrieving information for {market} {date} {span}\n\n")
                 linearise_response = retrieval_agent.get_information(queries)
                 LOGGER.info(f"\n\nLinearised response for {market} {date} {span}\n\n")
                 LOGGER.info(linearise_response)
@@ -85,6 +87,8 @@ def run_generation(
             except Exception as e:
                 print(f"Error processing this example: {str(e)}")
                 example.extra_context["context"] = "No context available."
+    
+    LOGGER.info("Information extracted for all examples")
 
     if config.few_shot_k:
         _assign_few_shot_examples(examples, config, linearizer=get_linearizer(config.linearizer_name))
@@ -123,6 +127,9 @@ def run_generation(
                 linearizer_name=config.linearizer_name,
                 rendered_input=rendered_input,
                 messages=messages,
+                generated_queries=example.extra_context["queries"],
+                generated_context=example.extra_context["context"],
+                feedback=example.extra_context["feedback"],
                 raw_output=model_output.text,
                 parsed_output=parsed_output,
                 reference_report=example.reference_report,
@@ -132,9 +139,53 @@ def run_generation(
                 source_path=example.source_path,
             )
 
-            if (i != tries - 1):
-                # TODO: Reinforcement Learning
-                pass
+            # Iterative Refinement Logic
+            if (i != tries - 1) and config.use_rag:
+                LOGGER.info(f"Iteration {i+1} complete. Getting AI feedback for {example.example_id}...")
+                
+                # Evaluate the current report
+                feedback = evaluator_agent.evaluate(example.table, parsed_output["report_text"])
+                example.extra_context["feedback"].append(feedback)
+
+                LOGGER.info("Feedback received")
+                
+                if "NO FEEDBACK" not in feedback.upper():
+                    # Get past queries to avoid duplicates
+                    past_queries = example.extra_context.get("queries", [])
+                    
+                    # 3. Generate new queries based on feedback
+                    try:
+                        new_queries = question_agent.refine_queries(
+                            market_type=example.metadata["market"], 
+                            date=example.metadata["date"], 
+                            historical_span=example.metadata["historical_span"], 
+                            data_table=example.table,
+                            feedback=feedback,
+                            past_queries=past_queries
+                        )
+                        
+                        if new_queries:
+                            LOGGER.info(f"Generated new refinement queries.")
+                            LOGGER.info(new_queries)
+                            # Append the new queries to our tracking list
+                            example.extra_context["queries"].extend(new_queries)
+                            
+                            # Retrieve new context
+                            new_context = retrieval_agent.get_information(new_queries)
+                            
+                            # Append the new context to the existing context for the next loop
+                            existing_context = example.extra_context.get("context", "")
+                            example.extra_context["context"] = f"{existing_context}\n{new_context}"
+                            
+                            LOGGER.info(f"Context successfully updated for iteration {i+2}")
+                        else:
+                            LOGGER.info("No new queries generated. Proceeding to next iteration with existing context.")
+                    
+                    except Exception as e:
+                        LOGGER.error(f"Error during refinement: {str(e)}")
+                else:
+                    LOGGER.info("Report evaluated as optimal, ending reinforcement")
+                    break
 
         if model_output.error:
             failure_count += 1

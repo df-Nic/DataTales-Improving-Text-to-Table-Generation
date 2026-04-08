@@ -34,6 +34,7 @@ class RetrievalAgent:
         Focus strictly on the facts: what happened, what data was released, or what geopolitical event occurred on the specified dates.
         Synthesize your findings into a clean, professional report.
         For your report you must ONLY use standard ASCII characters. 
+        For dates do not use any delimiters just use a whitespace to separate the month, day and year. For example, instead of "September 13, 2022" use "September 13 2022".
         Do NOT use special unicode characters, smart quotes, en-dashes, em-dashes, or non-breaking hyphens. Use standard keyboard characters only.
         """
     )
@@ -96,10 +97,10 @@ class RetrievalAgent:
 #             "query": "S&P 500 massive drop 'September 13 2022' CPI inflation data release", 
 #             "reasoning": "Investigating the severe market selloff to see if it was triggered by a hotter-than-expected inflation print."
 #         },
-#         {
-#             "query": "Federal Reserve FOMC meeting 'September 21 2022' rate hike DXY impact", 
-#             "reasoning": "Checking the exact size of the interest rate hike and Jerome Powell's commentary that caused the US Dollar Index to spike."
-#         }
+#         # {
+#         #     "query": "Federal Reserve FOMC meeting 'September 21 2022' rate hike DXY impact", 
+#         #     "reasoning": "Checking the exact size of the interest rate hike and Jerome Powell's commentary that caused the US Dollar Index to spike."
+#         # }
 #     ]
     
 #     report = researcher.get_information(sample_queries)

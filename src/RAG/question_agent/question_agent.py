@@ -40,6 +40,7 @@ class QuestionAgent:
         - Include specific entities where relevant (e.g., "FOMC", "Jerome Powell", "OPEC+", "CPI release", "Non-Farm Payrolls").
         - Ensure your queries cover a diversity of potential catalysts (e.g., one query for central bank policy, one for macro data, one for geopolitics).
         - You are strictly forbidden from suggesting queries outside the provided date and historical span. Include the dates directly in the queries if helpful.
+        - For dates do not use any delimiters just use a whitespace to separate the month, day and year. For example, instead of "September 13, 2022" use "September 13 2022".
 
         You must output your response strictly as a JSON array of objects. Do not include markdown formatting or conversational text outside the JSON.
 
@@ -88,6 +89,7 @@ class QuestionAgent:
         - Include specific entities where relevant (e.g., "FOMC", "Jerome Powell", "OPEC+", "CPI release", "Non-Farm Payrolls").
         - Ensure your queries cover a diversity of potential catalysts (e.g., one query for central bank policy, one for macro data, one for geopolitics).
         - You are strictly forbidden from suggesting queries outside the provided date and historical span. Include the dates directly in the queries if helpful.
+        - For dates do not use any delimiters just use a whitespace to separate the month, day and year. For example, instead of "September 13, 2022" use "September 13 2022".
 
         You must output your response strictly as a JSON array of objects. Do not include markdown formatting or conversational text outside the JSON.
 
@@ -112,7 +114,7 @@ class QuestionAgent:
 
         Task:
         Review the market data, the AI Evaluator's Action Items, and the Past Queries already executed.
-        Generate 3 to 5 NEW search queries specifically to resolve the Action Items. 
+        Generate 3-5 NEW search queries specifically to resolve the Action Items. 
         Do NOT repeat the past queries.
 
         Past Queries (DO NOT REPEAT):

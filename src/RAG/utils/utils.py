@@ -29,6 +29,9 @@ def linearise_response(response: DataRetrieved) -> str:
 
         linearized_text = "Context:\n\n"
     
+        if (response is None):
+            return "No context available."
+
         for i, finding in enumerate(response.detailed_findings, start=1):
             linearized_text += f"Description: {finding.primary_findings}\n"
             
