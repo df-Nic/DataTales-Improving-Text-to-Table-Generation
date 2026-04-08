@@ -17,6 +17,8 @@ load_dotenv()
 
 logger = logging.getLogger(__name__)
 
+# NOTE: This is the old news retriever. Where we build a query based on the ticker symbol in the given data table.
+
 def build_query(asset_names: list[str], start_date: str, end_date: str) -> str:
     """
     Builds a google search query to be used in serpapi.
