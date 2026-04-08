@@ -19,7 +19,6 @@ class QueryFindings(BaseModel):
         description = "List of tools used to retrieve the information."
     )
 
-
 # This is for the final output of the agent
 class DataRetrieved(BaseModel):
     detailed_findings: list[QueryFindings] = Field(

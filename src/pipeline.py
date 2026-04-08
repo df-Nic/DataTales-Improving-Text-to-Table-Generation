@@ -76,6 +76,8 @@ def run_generation(
                     example.extra_context["context"] = "No context available."
                     continue
 
+                example.extra_context["generated_queries"] = queries
+
                 linearise_response = retrieval_agent.get_information(queries)
                 LOGGER.info(f"\n\nLinearised response for {market} {date} {span}\n\n")
                 LOGGER.info(linearise_response)
@@ -85,6 +87,8 @@ def run_generation(
             except Exception as e:
                 print(f"Error processing this example: {str(e)}")
                 example.extra_context["context"] = "No context available."
+
+    LOGGER.info("Information extracted for all examples")
 
     if config.few_shot_k:
         _assign_few_shot_examples(examples, config, linearizer=get_linearizer(config.linearizer_name))
@@ -118,6 +122,8 @@ def run_generation(
             linearizer_name=config.linearizer_name,
             rendered_input=rendered_input,
             messages=messages,
+            generated_queries=example.extra_context["generated_queries"],
+            generated_context=example.extra_context["context"],
             raw_output=model_output.text,
             parsed_output=parsed_output,
             reference_report=example.reference_report,
