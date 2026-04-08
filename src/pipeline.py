@@ -103,29 +103,39 @@ def run_generation(
     total_latency = 0.0
 
     for example in tqdm(examples, desc="Generating reports", unit="example"):
-        rendered_input = linearizer(example)
-        messages = prompt_builder(example, rendered_input, config)
-        model_output = backend.generate(messages, config)
-        total_latency += model_output.latency_sec
+        tries = 1
+        if (config.reinforcement): # Only if we enable reinforcement learning using AI then we increase the number of runs
+            tries += config.min_reinforcement
+        
+        for i in range(tries):
+            rendered_input = linearizer(example)
+            messages = prompt_builder(example, rendered_input, config)
+            model_output = backend.generate(messages, config)
+            total_latency += model_output.latency_sec
 
-        parsed_output = parse_output(model_output.text)
-        prediction = Prediction(
-            example_id=example.example_id,
-            split=example.split,
-            model_name=model_output.model_name,
-            backend_name=model_output.backend_name,
-            prompt_name=config.prompt_name,
-            linearizer_name=config.linearizer_name,
-            rendered_input=rendered_input,
-            messages=messages,
-            raw_output=model_output.text,
-            parsed_output=parsed_output,
-            reference_report=example.reference_report,
-            latency_sec=model_output.latency_sec,
-            usage=model_output.usage,
-            error=model_output.error,
-            source_path=example.source_path,
-        )
+            parsed_output = parse_output(model_output.text)
+            prediction = Prediction(
+                example_id=example.example_id,
+                split=example.split,
+                model_name=model_output.model_name,
+                backend_name=model_output.backend_name,
+                prompt_name=config.prompt_name,
+                linearizer_name=config.linearizer_name,
+                rendered_input=rendered_input,
+                messages=messages,
+                raw_output=model_output.text,
+                parsed_output=parsed_output,
+                reference_report=example.reference_report,
+                latency_sec=model_output.latency_sec,
+                usage=model_output.usage,
+                error=model_output.error,
+                source_path=example.source_path,
+            )
+
+            if (i != tries - 1):
+                # TODO: Reinforcement Learning
+                pass
+
         if model_output.error:
             failure_count += 1
         else:
