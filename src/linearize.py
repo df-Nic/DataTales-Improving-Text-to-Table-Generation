@@ -70,6 +70,66 @@ def template_linearize(example: Example) -> str:
     return "\n".join(lines)
 
 
+def linearize_news(news_results: dict[str, dict[str, Any]]) -> str:
+    """
+    Format a collection of news extraction results into a readable text block.
+
+    Args:
+        news_results: Dictionary mapping article titles to their extracted information, as returned by retrieve_news_content.
+
+    Returns:
+        A formatted string summarizing the news for inclusion in prompts.
+    """
+    if not news_results:
+        return "No relevant news found."
+
+    blocks = []
+    for title, data in news_results.items():
+        info = data.get("extracted_info", {})
+        if not info:
+            continue
+
+        ctx = info.get("article_context", {})
+        events = info.get("key_events", [])
+
+        block = [f"Title: {title}"]
+        if ctx.get("overall_summary"):
+            block.append(f"- Summary: {ctx['overall_summary']}")
+        if ctx.get("overall_market_sentiment"):
+            block.append(f"- Sentiment: {ctx['overall_market_sentiment']}")
+        if ctx.get("primary_company_impacted"):
+            block.append(f"- Primary Impact: {ctx['primary_company_impacted']}")
+
+        if events:
+            block.append("- Key Events:")
+            for event in events:
+                e_type = event.get("event_type", "General")
+                desc = event.get("event_description", "No description provided.")
+                entities = event.get("entities_involved", {})
+
+                event_line = f"  * [{e_type}] {desc}"
+                block.append(event_line)
+
+                # Format entities if any exist
+                orgs = entities.get("organizations", [])
+                people = entities.get("people", [])
+                metrics = entities.get("financial_metrics", [])
+
+                parts = []
+                if orgs:
+                    parts.append(f"Orgs: {', '.join(orgs)}")
+                if people:
+                    parts.append(f"People: {', '.join(people)}")
+                if metrics:
+                    parts.append(f"Metrics: {', '.join(metrics)}")
+
+                if parts:
+                    block.append(f"(Entities: {'; '.join(parts)})")
+        blocks.append("\n".join(block))
+
+    return "\n\n".join(blocks)
+
+
 LINEARIZERS: dict[str, Callable[[Example], str]] = {
     "raw": raw_linearize,
     "template": template_linearize,

@@ -7,10 +7,13 @@ import time
 from dataclasses import replace
 from pathlib import Path
 from typing import Any
+from datetime import datetime, timedelta
 
 from .backend import BaseBackend, get_backend
 from .dataset import load_examples
 from .evaluate import evaluate_saved_predictions
+from .linearize import linearize_news
+from .news_retriver import build_query, fetch_news, retrieve_news_content
 from .linearize import get_linearizer
 from .prompts import get_prompt_builder
 from .schemas import Prediction, RunConfig
@@ -25,6 +28,10 @@ from .utils import (
     write_json,
 )
 
+# Agents for RAG
+from src.RAG.question_agent.question_agent import QuestionAgent
+from src.RAG.retrieval_agent.retrieval_agent import RetrievalAgent
+
 try:
     from tqdm import tqdm
 except ImportError:  # pragma: no cover - fallback only if tqdm is absent.
@@ -34,6 +41,7 @@ except ImportError:  # pragma: no cover - fallback only if tqdm is absent.
 
 LOGGER = get_logger("pipeline")
 
+SPAN_TO_DAYS = {"1day": 1, "1week": 7, "1month": 30, "1year": 365, "2year": 730}
 
 def run_generation(
     config: RunConfig,
@@ -41,11 +49,42 @@ def run_generation(
 ) -> Path:
     """Run end-to-end generation and optionally evaluate saved predictions."""
 
-    if config.use_rag:
-        LOGGER.warning("use_rag=true is configured but not implemented in this baseline.")
 
     seed_everything(config.seed)
     examples = load_examples(config)
+
+    if config.use_rag:
+
+        question_agent = QuestionAgent()
+        retrieval_agent = RetrievalAgent()
+    
+        for example in examples:
+            
+            metadata = example.metadata
+            market = metadata["market"]
+            date  = metadata["date"]
+            span = metadata["historical_span"]
+            table = example.table
+            
+            try:
+                LOGGER.info(f"\n\nGenerating queries for {market} {date} {span}\n\n")
+                queries = question_agent.query(market, date, span, table)
+                LOGGER.info(f"\n\nQueries for {market} {date} {span}\n\n")
+                LOGGER.info(queries)
+                
+                if not queries or len(queries) == 0:
+                    example.extra_context["context"] = "No context available."
+                    continue
+
+                linearise_response = retrieval_agent.get_information(queries)
+                LOGGER.info(f"\n\nLinearised response for {market} {date} {span}\n\n")
+                LOGGER.info(linearise_response)
+                
+                example.extra_context["context"] = linearise_response
+
+            except Exception as e:
+                print(f"Error processing this example: {str(e)}")
+                example.extra_context["context"] = "No context available."
 
     if config.few_shot_k:
         _assign_few_shot_examples(examples, config, linearizer=get_linearizer(config.linearizer_name))
