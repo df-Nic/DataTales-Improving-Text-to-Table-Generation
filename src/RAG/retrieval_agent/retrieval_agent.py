@@ -77,7 +77,7 @@ class RetrievalAgent:
         # Format our user query first
         fomatted_query = ""
         for i in range(len(queries)):
-            fomatted_query += f"{i+1}. {queries[i]["query"]}\n"
+            fomatted_query += f"{i+1}. {queries[i]['query']}\n"
         
         # Format our user prompt
         query = self.user_prompt.format(queries = fomatted_query)
