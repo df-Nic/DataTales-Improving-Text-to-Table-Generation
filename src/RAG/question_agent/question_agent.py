@@ -134,12 +134,12 @@ class QuestionAgent:
 
 # Uncomment this to test the agent
 # if __name__ == "__main__":
-    # agent = QuestionAgent()
+#     agent = QuestionAgent()
 
-    # table = "2021-06-23 | Dollar Index | DXY00 | Open: 91.748 | High: 91.902 | Low: 91.513 | Close: 91.802 | Volume: 0 ; 2021-06-24 | Dollar Index | DXY00 | Open: 91.799 | High: 91.906 | Low: 91.661 | Close: 91.814 | Volume: 0 ; 2021-06-23 | Gold | XAUUSD | Open: 1778.43 | High: 1793.84 | Low: 1774.34 | Close: 1778.16 | Volume: 6165 ; 2021-06-24 | Gold | XAUUSD | Open: 1778.18 | High: 1787.3 | Low: 1773.39 | Close: 1774.63 | Volume: 6062 ; 2021-06-23 | Silver | XAGUSD | Open: 25.754 | High: 26.232 | Low: 25.72 | Close: 25.867 | Volume: 4995 ; 2021-06-24 | Silver | XAGUSD | Open: 25.867 | High: 26.106 | Low: 25.815 | Close: 25.934 | Volume: 5021"
-    # market_type = "gold"
-    # date = "2021-06-24"
-    # historical_span = "1day"
+#     table = "2021-06-23 | Dollar Index | DXY00 | Open: 91.748 | High: 91.902 | Low: 91.513 | Close: 91.802 | Volume: 0 ; 2021-06-24 | Dollar Index | DXY00 | Open: 91.799 | High: 91.906 | Low: 91.661 | Close: 91.814 | Volume: 0 ; 2021-06-23 | Gold | XAUUSD | Open: 1778.43 | High: 1793.84 | Low: 1774.34 | Close: 1778.16 | Volume: 6165 ; 2021-06-24 | Gold | XAUUSD | Open: 1778.18 | High: 1787.3 | Low: 1773.39 | Close: 1774.63 | Volume: 6062 ; 2021-06-23 | Silver | XAGUSD | Open: 25.754 | High: 26.232 | Low: 25.72 | Close: 25.867 | Volume: 4995 ; 2021-06-24 | Silver | XAGUSD | Open: 25.867 | High: 26.106 | Low: 25.815 | Close: 25.934 | Volume: 5021"
+#     market_type = "gold"
+#     date = "2021-06-24"
+#     historical_span = "1day"
 
-    # x = agent.query(market_type, date, historical_span, table)
-    # print(x[0]['query'])
+#     x = agent.query(market_type, date, historical_span, table)
+#     print(x[0]['query'])
