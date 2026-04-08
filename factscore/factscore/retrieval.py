@@ -14,7 +14,7 @@ from rank_bm25 import BM25Okapi
 from sentence_transformers import SentenceTransformer
 # from langchain_community.embeddings import HuggingFaceEmbeddings
 # from langchain_community.vectorstores import Chroma
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 from factscore.document_store import VectorDB, DocDB
 

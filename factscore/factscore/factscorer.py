@@ -54,8 +54,9 @@ class FactScorer(object):
         else:
             self.lm = None
 
-        self.atomic_facts_path = Path(self.cache_dir) / f"atomic_facts-{model_name}.json"
-        self.result_cache_path = Path(self.cache_dir) / f"decision_cache-{model_name}.json"
+        safe_model_name = model_name.replace("/", "_").replace(":", "_")
+        self.atomic_facts_path = Path(self.cache_dir) / f"atomic_facts-{safe_model_name}.json"
+        self.result_cache_path = Path(self.cache_dir) / f"decision_cache-{safe_model_name}.json"
         self.atomic_fact_cache, self.result_cache = self.load_cache()
 
     def save_cache(self):
@@ -87,7 +88,7 @@ class FactScorer(object):
             result_cache = {}
         return atomic_fact_cache, result_cache
 
-    def register_knowledge_source(self, name="enwiki-financial_markets-20250319", wiki_content_dir=None, doc_db_path=None, vector_db_dir=None):
+    def register_knowledge_source(self, name="enwiki-financial_markets-20260408", wiki_content_dir=None, doc_db_path=None, vector_db_dir=None):
         assert name not in self.retrieval, f"{name} already registered"
 
         cache_path = os.path.join(self.cache_dir, f"retrieval-{name}.json")
@@ -142,7 +143,7 @@ class FactScorer(object):
                   gamma=10,
                   atomic_facts=None,
                   verification_context_list=None,
-                  knowledge_source="enwiki-financial_markets-20250319",
+                  knowledge_source="enwiki-financial_markets-20260408",
                   wiki_content_dir="finance_wiki_content",
                   doc_db_path=None,
                   vector_db_dir=None,

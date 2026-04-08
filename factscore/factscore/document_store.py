@@ -12,7 +12,7 @@ from tqdm.auto import tqdm
 # from langchain_chroma import Chroma
 from abc import ABC, abstractmethod
 from typing import List, Dict, Union, Optional, Any, Tuple
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 os.environ["ANONYMIZED_TELEMETRY"] = "False"
 
 # Constants

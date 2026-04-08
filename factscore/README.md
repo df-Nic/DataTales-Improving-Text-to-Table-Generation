@@ -104,7 +104,7 @@ The model identifier is passed as `model_name` to `OpenRouterModel` (e.g.
 | `model_name` (FactScorer) | `"retrieval+ChatGPT"` | Format: `retrieval+<openrouter-model-id>`. The part after `+` is the model sent to OpenRouter. |
 | `model_name` (AtomicFactGenerator) | `"openai/gpt-4o-mini"` | OpenRouter model used for atomic-fact decomposition. |
 | `gamma` | `10` | Length-penalty threshold. Reports with fewer than `gamma` atomic facts get an exponential penalty. |
-| `knowledge_source` | `"enwiki-financial_markets-20250319"` | Name of the registered knowledge base for retrieval. |
+| `knowledge_source` | `"enwiki-financial_markets-20260408"` | Name of the registered knowledge base for retrieval. |
 
 ## Usage
 
@@ -120,7 +120,7 @@ fs = FactScorer(
 )
 
 fs.register_knowledge_source(
-    "enwiki-financial_markets-20250319",
+    "enwiki-financial_markets-20260408",
     wiki_content_dir="finance_wiki_content",
     doc_db_path="finance_wiki.sqlite",
 )
@@ -130,7 +130,7 @@ result = fs.get_score(
     generation_ids=["example_0"],
     topics=[None],
     verification_context_list=["<linearized table data>"],
-    knowledge_source="enwiki-financial_markets-20250319",
+    knowledge_source="enwiki-financial_markets-20260408",
     retrieval_method="bm25",
     doc_db_path="finance_wiki.sqlite",
     wiki_content_dir="finance_wiki_content",
