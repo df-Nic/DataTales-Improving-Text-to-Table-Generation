@@ -42,6 +42,15 @@ def linearise_response(response: DataRetrieved) -> str:
         return linearized_text
 
 
+def linearise_queries(queries: list[dict]) -> str:
+    """
+    Formats a list of query dictionaries into a clean, bulleted string.
+    """
+    if not queries:
+        return "No past queries provided."
+    
+    return "\n".join([f"- {q.get('query', '')}" for q in queries])
+
 def format_value(value) -> str:
     if value is None:
         return "n/a"
