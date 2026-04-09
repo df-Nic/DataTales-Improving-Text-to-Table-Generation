@@ -145,7 +145,7 @@ python3 scripts/evaluate_predictions.py --predictions outputs/runs/<run_dir>/pre
 python3 scripts/run_ablation.py --max-examples 10
 ```
 
-This runs a full-factorial ablation over 6 conditions (zero-shot, one-shot k=1, few-shot k=3, each with and without RAG). For every condition the script generates reports, evaluates them (BLEU-4, numeric factuality, insightfulness), and saves artifacts under `outputs/runs/`.
+This runs a full-factorial ablation over 6 conditions (zero-shot, one-shot k=1, few-shot k=3, each with and without RAG). Iterative reinforcement (evaluator feedback + extra retrieval) is enabled only for the RAG conditions. For every condition the script generates reports, evaluates them (BLEU-4, numeric factuality, insightfulness), and saves artifacts under `outputs/runs/`.
 
 When finished it writes:
 
