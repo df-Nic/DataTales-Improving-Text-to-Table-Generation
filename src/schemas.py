@@ -55,8 +55,8 @@ class Prediction:
     rendered_input: str | None
     messages: list[dict[str, Any]] = field(default_factory=list)
     generated_queries: list[dict[str, Any]] = field(default_factory=list)
-    generated_context: list[dict[str, Any]] = field(default_factory=list)
-    feedback: list[dict[str, Any]] = field(default_factory=list)
+    generated_context: str = ""
+    feedback: list[str] = field(default_factory=list)
     raw_output: str = ""
     parsed_output: dict[str, Any] = field(default_factory=dict)
     reference_report: str = ""

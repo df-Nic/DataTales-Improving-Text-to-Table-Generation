@@ -16,7 +16,7 @@ def get_macro_data(query: str, start_date: str, end_date: str) -> str:
         # We limit to 1 result to just grab the most relevant dataset
         search_results = fred.search(query, limit=1)
 
-        if (search_results is None):
+        if search_results.empty:
             return f"Could not find any economic data matching the query: {query}"
             
         series_id = search_results.index[0]
