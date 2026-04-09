@@ -12,23 +12,23 @@ def get_macro_data(query: str, start_date: str, end_date: str) -> str:
         # Initialize the FRED client
         fred = Fred(api_key=os.getenv("FRED_API_KEY"))
         
-        # 1. Search FRED for the closest matching Series ID
+        # Search FRED for the closest matching Series ID
         # We limit to 1 result to just grab the most relevant dataset
         search_results = fred.search(query, limit=1)
-        
+
         if search_results.empty:
             return f"Could not find any economic data matching the query: {query}"
             
         series_id = search_results.index[0]
         series_title = search_results.iloc[0]['title']
         
-        # 2. Fetch the historical data using the identified ID and dates
+        # Fetch the historical data using the identified ID and dates
         data = fred.get_series(series_id, observation_start=start_date, observation_end=end_date)
         
         if data.empty:
             return f"Found the metric '{series_title}' ({series_id}), but no data was recorded between {start_date} and {end_date}."
             
-        # 3. Format the data into a clean text string for the LLM to read
+        # Format the data into a clean text string for the LLM to read
         formatted_data = f"Data for {series_title} ({series_id}):\n"
         for date, value in data.items():
             formatted_data += f"- {date.strftime('%Y-%m-%d')}: {value}\n"
