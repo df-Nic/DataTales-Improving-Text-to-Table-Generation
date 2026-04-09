@@ -36,6 +36,7 @@ BASE_CONFIG = {
     "output_root": "outputs/runs",
     "evaluate_after_run": True,
     "judge_model": None,
+    # RAG conditions override these to enable iterative refinement.
     "reinforcement": False,
     "min_reinforcement": 0,
 }
@@ -69,12 +70,25 @@ ABLATION_CONDITIONS: list[dict] = [
         },
     },
     {
+        "name": "rag_zero_shot_no_reinforcement",
+        "overrides": {
+            "prompt_name": "rag",
+            "use_rag": True,
+            "few_shot_k": 0,
+            "reinforcement": False,
+            "min_reinforcement": 0,
+            "notes": "ablation: zero-shot + RAG, no reinforcement",
+        },
+    },
+    {
         "name": "rag_zero_shot",
         "overrides": {
             "prompt_name": "rag",
             "use_rag": True,
             "few_shot_k": 0,
-            "notes": "ablation: zero-shot + RAG",
+            "reinforcement": True,
+            "min_reinforcement": 1,
+            "notes": "ablation: zero-shot + RAG + reinforcement",
         },
     },
     {
@@ -83,7 +97,9 @@ ABLATION_CONDITIONS: list[dict] = [
             "prompt_name": "rag_few_shot",
             "use_rag": True,
             "few_shot_k": 1,
-            "notes": "ablation: one-shot (k=1) + RAG",
+            "reinforcement": True,
+            "min_reinforcement": 1,
+            "notes": "ablation: one-shot (k=1) + RAG + reinforcement",
         },
     },
     {
@@ -92,7 +108,9 @@ ABLATION_CONDITIONS: list[dict] = [
             "prompt_name": "rag_few_shot",
             "use_rag": True,
             "few_shot_k": 3,
-            "notes": "ablation: few-shot (k=3) + RAG",
+            "reinforcement": True,
+            "min_reinforcement": 1,
+            "notes": "ablation: few-shot (k=3) + RAG + reinforcement",
         },
     },
 ]
@@ -130,12 +148,13 @@ def generate_report(
     lines.append(f"- **Timestamp**: {timestamp}")
     lines.append(f"- **Examples per condition**: {max_examples if max_examples else 'all'}")
     lines.append(f"- **Smoke test**: {'yes' if is_smoke_test else 'no'}")
+    lines.append("- **Reinforcement**: enabled for RAG conditions only (`min_reinforcement=1`)")
     lines.append("")
 
     lines.append("## Summary")
     lines.append("")
-    lines.append("| Condition | Few-shot k | RAG | BLEU-4 | Factuality | Impact | Significance |")
-    lines.append("|-----------|-----------|-----|--------|------------|--------|--------------|")
+    lines.append("| Condition | Few-shot k | RAG | Reinforcement | BLEU-4 | Factuality | Impact | Significance |")
+    lines.append("|-----------|-----------|-----|---------------|--------|------------|--------|--------------|")
 
     for r in results:
         m = r.get("metrics", {})
@@ -154,9 +173,11 @@ def generate_report(
         sig_s = f"{significance:.2f}" if isinstance(significance, (int, float)) else "N/A"
 
         cond = r["condition"]
+        reinf = "yes" if cond["overrides"].get("reinforcement") else "no"
         lines.append(
             f"| {cond['name']} | {cond['overrides']['few_shot_k']} | "
             f"{'yes' if cond['overrides']['use_rag'] else 'no'} | "
+            f"{reinf} | "
             f"{bleu_s} | {fact_s} | {impact_s} | {sig_s} |"
         )
 
@@ -171,6 +192,10 @@ def generate_report(
         lines.append(f"- **Prompt**: `{cond['overrides']['prompt_name']}`")
         lines.append(f"- **RAG**: `{cond['overrides']['use_rag']}`")
         lines.append(f"- **Few-shot k**: `{cond['overrides']['few_shot_k']}`")
+        lines.append(
+            f"- **Reinforcement**: `{cond['overrides'].get('reinforcement', False)}` "
+            f"(min `{cond['overrides'].get('min_reinforcement', 0)}`)"
+        )
         lines.append(f"- **Run directory**: `{r.get('run_dir', 'N/A')}`")
 
         if "error" in r:
