@@ -3,7 +3,9 @@ import os
 from pathlib import Path
 
 # Add the project root to sys.path to allow absolute imports from 'src'
-sys.path.append(str(Path(__file__).resolve().parent.parent.parent.parent))
+root_path = Path(__file__).resolve().parent.parent.parent.parent
+if str(root_path) not in sys.path:
+    sys.path.append(str(root_path))
 
 from dotenv import load_dotenv
 from langchain.agents import create_agent
@@ -15,16 +17,8 @@ from src.RAG.tools.web_search import web_search
 from src.RAG.tools.macro_data import get_macro_data
 from src.RAG.utils.utils import linearise_response
 
-from src.utils import (
-    get_logger,
-)
-
-LOGGER = get_logger("QuestionAgent")
-
-# Get the path to the .env file
-env_path = Path(__file__).resolve().parent.parent.parent / '.env'
-# Load in our enviornment file containing all the keys
-load_dotenv(env_path)
+# Load environment variables from the project root
+load_dotenv(root_path / '.env')
 
 class RetrievalAgent:
     """
@@ -40,6 +34,7 @@ class RetrievalAgent:
         Focus strictly on the facts: what happened, what data was released, or what geopolitical event occurred on the specified dates.
         Synthesize your findings into a clean, professional report.
         For your report you must ONLY use standard ASCII characters. 
+        For dates do not use any delimiters just use a whitespace to separate the month, day and year. For example, instead of "September 13, 2022" use "September 13 2022".
         Do NOT use special unicode characters, smart quotes, en-dashes, em-dashes, or non-breaking hyphens. Use standard keyboard characters only.
         """
     )
@@ -102,10 +97,10 @@ class RetrievalAgent:
 #             "query": "S&P 500 massive drop 'September 13 2022' CPI inflation data release", 
 #             "reasoning": "Investigating the severe market selloff to see if it was triggered by a hotter-than-expected inflation print."
 #         },
-#         {
-#             "query": "Federal Reserve FOMC meeting 'September 21 2022' rate hike DXY impact", 
-#             "reasoning": "Checking the exact size of the interest rate hike and Jerome Powell's commentary that caused the US Dollar Index to spike."
-#         }
+#         # {
+#         #     "query": "Federal Reserve FOMC meeting 'September 21 2022' rate hike DXY impact", 
+#         #     "reasoning": "Checking the exact size of the interest rate hike and Jerome Powell's commentary that caused the US Dollar Index to spike."
+#         # }
 #     ]
     
 #     report = researcher.get_information(sample_queries)

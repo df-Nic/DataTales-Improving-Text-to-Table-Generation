@@ -29,6 +29,9 @@ def linearise_response(response: DataRetrieved) -> str:
 
         linearized_text = "Context:\n\n"
     
+        if (response is None):
+            return "No context available."
+
         for i, finding in enumerate(response.detailed_findings, start=1):
             linearized_text += f"Description: {finding.primary_findings}\n"
             
@@ -41,6 +44,15 @@ def linearise_response(response: DataRetrieved) -> str:
         
         return linearized_text
 
+
+def linearise_queries(queries: list[dict]) -> str:
+    """
+    Formats a list of query dictionaries into a clean, bulleted string.
+    """
+    if not queries:
+        return "No past queries provided."
+    
+    return "\n".join([f"- {q.get('query', '')}" for q in queries])
 
 def format_value(value) -> str:
     if value is None:
