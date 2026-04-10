@@ -142,7 +142,7 @@ python3 scripts/evaluate_predictions.py --predictions outputs/runs/<run_dir>/pre
 ### 8. Run the ablation study (without FActScore)
 
 ```bash
-python3 scripts/run_ablation.py --max-examples 10
+python3 scripts/run_ablation.py --max-examples 50
 ```
 
 This runs a full-factorial ablation over 6 conditions (zero-shot, one-shot k=1, few-shot k=3, each with and without RAG). Iterative reinforcement (evaluator feedback + extra retrieval) is enabled only for the RAG conditions. For every condition the script generates reports, evaluates them (BLEU-4, numeric factuality, insightfulness), and saves artifacts under `outputs/runs/`.
@@ -205,7 +205,7 @@ This evaluates all predictions in the given run directory and writes:
 - `factscore_results.json` -- per-example atomic fact decisions and scores
 - Updated `metrics.json` -- FActScore fields merged into the existing metrics
 
-By default it uses `openai/gpt-oss-120b:free` for both atomic fact decomposition and verdict generation. Use `--model` to change the LLM:
+By default it uses `openai/gpt-oss-120b` for both atomic fact decomposition and verdict generation. Use `--model` to change the LLM:
 
 ```bash
 python3 scripts/run_factscore.py \
