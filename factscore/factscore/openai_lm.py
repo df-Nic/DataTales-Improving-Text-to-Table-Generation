@@ -54,7 +54,7 @@ class OpenRouterModel(LM):
     def load_model(self):
         self.model = self.model_name
 
-    def _generate(self, prompt, max_sequence_length=2048, max_output_length=128):
+    def _generate(self, prompt, max_sequence_length=2048, max_output_length=512):
         """Call OpenRouter and return (generated_text, raw_response_dict, prompt)."""
 
         messages = [{"role": "user", "content": prompt}]
@@ -78,7 +78,12 @@ class OpenRouterModel(LM):
         headers: dict[str, str],
         payload: dict,
     ) -> dict:
-        """POST to OpenRouter with exponential-backoff retries."""
+        """POST to OpenRouter with exponential-backoff retries.
+
+        If the model returns empty content due to ``finish_reason=length``,
+        ``max_tokens`` is doubled on each retry so the request has a chance of
+        succeeding instead of repeating the same doomed call.
+        """
 
         last_exc: Exception | None = None
 
@@ -87,7 +92,21 @@ class OpenRouterModel(LM):
                 try:
                     response = client.post(_API_URL, headers=headers, json=payload)
                     response.raise_for_status()
-                    return response.json()
+                    data = response.json()
+                    content = _extract_content(data)
+                    if not content:
+                        finish = (data.get("choices") or [{}])[0].get("finish_reason")
+                        if finish == "length":
+                            old_max = payload.get("max_tokens", 512)
+                            payload["max_tokens"] = old_max * 2
+                            logger.warning(
+                                "Empty content with finish_reason=length; "
+                                "bumping max_tokens %d -> %d",
+                                old_max,
+                                payload["max_tokens"],
+                            )
+                        raise ValueError("OpenRouter returned empty content")
+                    return data
                 except (httpx.HTTPError, ValueError) as exc:
                     last_exc = exc
                     status_code = getattr(
@@ -96,6 +115,7 @@ class OpenRouterModel(LM):
                     should_retry = (
                         status_code in _RETRYABLE_STATUS_CODES
                         or isinstance(exc, httpx.TimeoutException)
+                        or (isinstance(exc, ValueError) and status_code is None)
                     )
 
                     if status_code == 429:
@@ -139,12 +159,22 @@ class OpenRouterModel(LM):
 
 
 def _extract_content(payload: dict) -> str:
-    """Pull the assistant message text out of an OpenRouter response dict."""
+    """Pull the assistant message text out of an OpenRouter response dict.
+
+    Returns an empty string when the response has no usable content (e.g.
+    content is ``None``), allowing the caller to decide whether to retry.
+    """
     choices = payload.get("choices") or []
     if not choices:
         raise ValueError(f"OpenRouter response is missing choices: {payload}")
     message = choices[0].get("message") or {}
     content = message.get("content")
+    if content is None:
+        finish = choices[0].get("finish_reason", "unknown")
+        logger.warning(
+            "OpenRouter returned content=None (finish_reason=%s)", finish
+        )
+        return ""
     if isinstance(content, str):
         return content
     if isinstance(content, list):

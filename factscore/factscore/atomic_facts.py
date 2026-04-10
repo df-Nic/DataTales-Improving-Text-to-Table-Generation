@@ -17,7 +17,7 @@ nltk.download("punkt")
 
 
 class AtomicFactGenerator(object):
-    def __init__(self, demon_dir, model_name="openai/gpt-oss-120b:free", cache_file=None):
+    def __init__(self, demon_dir, model_name="openai/gpt-oss-120b", cache_file=None):
         self.nlp = spacy.load("en_core_web_sm")
         self.is_bio = False
         self.demon_path = os.path.join(demon_dir, "demons.json" if self.is_bio else "demons_complex.json")

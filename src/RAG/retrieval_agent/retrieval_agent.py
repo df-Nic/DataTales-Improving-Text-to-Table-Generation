@@ -49,7 +49,7 @@ class RetrievalAgent:
     def __init__(self):
 
         self.model = init_chat_model(
-            model = "openai/gpt-oss-120b:free",
+            model = "openai/gpt-oss-120b",
             model_provider = "openai",
             temperature = 0,
             max_tokens = 4096,
