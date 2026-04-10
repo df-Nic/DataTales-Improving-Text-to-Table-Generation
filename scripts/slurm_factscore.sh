@@ -12,7 +12,7 @@ set -euo pipefail
 # Configuration — edit these before submitting
 ###############################################################################
 PROJECT_DIR="${SLURM_SUBMIT_DIR:-$(cd "$(dirname "$0")/.." && pwd)}"
-PYTHON_VERSION="3.11"
+PYTHON_VERSION="3.12"
 VENV_DIR="${PROJECT_DIR}/.venv_slurm"
 
 ###############################################################################
@@ -59,11 +59,8 @@ pip install --upgrade pip setuptools wheel --quiet
 ###############################################################################
 # 3. Install project dependencies
 ###############################################################################
-echo "[2/5] Installing project requirements ..."
-pip install -r requirements.txt --quiet
-
-echo "[3/5] Installing FActScore requirements ..."
-pip install -r factscore/requirements.txt --quiet
+echo "[2/5] Installing project requirements (slurm-slim) ..."
+pip install -r requirements-slurm.txt --quiet
 
 # spaCy model needed by FActScore's atomic-fact extractor
 python -m spacy download en_core_web_sm 2>/dev/null || true

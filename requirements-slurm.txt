@@ -1,0 +1,25 @@
+# Slim requirements for running FActScore ablation on SLURM (Python 3.12)
+# Only includes packages needed by: run_ablation_with_factscore.py + factscore/
+
+# --- run_ablation_with_factscore.py & src/ ---
+python-dotenv>=1.0
+PyYAML>=6.0
+
+# --- factscore core ---
+numpy>=1.24
+tqdm>=4.60
+httpx>=0.27
+
+# --- atomic fact generation ---
+spacy>=3.5
+nltk>=3.8
+rank-bm25>=0.2.2
+
+# --- retrieval / document_store (imported at module level) ---
+sentence-transformers>=2.2
+pandas>=2.0
+langchain-text-splitters>=0.2
+
+# --- CLM / NPM backends (imported at module level) ---
+torch>=2.0
+transformers>=4.30
