@@ -64,6 +64,8 @@ pip install -r requirements-slurm.txt --quiet
 
 # spaCy model needed by FActScore's atomic-fact extractor
 python -m spacy download en_core_web_sm 2>/dev/null || true
+# NLTK tokenizer data needed by atomic_facts.py (sent_tokenize)
+python -c "import nltk; nltk.download('punkt_tab', quiet=True)"
 
 ###############################################################################
 # 4. Download FActScore data (demos, etc.)
