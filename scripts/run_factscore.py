@@ -46,7 +46,7 @@ def main() -> None:
         help="Output directory (defaults to predictions parent dir).",
     )
     parser.add_argument(
-        "--model", default="openai/gpt-oss-120b:free",
+        "--model", default="openai/gpt-oss-120b",
         help="OpenRouter model for FActScore verdicts and atomic-fact decomposition.",
     )
     parser.add_argument("--gamma", type=int, default=10, help="Length-penalty threshold.")

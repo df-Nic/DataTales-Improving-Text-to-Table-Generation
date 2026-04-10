@@ -211,7 +211,7 @@ def main() -> None:
         help="Path to the ablation raw results JSON from run_ablation.py.",
     )
     parser.add_argument(
-        "--model", default="openai/gpt-oss-120b:free",
+        "--model", default="openai/gpt-oss-120b",
         help="OpenRouter model for FActScore.",
     )
     parser.add_argument("--gamma", type=int, default=10, help="Length-penalty threshold.")
