@@ -88,6 +88,9 @@ else
     ###########################################################################
     echo "[2/5] Installing project requirements (slurm-slim) ..."
     pip install -r requirements-slurm.txt --quiet
+
+    # spaCy model needed by FActScore's atomic-fact extractor
+    python -m spacy download en_core_web_sm 2>/dev/null || true
 fi
 
 ###############################################################################
