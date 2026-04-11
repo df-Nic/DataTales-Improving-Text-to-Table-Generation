@@ -101,11 +101,11 @@ else
     ###########################################################################
     # 4. Download FActScore data (demos, etc.)
     ###########################################################################
-    FACTSCORE_DATA="${PROJECT_DIR}/.cache/factscore"
-    mkdir -p "${FACTSCORE_DATA}"
+    # FACTSCORE_DATA="${PROJECT_DIR}/.cache/factscore"
+    # mkdir -p "${FACTSCORE_DATA}"
 
-    echo "[3.5/5] Downloading FActScore data (demos, etc.) ..."
-    python factscore/factscore/download_data.py --data_dir "${FACTSCORE_DATA}"
+    echo "[3.5/5] SKIP Downloading FActScore data (demos, etc.) ..."
+    # python factscore/factscore/download_data.py --data_dir "${FACTSCORE_DATA}"
 fi
 
 ###############################################################################
