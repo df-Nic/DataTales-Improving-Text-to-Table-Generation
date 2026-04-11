@@ -82,13 +82,16 @@ else
     fi
 
     source "${VENV_DIR}/bin/activate"
-    pip install --upgrade pip setuptools wheel --quiet
+    pip install --upgrade pip 'setuptools<82' wheel --quiet
 
     ###########################################################################
     # 3. Install project dependencies
     ###########################################################################
     echo "[2/5] Installing project requirements (slurm-slim) ..."
     pip install -r requirements-slurm.txt --quiet
+
+    # Rebuild regex C extension if it's broken (circular import issue)
+    pip install --force-reinstall --no-cache-dir regex --quiet
 
     # spaCy model needed by FActScore's atomic-fact extractor
     python -m spacy download en_core_web_sm 2>/dev/null || true
