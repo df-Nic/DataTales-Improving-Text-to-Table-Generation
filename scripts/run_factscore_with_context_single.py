@@ -3,10 +3,12 @@
 
 This script is identical to run_factscore_single.py except the verification
 context includes both the linearized table AND the RAG-retrieved news context
-(stored in each prediction's ``generated_context`` field).  Atomic fact
-decomposition is cached by the generation text, so prior cached atomic facts
-are reused automatically.  Only the verification step runs fresh because the
-cache key incorporates the verification context string.
+(stored in each prediction's ``generated_context`` field).
+
+A **separate cache directory** (``.cache/factscore_with_context``) is used so
+the FactScorer's result-level cache (keyed by generation text alone) does not
+return stale table-only decisions.  Atomic fact caches are copied from the
+original cache dir to avoid re-decomposition.
 
 Results are saved separately from the table-only run:
   - ``factscore_with_context_results.json`` in the run directory
@@ -20,6 +22,7 @@ Example:
 from __future__ import annotations
 
 import argparse
+import shutil
 import sys
 from pathlib import Path
 
@@ -135,6 +138,16 @@ def save_condition_results(run_dir: Path, result: dict, generation_ids: list[str
     return factscore_output
 
 
+def _seed_atomic_fact_cache(original_cache_dir: Path, new_cache_dir: Path) -> None:
+    """Copy atomic fact cache files from the original cache dir if missing."""
+    new_cache_dir.mkdir(parents=True, exist_ok=True)
+    for src in original_cache_dir.glob("atomic_facts-*.json"):
+        dst = new_cache_dir / src.name
+        if not dst.exists():
+            LOGGER.info("Seeding atomic fact cache: %s -> %s", src, dst)
+            shutil.copy2(src, dst)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Run FActScore for a single ablation condition with table + RAG verification context.",
@@ -149,12 +162,21 @@ def main() -> None:
     parser.add_argument("--model", default="openai/gpt-oss-120b", help="OpenRouter model for FActScore.")
     parser.add_argument("--gamma", type=int, default=10, help="Length-penalty threshold.")
     parser.add_argument("--data-dir", default=str(PROJECT_ROOT / ".cache" / "factscore"))
-    parser.add_argument("--cache-dir", default=str(PROJECT_ROOT / ".cache" / "factscore"))
+    parser.add_argument(
+        "--cache-dir", default=str(PROJECT_ROOT / ".cache" / "factscore_with_context"),
+        help="Separate cache dir so decision cache does not collide with table-only runs.",
+    )
+    parser.add_argument(
+        "--original-cache-dir", default=str(PROJECT_ROOT / ".cache" / "factscore"),
+        help="Original cache dir to seed atomic fact caches from.",
+    )
     parser.add_argument("--verbose", action="store_true")
     args = parser.parse_args()
 
     load_dotenv(PROJECT_ROOT / ".env")
     setup_logging()
+
+    _seed_atomic_fact_cache(Path(args.original_cache_dir), Path(args.cache_dir))
 
     ablation_entries = read_json(Path(args.ablation_results))
 
