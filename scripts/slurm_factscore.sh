@@ -9,6 +9,23 @@
 set -euo pipefail
 
 ###############################################################################
+# Parse CLI arguments (passed through by sbatch)
+###############################################################################
+CONDITION=""
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --condition)
+            CONDITION="$2"
+            shift 2
+            ;;
+        *)
+            echo "Unknown argument: $1" >&2
+            exit 1
+            ;;
+    esac
+done
+
+###############################################################################
 # Configuration — edit these before submitting
 ###############################################################################
 PROJECT_DIR="${SLURM_SUBMIT_DIR:-$(cd "$(dirname "$0")/.." && pwd)}"
@@ -23,6 +40,7 @@ echo "=== FActScore Ablation on SLURM ==="
 echo "Job ID       : ${SLURM_JOB_ID:-local}"
 echo "Node         : $(hostname)"
 echo "Project dir  : ${PROJECT_DIR}"
+echo "Condition    : ${CONDITION:-all}"
 echo "Start time   : $(date)"
 echo ""
 
@@ -91,14 +109,23 @@ fi
 ###############################################################################
 # 6. Run FActScore ablation
 ###############################################################################
-echo "[5/5] Running FActScore on ablation results ..."
-echo ""
-
-python scripts/run_ablation_with_factscore.py --verbose
+if [ -n "${CONDITION}" ]; then
+    echo "[5/5] Running FActScore for condition: ${CONDITION} ..."
+    echo ""
+    python scripts/run_factscore_single.py --condition "${CONDITION}" --verbose
+else
+    echo "[5/5] Running FActScore on ALL ablation results ..."
+    echo ""
+    python scripts/run_ablation_with_factscore.py --verbose
+fi
 
 echo ""
 echo "=== Done ==="
 echo "End time : $(date)"
-echo "Results  :"
-echo "  outputs/ablation_with_factscore.md"
-echo "  outputs/ablation_with_factscore_raw.json"
+if [ -n "${CONDITION}" ]; then
+    echo "Results  : see run_dir for ${CONDITION}/factscore_results.json"
+else
+    echo "Results  :"
+    echo "  outputs/ablation_with_factscore.md"
+    echo "  outputs/ablation_with_factscore_raw.json"
+fi
