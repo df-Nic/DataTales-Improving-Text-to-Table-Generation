@@ -114,7 +114,7 @@ class OpenRouterModel(LM):
                     )
                     should_retry = (
                         status_code in _RETRYABLE_STATUS_CODES
-                        or isinstance(exc, httpx.TimeoutException)
+                        or isinstance(exc, (httpx.TimeoutException, httpx.TransportError))
                         or (isinstance(exc, ValueError) and status_code is None)
                     )
 
