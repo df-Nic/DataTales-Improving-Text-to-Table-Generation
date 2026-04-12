@@ -148,7 +148,11 @@ def generate_report(
     lines.append(f"- **Timestamp**: {timestamp}")
     lines.append(f"- **Examples per condition**: {max_examples if max_examples else 'all'}")
     lines.append(f"- **Smoke test**: {'yes' if is_smoke_test else 'no'}")
-    lines.append("- **Reinforcement**: enabled for RAG conditions only (`min_reinforcement=1`)")
+    lines.append(
+        "- **Reinforcement**: off for all non-RAG runs; for RAG, off only for "
+        "`rag_zero_shot_no_reinforcement`, otherwise on (`min_reinforcement=1` where enabled). "
+        "See the summary table per condition."
+    )
     lines.append("")
 
     lines.append("## Summary")

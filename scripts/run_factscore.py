@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 from pathlib import Path
 
@@ -23,7 +22,9 @@ from src.utils import get_logger, read_json, read_jsonl, write_json, setup_loggi
 LOGGER = get_logger("factscore_eval")
 
 
-def _load_config(predictions_file: Path) -> RunConfig | None:
+def _load_config(*, predictions_file: Path) -> RunConfig | None:
+    """Load the saved ``RunConfig`` from ``run_metadata.json`` next to the predictions file."""
+
     metadata_path = predictions_file.parent / "run_metadata.json"
     if not metadata_path.exists():
         return None
@@ -77,6 +78,15 @@ def main() -> None:
         sys.exit(1)
 
     output_dir = Path(args.output_dir) if args.output_dir else predictions_file.parent
+
+    run_config = _load_config(predictions_file=predictions_file)
+    if run_config is not None:
+        LOGGER.info(
+            "Run metadata: prompt=%s, model=%s, use_rag=%s",
+            run_config.prompt_name,
+            run_config.model,
+            run_config.use_rag,
+        )
 
     LOGGER.info("Loading predictions from %s", predictions_file)
     predictions = [Prediction(**row) for row in read_jsonl(predictions_file)]

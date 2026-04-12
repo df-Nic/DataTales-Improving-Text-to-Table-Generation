@@ -145,7 +145,7 @@ python3 scripts/evaluate_predictions.py --predictions outputs/runs/<run_dir>/pre
 python3 scripts/run_ablation.py --max-examples 50
 ```
 
-This runs a full-factorial ablation over 6 conditions (zero-shot, one-shot k=1, few-shot k=3, each with and without RAG). Iterative reinforcement (evaluator feedback + extra retrieval) is enabled only for the RAG conditions. For every condition the script generates reports, evaluates them (BLEU-4, numeric factuality, insightfulness), and saves artifacts under `outputs/runs/`.
+This runs **7 conditions** defined in `scripts/run_ablation.py` (`ABLATION_CONDITIONS`): **without RAG** — `zero_shot`, `one_shot` (k=1), `few_shot_3` (k=3); **with RAG** — `rag_zero_shot_no_reinforcement` (RAG only, no iterative refinement), then `rag_zero_shot`, `rag_one_shot`, and `rag_few_shot_3` with iterative reinforcement (`min_reinforcement=1`). Non-RAG conditions never use reinforcement. For every condition the script generates reports, evaluates them (BLEU-4, numeric factuality, insightfulness), and saves artifacts under `outputs/runs/`.
 
 When finished it writes:
 
@@ -216,7 +216,7 @@ python3 scripts/run_factscore.py \
 
 ### 11. Run the ablation study with FActScore
 
-After running the ablation study (step 8), you can score all 6 conditions with FActScore in one command:
+After running the ablation study (step 8), you can score all 7 conditions with FActScore in one command:
 
 ```bash
 python3 scripts/run_ablation_with_factscore.py --verbose
