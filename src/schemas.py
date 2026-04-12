@@ -83,7 +83,7 @@ class RunConfig:
     prepared_dataset_path: str | None = None
 
     backend: str = "openrouter"
-    model: str = "google/gemma-3-27b-it:free"
+    model: str = "google/gemma-3-27b-it"
     prompt_name: str = "baseline_zero_shot"
     linearizer_name: str = "raw"
 

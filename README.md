@@ -139,6 +139,101 @@ To skip the judge-based insightfulness pass and only regenerate BLEU plus factua
 python3 scripts/evaluate_predictions.py --predictions outputs/runs/<run_dir>/predictions.jsonl --skip-insightfulness
 ```
 
+### 8. Run the ablation study (without FActScore)
+
+```bash
+python3 scripts/run_ablation.py --max-examples 50
+```
+
+This runs **7 conditions** defined in `scripts/run_ablation.py` (`ABLATION_CONDITIONS`): **without RAG** — `zero_shot`, `one_shot` (k=1), `few_shot_3` (k=3); **with RAG** — `rag_zero_shot_no_reinforcement` (RAG only, no iterative refinement), then `rag_zero_shot`, `rag_one_shot`, and `rag_few_shot_3` with iterative reinforcement (`min_reinforcement=1`). Non-RAG conditions never use reinforcement. For every condition the script generates reports, evaluates them (BLEU-4, numeric factuality, insightfulness), and saves artifacts under `outputs/runs/`.
+
+When finished it writes:
+
+- `outputs/ablation_results.md` -- human-readable summary table
+- `outputs/ablation_raw_results.json` -- machine-readable results for downstream scripts
+
+For a quick smoke test with only 2 examples per condition:
+
+```bash
+python3 scripts/run_ablation.py --smoke-test
+```
+
+### 9. Set up FActScore (optional)
+
+FActScore decomposes generated reports into atomic facts and scores each fact against the source table data. To use it:
+
+**Install additional dependencies:**
+
+```bash
+pip install -r factscore/requirements.txt
+```
+
+**Download the spaCy English model:**
+
+```bash
+python -m spacy download en_core_web_sm
+```
+
+**Download demo files** (required for atomic fact decomposition):
+
+```bash
+mkdir -p .cache/factscore
+curl -L -o .cache/factscore/demos.zip \
+  "https://drive.google.com/uc?export=download&id=1IseEAflk1qqV0z64eM60Fs3dTgnbgiyt"
+unzip .cache/factscore/demos.zip -d .cache/factscore/
+rm .cache/factscore/demos.zip
+```
+
+**Set your OpenRouter API key** in `.env` (same key used for generation):
+
+```bash
+OPENROUTER_API_KEY=your_key_here
+```
+
+See [`factscore/README.md`](factscore/README.md) for full architecture details and advanced configuration.
+
+### 10. Run FActScore on a single run
+
+```bash
+python3 scripts/run_factscore.py \
+  --predictions outputs/runs/<run_dir>/predictions.jsonl \
+  --verbose
+```
+
+This evaluates all predictions in the given run directory and writes:
+
+- `factscore_results.json` -- per-example atomic fact decisions and scores
+- Updated `metrics.json` -- FActScore fields merged into the existing metrics
+
+By default it uses `openai/gpt-oss-120b` for both atomic fact decomposition and verdict generation. Use `--model` to change the LLM:
+
+```bash
+python3 scripts/run_factscore.py \
+  --predictions outputs/runs/<run_dir>/predictions.jsonl \
+  --model openai/gpt-4o-mini \
+  --verbose
+```
+
+### 11. Run the ablation study with FActScore
+
+After running the ablation study (step 8), you can score all 7 conditions with FActScore in one command:
+
+```bash
+python3 scripts/run_ablation_with_factscore.py --verbose
+```
+
+This reads the existing ablation runs from `outputs/ablation_raw_results.json`, runs FActScore on each condition's predictions, and writes:
+
+- `outputs/ablation_with_factscore.md` -- combined summary table with FActScore alongside BLEU-4, numeric factuality, impact, and significance
+- `outputs/ablation_with_factscore_raw.json` -- machine-readable combined results
+- Per-condition `factscore_results.json` and updated `metrics.json` in each run directory
+
+To use a different LLM for FActScore:
+
+```bash
+python3 scripts/run_ablation_with_factscore.py --model openai/gpt-4o-mini --verbose
+```
+
 ## What Is In DataTales
 
 The clean upstream clone is not a single ready-made table-to-report dataset file. Instead, it contains:

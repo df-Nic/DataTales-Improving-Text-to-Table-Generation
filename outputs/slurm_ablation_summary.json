@@ -1,0 +1,1049 @@
+{
+  "generated_at": "2026-04-12T15:08:40+08:00",
+  "source_runs_root": "slurm_outputs/runs",
+  "reference_files": {
+    "canonical_conditions": "scripts/run_ablation.py",
+    "summary_json": "outputs/slurm_ablation_summary.json",
+    "summary_markdown": "outputs/slurm_ablation_summary.md",
+    "research_report_markdown": "outputs/project_research_report.md",
+    "project_docs": [
+      "README.md",
+      "docs/EXPERIMENT_PLAN.md",
+      "docs/DATATALES_GROUND_TRUTH_AND_EVALUATION.md"
+    ],
+    "papers": [
+      "2410.17859v2.pdf",
+      "2305.14251v2.pdf"
+    ]
+  },
+  "overview": {
+    "num_conditions": 7,
+    "dataset_split": "validate",
+    "examples_per_condition": 50,
+    "generation_models": [
+      "google/gemma-3-27b-it"
+    ],
+    "git_hashes": [
+      "d85430ba2fc4dd1a25bcef47afe6c233643bc6b7"
+    ],
+    "factscore_models": [
+      "openai/gpt-oss-120b"
+    ],
+    "conditions_missing_factscore_with_context": [
+      "few_shot_3"
+    ],
+    "unmatched_run_directories": []
+  },
+  "group_comparison": {
+    "non_rag": {
+      "condition_names": [
+        "zero_shot",
+        "one_shot",
+        "few_shot_3"
+      ],
+      "mean_bleu_4": 0.2947973050425177,
+      "mean_numeric_factuality": 0.9114109458055285,
+      "mean_impact": 3.36,
+      "mean_significance": 3.706666666666667,
+      "mean_factscore": 0.9677943773387078,
+      "mean_factscore_with_context": 0.9634663349005255
+    },
+    "rag": {
+      "condition_names": [
+        "rag_zero_shot_no_reinforcement",
+        "rag_zero_shot",
+        "rag_one_shot",
+        "rag_few_shot_3"
+      ],
+      "mean_bleu_4": 0.40894647564937825,
+      "mean_numeric_factuality": 0.756476565848188,
+      "mean_impact": 4.29,
+      "mean_significance": 4.28,
+      "mean_factscore": 0.6097640931467843,
+      "mean_factscore_with_context": 0.9581848156237406
+    }
+  },
+  "best_by_metric": {
+    "bleu_4": {
+      "condition_name": "rag_few_shot_3",
+      "score": 0.48455315362280466
+    },
+    "numeric_factuality": {
+      "condition_name": "one_shot",
+      "score": 0.9204545454545454
+    },
+    "impact": {
+      "condition_name": "rag_few_shot_3",
+      "score": 4.32
+    },
+    "significance": {
+      "condition_name": "rag_one_shot",
+      "score": 4.34
+    },
+    "factscore": {
+      "condition_name": "few_shot_3",
+      "score": 0.976450462215072
+    },
+    "factscore_with_context": {
+      "condition_name": "one_shot",
+      "score": 0.9695002547953412
+    }
+  },
+  "findings": [
+    "BLEU-4 was highest for `rag_few_shot_3` (0.4846), while paper-style numeric factuality was highest for `one_shot` (0.9205).",
+    "Non-RAG conditions averaged `0.9114` numeric factuality versus `0.7565` for RAG conditions, showing a clear tradeoff between table-grounded precision and the more expansive generations produced with retrieval.",
+    "RAG improved judged insightfulness: mean impact/significance rose from `3.36` / `3.71` without RAG to `4.29` / `4.28` with RAG. `rag_few_shot_3` had the highest impact, while `rag_one_shot` had the highest significance.",
+    "Standard FActScore favored non-RAG conditions (`0.9678` mean) over RAG conditions (`0.6098` mean), with `few_shot_3` achieving the highest table-only FActScore.",
+    "Context-aware FActScore substantially changes the RAG picture: the mean RAG `factscore_with_context` was `0.9582`, with `rag_zero_shot` leading the RAG conditions at `0.9648`. The highest available context-aware score overall was still `one_shot` at `0.9695`.",
+    "Within zero-shot RAG, reinforcement raised numeric factuality from `0.7868` to `0.8093`, but BLEU-4 fell from `0.4120` to `0.2650`.",
+    "The following conditions are missing `factscore_with_context` results and therefore cannot be compared on that metric: `few_shot_3`."
+  ],
+  "runs": [
+    {
+      "condition_name": "zero_shot",
+      "condition_index": 1,
+      "condition_overrides": {
+        "prompt_name": "baseline_zero_shot",
+        "use_rag": false,
+        "few_shot_k": 0,
+        "notes": "ablation: zero-shot, no RAG"
+      },
+      "condition_signature": {
+        "prompt_name": "baseline_zero_shot",
+        "use_rag": false,
+        "few_shot_k": 0,
+        "reinforcement": false,
+        "min_reinforcement": 0
+      },
+      "run_dir": "slurm_outputs/runs/20260409_151926_validate_google-gemma-3-27b-it",
+      "run_dir_name": "20260409_151926_validate_google-gemma-3-27b-it",
+      "timestamp": "2026-04-09T15:25:01+08:00",
+      "git_hash": "d85430ba2fc4dd1a25bcef47afe6c233643bc6b7",
+      "dataset_split": "validate",
+      "num_examples": 50,
+      "generation_model": "google/gemma-3-27b-it",
+      "backend": "openrouter",
+      "prompt_name": "baseline_zero_shot",
+      "linearizer_name": "raw",
+      "config": {
+        "dataset_root": "external/DataTales",
+        "report_filename": "reports.tsv",
+        "historical_span": "1day",
+        "split": "validate",
+        "max_examples": 50,
+        "prepared_dataset_path": "outputs/prepared_datasets/datatales",
+        "backend": "openrouter",
+        "model": "google/gemma-3-27b-it",
+        "prompt_name": "baseline_zero_shot",
+        "linearizer_name": "raw",
+        "temperature": 0.1,
+        "max_tokens": 5000,
+        "timeout": 60,
+        "seed": 42,
+        "judge_model": null,
+        "news_model": null,
+        "few_shot_k": 0,
+        "use_rag": false,
+        "reinforcement": false,
+        "min_reinforcement": 0,
+        "notes": "ablation: zero-shot, no RAG"
+      },
+      "runtime": {
+        "wall_time_sec": 334.8699889581185,
+        "wall_time_min": 5.581166482635308,
+        "average_model_latency_sec": 6.694336279942654,
+        "successful_examples": 50,
+        "failed_examples": 0
+      },
+      "metrics": {
+        "style": {
+          "metric": "BLEU-4",
+          "score": 0.27107791793369374,
+          "num_predictions": 50,
+          "implementation_note": "Matches the paper's style category."
+        },
+        "factuality": {
+          "metric": "paper_numeric_next_token_accuracy",
+          "score": 0.8977719528178244,
+          "correct_numeric_mentions": 685,
+          "total_numeric_mentions": 763,
+          "skipped_predictions": 0,
+          "implementation_note": "Implements the paper's factuality procedure: use Stanza NER to identify numeric entities in the generated report, truncate before each numeric mention, and ask the evaluator model to predict the next numeric token from table context plus sentence prefix."
+        },
+        "insightfulness": {
+          "metric": "llm_judge_insightfulness",
+          "judge_model": "google/gemma-3-27b-it",
+          "average_impact": 3.3,
+          "average_significance": 3.66,
+          "num_predictions": 50,
+          "skipped_predictions": 0,
+          "implementation_note": "The paper uses human evaluation for insightfulness. This repository replaces that step with LLM-as-a-judge scoring."
+        },
+        "factscore": {
+          "metric": "FActScore",
+          "score": 0.9574324150057099,
+          "init_score": 0.9574324150057099,
+          "num_facts_per_response": 26.36,
+          "n_examples": 50,
+          "model": "openai/gpt-oss-120b",
+          "gamma": 10,
+          "retrieval_method": "none"
+        },
+        "factscore_with_context": {
+          "metric": "FActScore (with RAG context)",
+          "score": 0.9574324150057099,
+          "init_score": 0.9574324150057099,
+          "num_facts_per_response": 26.36,
+          "n_examples": 50,
+          "model": "openai/gpt-oss-120b",
+          "gamma": 10,
+          "retrieval_method": "none"
+        }
+      },
+      "artifact_summaries": {
+        "factscore_results": {
+          "metric": "FActScore",
+          "model": "openai/gpt-oss-120b",
+          "gamma": 10,
+          "retrieval_method": "none",
+          "score": 0.9574324150057099,
+          "init_score": 0.9574324150057099,
+          "respond_ratio": 1.0,
+          "num_facts_per_response": 26.36,
+          "n_examples": 50,
+          "skipped_predictions": 0
+        },
+        "factscore_with_context_results": null
+      },
+      "artifact_presence": {
+        "run_metadata_json": true,
+        "metrics_json": true,
+        "factscore_results_json": true,
+        "factscore_with_context_results_json": false
+      },
+      "artifact_paths": {
+        "run_metadata_json": "slurm_outputs/runs/20260409_151926_validate_google-gemma-3-27b-it/run_metadata.json",
+        "metrics_json": "slurm_outputs/runs/20260409_151926_validate_google-gemma-3-27b-it/metrics.json",
+        "factscore_results_json": "slurm_outputs/runs/20260409_151926_validate_google-gemma-3-27b-it/factscore_results.json",
+        "factscore_with_context_results_json": null
+      }
+    },
+    {
+      "condition_name": "one_shot",
+      "condition_index": 2,
+      "condition_overrides": {
+        "prompt_name": "few_shot",
+        "use_rag": false,
+        "few_shot_k": 1,
+        "notes": "ablation: one-shot (k=1), no RAG"
+      },
+      "condition_signature": {
+        "prompt_name": "few_shot",
+        "use_rag": false,
+        "few_shot_k": 1,
+        "reinforcement": false,
+        "min_reinforcement": 0
+      },
+      "run_dir": "slurm_outputs/runs/20260409_153835_validate_google-gemma-3-27b-it",
+      "run_dir_name": "20260409_153835_validate_google-gemma-3-27b-it",
+      "timestamp": "2026-04-09T15:43:12+08:00",
+      "git_hash": "d85430ba2fc4dd1a25bcef47afe6c233643bc6b7",
+      "dataset_split": "validate",
+      "num_examples": 50,
+      "generation_model": "google/gemma-3-27b-it",
+      "backend": "openrouter",
+      "prompt_name": "few_shot",
+      "linearizer_name": "raw",
+      "config": {
+        "dataset_root": "external/DataTales",
+        "report_filename": "reports.tsv",
+        "historical_span": "1day",
+        "split": "validate",
+        "max_examples": 50,
+        "prepared_dataset_path": "outputs/prepared_datasets/datatales",
+        "backend": "openrouter",
+        "model": "google/gemma-3-27b-it",
+        "prompt_name": "few_shot",
+        "linearizer_name": "raw",
+        "temperature": 0.1,
+        "max_tokens": 5000,
+        "timeout": 60,
+        "seed": 42,
+        "judge_model": null,
+        "news_model": null,
+        "few_shot_k": 1,
+        "use_rag": false,
+        "reinforcement": false,
+        "min_reinforcement": 0,
+        "notes": "ablation: one-shot (k=1), no RAG"
+      },
+      "runtime": {
+        "wall_time_sec": 277.2320530000143,
+        "wall_time_min": 4.620534216666905,
+        "average_model_latency_sec": 5.542066064937972,
+        "successful_examples": 50,
+        "failed_examples": 0
+      },
+      "metrics": {
+        "style": {
+          "metric": "BLEU-4",
+          "score": 0.32640577708887153,
+          "num_predictions": 50,
+          "implementation_note": "Matches the paper's style category."
+        },
+        "factuality": {
+          "metric": "paper_numeric_next_token_accuracy",
+          "score": 0.9204545454545454,
+          "correct_numeric_mentions": 648,
+          "total_numeric_mentions": 704,
+          "skipped_predictions": 0,
+          "implementation_note": "Implements the paper's factuality procedure: use Stanza NER to identify numeric entities in the generated report, truncate before each numeric mention, and ask the evaluator model to predict the next numeric token from table context plus sentence prefix."
+        },
+        "insightfulness": {
+          "metric": "llm_judge_insightfulness",
+          "judge_model": "google/gemma-3-27b-it",
+          "average_impact": 3.36,
+          "average_significance": 3.64,
+          "num_predictions": 50,
+          "skipped_predictions": 0,
+          "implementation_note": "The paper uses human evaluation for insightfulness. This repository replaces that step with LLM-as-a-judge scoring."
+        },
+        "factscore": {
+          "metric": "FActScore",
+          "score": 0.9695002547953412,
+          "init_score": 0.9695002547953412,
+          "num_facts_per_response": 23.44,
+          "n_examples": 50,
+          "model": "openai/gpt-oss-120b",
+          "gamma": 10,
+          "retrieval_method": "none"
+        },
+        "factscore_with_context": {
+          "metric": "FActScore (with RAG context)",
+          "score": 0.9695002547953412,
+          "init_score": 0.9695002547953412,
+          "num_facts_per_response": 23.44,
+          "n_examples": 50,
+          "model": "openai/gpt-oss-120b",
+          "gamma": 10,
+          "retrieval_method": "none"
+        }
+      },
+      "artifact_summaries": {
+        "factscore_results": {
+          "metric": "FActScore",
+          "model": "openai/gpt-oss-120b",
+          "gamma": 10,
+          "retrieval_method": "none",
+          "score": 0.9695002547953412,
+          "init_score": 0.9695002547953412,
+          "respond_ratio": 1.0,
+          "num_facts_per_response": 23.44,
+          "n_examples": 50,
+          "skipped_predictions": 0
+        },
+        "factscore_with_context_results": null
+      },
+      "artifact_presence": {
+        "run_metadata_json": true,
+        "metrics_json": true,
+        "factscore_results_json": true,
+        "factscore_with_context_results_json": false
+      },
+      "artifact_paths": {
+        "run_metadata_json": "slurm_outputs/runs/20260409_153835_validate_google-gemma-3-27b-it/run_metadata.json",
+        "metrics_json": "slurm_outputs/runs/20260409_153835_validate_google-gemma-3-27b-it/metrics.json",
+        "factscore_results_json": "slurm_outputs/runs/20260409_153835_validate_google-gemma-3-27b-it/factscore_results.json",
+        "factscore_with_context_results_json": null
+      }
+    },
+    {
+      "condition_name": "few_shot_3",
+      "condition_index": 3,
+      "condition_overrides": {
+        "prompt_name": "few_shot",
+        "use_rag": false,
+        "few_shot_k": 3,
+        "notes": "ablation: few-shot (k=3), no RAG"
+      },
+      "condition_signature": {
+        "prompt_name": "few_shot",
+        "use_rag": false,
+        "few_shot_k": 3,
+        "reinforcement": false,
+        "min_reinforcement": 0
+      },
+      "run_dir": "slurm_outputs/runs/20260409_155553_validate_google-gemma-3-27b-it",
+      "run_dir_name": "20260409_155553_validate_google-gemma-3-27b-it",
+      "timestamp": "2026-04-09T16:00:02+08:00",
+      "git_hash": "d85430ba2fc4dd1a25bcef47afe6c233643bc6b7",
+      "dataset_split": "validate",
+      "num_examples": 50,
+      "generation_model": "google/gemma-3-27b-it",
+      "backend": "openrouter",
+      "prompt_name": "few_shot",
+      "linearizer_name": "raw",
+      "config": {
+        "dataset_root": "external/DataTales",
+        "report_filename": "reports.tsv",
+        "historical_span": "1day",
+        "split": "validate",
+        "max_examples": 50,
+        "prepared_dataset_path": "outputs/prepared_datasets/datatales",
+        "backend": "openrouter",
+        "model": "google/gemma-3-27b-it",
+        "prompt_name": "few_shot",
+        "linearizer_name": "raw",
+        "temperature": 0.1,
+        "max_tokens": 5000,
+        "timeout": 60,
+        "seed": 42,
+        "judge_model": null,
+        "news_model": null,
+        "few_shot_k": 3,
+        "use_rag": false,
+        "reinforcement": false,
+        "min_reinforcement": 0,
+        "notes": "ablation: few-shot (k=3), no RAG"
+      },
+      "runtime": {
+        "wall_time_sec": 249.214450832922,
+        "wall_time_min": 4.1535741805487,
+        "average_model_latency_sec": 4.98160730834119,
+        "successful_examples": 50,
+        "failed_examples": 0
+      },
+      "metrics": {
+        "style": {
+          "metric": "BLEU-4",
+          "score": 0.286908220104988,
+          "num_predictions": 50,
+          "implementation_note": "Matches the paper's style category."
+        },
+        "factuality": {
+          "metric": "paper_numeric_next_token_accuracy",
+          "score": 0.9160063391442155,
+          "correct_numeric_mentions": 578,
+          "total_numeric_mentions": 631,
+          "skipped_predictions": 0,
+          "implementation_note": "Implements the paper's factuality procedure: use Stanza NER to identify numeric entities in the generated report, truncate before each numeric mention, and ask the evaluator model to predict the next numeric token from table context plus sentence prefix."
+        },
+        "insightfulness": {
+          "metric": "llm_judge_insightfulness",
+          "judge_model": "google/gemma-3-27b-it",
+          "average_impact": 3.42,
+          "average_significance": 3.82,
+          "num_predictions": 50,
+          "skipped_predictions": 0,
+          "implementation_note": "The paper uses human evaluation for insightfulness. This repository replaces that step with LLM-as-a-judge scoring."
+        },
+        "factscore": {
+          "metric": "FActScore",
+          "score": 0.976450462215072,
+          "init_score": 0.976450462215072,
+          "num_facts_per_response": 21.1,
+          "n_examples": 50,
+          "model": "openai/gpt-oss-120b",
+          "gamma": 10,
+          "retrieval_method": "none"
+        },
+        "factscore_with_context": {}
+      },
+      "artifact_summaries": {
+        "factscore_results": {
+          "metric": "FActScore",
+          "model": "openai/gpt-oss-120b",
+          "gamma": 10,
+          "retrieval_method": "none",
+          "score": 0.976450462215072,
+          "init_score": 0.976450462215072,
+          "respond_ratio": 1.0,
+          "num_facts_per_response": 21.1,
+          "n_examples": 50,
+          "skipped_predictions": 0
+        },
+        "factscore_with_context_results": null
+      },
+      "artifact_presence": {
+        "run_metadata_json": true,
+        "metrics_json": true,
+        "factscore_results_json": true,
+        "factscore_with_context_results_json": false
+      },
+      "artifact_paths": {
+        "run_metadata_json": "slurm_outputs/runs/20260409_155553_validate_google-gemma-3-27b-it/run_metadata.json",
+        "metrics_json": "slurm_outputs/runs/20260409_155553_validate_google-gemma-3-27b-it/metrics.json",
+        "factscore_results_json": "slurm_outputs/runs/20260409_155553_validate_google-gemma-3-27b-it/factscore_results.json",
+        "factscore_with_context_results_json": null
+      }
+    },
+    {
+      "condition_name": "rag_zero_shot_no_reinforcement",
+      "condition_index": 4,
+      "condition_overrides": {
+        "prompt_name": "rag",
+        "use_rag": true,
+        "few_shot_k": 0,
+        "reinforcement": false,
+        "min_reinforcement": 0,
+        "notes": "ablation: zero-shot + RAG, no reinforcement"
+      },
+      "condition_signature": {
+        "prompt_name": "rag",
+        "use_rag": true,
+        "few_shot_k": 0,
+        "reinforcement": false,
+        "min_reinforcement": 0
+      },
+      "run_dir": "slurm_outputs/runs/20260409_171149_validate_google-gemma-3-27b-it",
+      "run_dir_name": "20260409_171149_validate_google-gemma-3-27b-it",
+      "timestamp": "2026-04-09T17:18:45+08:00",
+      "git_hash": "d85430ba2fc4dd1a25bcef47afe6c233643bc6b7",
+      "dataset_split": "validate",
+      "num_examples": 50,
+      "generation_model": "google/gemma-3-27b-it",
+      "backend": "openrouter",
+      "prompt_name": "rag",
+      "linearizer_name": "raw",
+      "config": {
+        "dataset_root": "external/DataTales",
+        "report_filename": "reports.tsv",
+        "historical_span": "1day",
+        "split": "validate",
+        "max_examples": 50,
+        "prepared_dataset_path": "outputs/prepared_datasets/datatales",
+        "backend": "openrouter",
+        "model": "google/gemma-3-27b-it",
+        "prompt_name": "rag",
+        "linearizer_name": "raw",
+        "temperature": 0.1,
+        "max_tokens": 5000,
+        "timeout": 60,
+        "seed": 42,
+        "judge_model": null,
+        "news_model": null,
+        "few_shot_k": 0,
+        "use_rag": true,
+        "reinforcement": false,
+        "min_reinforcement": 0,
+        "notes": "ablation: zero-shot + RAG, no reinforcement"
+      },
+      "runtime": {
+        "wall_time_sec": 415.7876886660233,
+        "wall_time_min": 6.929794811100389,
+        "average_model_latency_sec": 8.312795230797493,
+        "successful_examples": 50,
+        "failed_examples": 0
+      },
+      "metrics": {
+        "style": {
+          "metric": "BLEU-4",
+          "score": 0.41200226936627704,
+          "num_predictions": 50,
+          "implementation_note": "Matches the paper's style category."
+        },
+        "factuality": {
+          "metric": "paper_numeric_next_token_accuracy",
+          "score": 0.7868020304568528,
+          "correct_numeric_mentions": 465,
+          "total_numeric_mentions": 591,
+          "skipped_predictions": 0,
+          "implementation_note": "Implements the paper's factuality procedure: use Stanza NER to identify numeric entities in the generated report, truncate before each numeric mention, and ask the evaluator model to predict the next numeric token from table context plus sentence prefix."
+        },
+        "insightfulness": {
+          "metric": "llm_judge_insightfulness",
+          "judge_model": "google/gemma-3-27b-it",
+          "average_impact": 4.26,
+          "average_significance": 4.2,
+          "num_predictions": 50,
+          "skipped_predictions": 0,
+          "implementation_note": "The paper uses human evaluation for insightfulness. This repository replaces that step with LLM-as-a-judge scoring."
+        },
+        "factscore": {
+          "metric": "FActScore",
+          "score": 0.6620721125770456,
+          "init_score": 0.6620721125770456,
+          "num_facts_per_response": 34.12,
+          "n_examples": 50,
+          "model": "openai/gpt-oss-120b",
+          "gamma": 10,
+          "retrieval_method": "none"
+        },
+        "factscore_with_context": {
+          "metric": "FActScore (with RAG context)",
+          "score": 0.9646804053031474,
+          "init_score": 0.9646804053031474,
+          "num_facts_per_response": 34.12,
+          "n_examples": 50,
+          "model": "openai/gpt-oss-120b",
+          "gamma": 10,
+          "retrieval_method": "none"
+        }
+      },
+      "artifact_summaries": {
+        "factscore_results": {
+          "metric": "FActScore",
+          "model": "openai/gpt-oss-120b",
+          "gamma": 10,
+          "retrieval_method": "none",
+          "score": 0.6620721125770456,
+          "init_score": 0.6620721125770456,
+          "respond_ratio": 1.0,
+          "num_facts_per_response": 34.12,
+          "n_examples": 50,
+          "skipped_predictions": 0
+        },
+        "factscore_with_context_results": {
+          "metric": "FActScore (with RAG context)",
+          "model": "openai/gpt-oss-120b",
+          "gamma": 10,
+          "retrieval_method": "none",
+          "score": 0.9646804053031474,
+          "init_score": 0.9646804053031474,
+          "respond_ratio": 1.0,
+          "num_facts_per_response": 34.12,
+          "n_examples": 50,
+          "skipped_predictions": 0
+        }
+      },
+      "artifact_presence": {
+        "run_metadata_json": true,
+        "metrics_json": true,
+        "factscore_results_json": true,
+        "factscore_with_context_results_json": true
+      },
+      "artifact_paths": {
+        "run_metadata_json": "slurm_outputs/runs/20260409_171149_validate_google-gemma-3-27b-it/run_metadata.json",
+        "metrics_json": "slurm_outputs/runs/20260409_171149_validate_google-gemma-3-27b-it/metrics.json",
+        "factscore_results_json": "slurm_outputs/runs/20260409_171149_validate_google-gemma-3-27b-it/factscore_results.json",
+        "factscore_with_context_results_json": "slurm_outputs/runs/20260409_171149_validate_google-gemma-3-27b-it/factscore_with_context_results.json"
+      }
+    },
+    {
+      "condition_name": "rag_zero_shot",
+      "condition_index": 5,
+      "condition_overrides": {
+        "prompt_name": "rag",
+        "use_rag": true,
+        "few_shot_k": 0,
+        "reinforcement": true,
+        "min_reinforcement": 1,
+        "notes": "ablation: zero-shot + RAG + reinforcement"
+      },
+      "condition_signature": {
+        "prompt_name": "rag",
+        "use_rag": true,
+        "few_shot_k": 0,
+        "reinforcement": true,
+        "min_reinforcement": 1
+      },
+      "run_dir": "slurm_outputs/runs/20260409_183455_validate_google-gemma-3-27b-it",
+      "run_dir_name": "20260409_183455_validate_google-gemma-3-27b-it",
+      "timestamp": "2026-04-09T20:17:53+08:00",
+      "git_hash": "d85430ba2fc4dd1a25bcef47afe6c233643bc6b7",
+      "dataset_split": "validate",
+      "num_examples": 50,
+      "generation_model": "google/gemma-3-27b-it",
+      "backend": "openrouter",
+      "prompt_name": "rag",
+      "linearizer_name": "raw",
+      "config": {
+        "dataset_root": "external/DataTales",
+        "report_filename": "reports.tsv",
+        "historical_span": "1day",
+        "split": "validate",
+        "max_examples": 50,
+        "prepared_dataset_path": "outputs/prepared_datasets/datatales",
+        "backend": "openrouter",
+        "model": "google/gemma-3-27b-it",
+        "prompt_name": "rag",
+        "linearizer_name": "raw",
+        "temperature": 0.1,
+        "max_tokens": 5000,
+        "timeout": 60,
+        "seed": 42,
+        "judge_model": null,
+        "news_model": null,
+        "few_shot_k": 0,
+        "use_rag": true,
+        "reinforcement": true,
+        "min_reinforcement": 1,
+        "notes": "ablation: zero-shot + RAG + reinforcement"
+      },
+      "runtime": {
+        "wall_time_sec": 6178.0106855419,
+        "wall_time_min": 102.96684475903166,
+        "average_model_latency_sec": 21.644595536650158,
+        "successful_examples": 50,
+        "failed_examples": 0
+      },
+      "metrics": {
+        "style": {
+          "metric": "BLEU-4",
+          "score": 0.26496839864863425,
+          "num_predictions": 50,
+          "implementation_note": "Matches the paper's style category."
+        },
+        "factuality": {
+          "metric": "paper_numeric_next_token_accuracy",
+          "score": 0.8092783505154639,
+          "correct_numeric_mentions": 471,
+          "total_numeric_mentions": 582,
+          "skipped_predictions": 0,
+          "implementation_note": "Implements the paper's factuality procedure: use Stanza NER to identify numeric entities in the generated report, truncate before each numeric mention, and ask the evaluator model to predict the next numeric token from table context plus sentence prefix."
+        },
+        "insightfulness": {
+          "metric": "llm_judge_insightfulness",
+          "judge_model": "google/gemma-3-27b-it",
+          "average_impact": 4.28,
+          "average_significance": 4.3,
+          "num_predictions": 50,
+          "skipped_predictions": 0,
+          "implementation_note": "The paper uses human evaluation for insightfulness. This repository replaces that step with LLM-as-a-judge scoring."
+        },
+        "factscore": {
+          "metric": "FActScore",
+          "score": 0.6373780242265474,
+          "init_score": 0.6390138570761017,
+          "num_facts_per_response": 35.98,
+          "n_examples": 50,
+          "model": "openai/gpt-oss-120b",
+          "gamma": 10,
+          "retrieval_method": "none"
+        },
+        "factscore_with_context": {
+          "metric": "FActScore (with RAG context)",
+          "score": 0.9647729339388132,
+          "init_score": 0.9668761476025258,
+          "num_facts_per_response": 35.98,
+          "n_examples": 50,
+          "model": "openai/gpt-oss-120b",
+          "gamma": 10,
+          "retrieval_method": "none"
+        }
+      },
+      "artifact_summaries": {
+        "factscore_results": {
+          "metric": "FActScore",
+          "model": "openai/gpt-oss-120b",
+          "gamma": 10,
+          "retrieval_method": "none",
+          "score": 0.6373780242265474,
+          "init_score": 0.6390138570761017,
+          "respond_ratio": 1.0,
+          "num_facts_per_response": 35.98,
+          "n_examples": 50,
+          "skipped_predictions": 0
+        },
+        "factscore_with_context_results": {
+          "metric": "FActScore (with RAG context)",
+          "model": "openai/gpt-oss-120b",
+          "gamma": 10,
+          "retrieval_method": "none",
+          "score": 0.9647729339388132,
+          "init_score": 0.9668761476025258,
+          "respond_ratio": 1.0,
+          "num_facts_per_response": 35.98,
+          "n_examples": 50,
+          "skipped_predictions": 0
+        }
+      },
+      "artifact_presence": {
+        "run_metadata_json": true,
+        "metrics_json": true,
+        "factscore_results_json": true,
+        "factscore_with_context_results_json": true
+      },
+      "artifact_paths": {
+        "run_metadata_json": "slurm_outputs/runs/20260409_183455_validate_google-gemma-3-27b-it/run_metadata.json",
+        "metrics_json": "slurm_outputs/runs/20260409_183455_validate_google-gemma-3-27b-it/metrics.json",
+        "factscore_results_json": "slurm_outputs/runs/20260409_183455_validate_google-gemma-3-27b-it/factscore_results.json",
+        "factscore_with_context_results_json": "slurm_outputs/runs/20260409_183455_validate_google-gemma-3-27b-it/factscore_with_context_results.json"
+      }
+    },
+    {
+      "condition_name": "rag_one_shot",
+      "condition_index": 6,
+      "condition_overrides": {
+        "prompt_name": "rag_few_shot",
+        "use_rag": true,
+        "few_shot_k": 1,
+        "reinforcement": true,
+        "min_reinforcement": 1,
+        "notes": "ablation: one-shot (k=1) + RAG + reinforcement"
+      },
+      "condition_signature": {
+        "prompt_name": "rag_few_shot",
+        "use_rag": true,
+        "few_shot_k": 1,
+        "reinforcement": true,
+        "min_reinforcement": 1
+      },
+      "run_dir": "slurm_outputs/runs/20260409_211746_validate_google-gemma-3-27b-it",
+      "run_dir_name": "20260409_211746_validate_google-gemma-3-27b-it",
+      "timestamp": "2026-04-09T22:45:09+08:00",
+      "git_hash": "d85430ba2fc4dd1a25bcef47afe6c233643bc6b7",
+      "dataset_split": "validate",
+      "num_examples": 50,
+      "generation_model": "google/gemma-3-27b-it",
+      "backend": "openrouter",
+      "prompt_name": "rag_few_shot",
+      "linearizer_name": "raw",
+      "config": {
+        "dataset_root": "external/DataTales",
+        "report_filename": "reports.tsv",
+        "historical_span": "1day",
+        "split": "validate",
+        "max_examples": 50,
+        "prepared_dataset_path": "outputs/prepared_datasets/datatales",
+        "backend": "openrouter",
+        "model": "google/gemma-3-27b-it",
+        "prompt_name": "rag_few_shot",
+        "linearizer_name": "raw",
+        "temperature": 0.1,
+        "max_tokens": 5000,
+        "timeout": 60,
+        "seed": 42,
+        "judge_model": null,
+        "news_model": null,
+        "few_shot_k": 1,
+        "use_rag": true,
+        "reinforcement": true,
+        "min_reinforcement": 1,
+        "notes": "ablation: one-shot (k=1) + RAG + reinforcement"
+      },
+      "runtime": {
+        "wall_time_sec": 5242.8724969581235,
+        "wall_time_min": 87.3812082826354,
+        "average_model_latency_sec": 23.061048924946228,
+        "successful_examples": 50,
+        "failed_examples": 0
+      },
+      "metrics": {
+        "style": {
+          "metric": "BLEU-4",
+          "score": 0.4742620809597971,
+          "num_predictions": 50,
+          "implementation_note": "Matches the paper's style category."
+        },
+        "factuality": {
+          "metric": "paper_numeric_next_token_accuracy",
+          "score": 0.7231329690346083,
+          "correct_numeric_mentions": 397,
+          "total_numeric_mentions": 549,
+          "skipped_predictions": 0,
+          "implementation_note": "Implements the paper's factuality procedure: use Stanza NER to identify numeric entities in the generated report, truncate before each numeric mention, and ask the evaluator model to predict the next numeric token from table context plus sentence prefix."
+        },
+        "insightfulness": {
+          "metric": "llm_judge_insightfulness",
+          "judge_model": "google/gemma-3-27b-it",
+          "average_impact": 4.3,
+          "average_significance": 4.34,
+          "num_predictions": 50,
+          "skipped_predictions": 0,
+          "implementation_note": "The paper uses human evaluation for insightfulness. This repository replaces that step with LLM-as-a-judge scoring."
+        },
+        "factscore": {
+          "metric": "FActScore",
+          "score": 0.5787573924165654,
+          "init_score": 0.5787573924165654,
+          "num_facts_per_response": 31.3,
+          "n_examples": 50,
+          "model": "openai/gpt-oss-120b",
+          "gamma": 10,
+          "retrieval_method": "none"
+        },
+        "factscore_with_context": {
+          "metric": "FActScore (with RAG context)",
+          "score": 0.9581690618940111,
+          "init_score": 0.9581690618940111,
+          "num_facts_per_response": 31.3,
+          "n_examples": 50,
+          "model": "openai/gpt-oss-120b",
+          "gamma": 10,
+          "retrieval_method": "none"
+        }
+      },
+      "artifact_summaries": {
+        "factscore_results": {
+          "metric": "FActScore",
+          "model": "openai/gpt-oss-120b",
+          "gamma": 10,
+          "retrieval_method": "none",
+          "score": 0.5787573924165654,
+          "init_score": 0.5787573924165654,
+          "respond_ratio": 1.0,
+          "num_facts_per_response": 31.3,
+          "n_examples": 50,
+          "skipped_predictions": 0
+        },
+        "factscore_with_context_results": {
+          "metric": "FActScore (with RAG context)",
+          "model": "openai/gpt-oss-120b",
+          "gamma": 10,
+          "retrieval_method": "none",
+          "score": 0.9581690618940111,
+          "init_score": 0.9581690618940111,
+          "respond_ratio": 1.0,
+          "num_facts_per_response": 31.3,
+          "n_examples": 50,
+          "skipped_predictions": 0
+        }
+      },
+      "artifact_presence": {
+        "run_metadata_json": true,
+        "metrics_json": true,
+        "factscore_results_json": true,
+        "factscore_with_context_results_json": true
+      },
+      "artifact_paths": {
+        "run_metadata_json": "slurm_outputs/runs/20260409_211746_validate_google-gemma-3-27b-it/run_metadata.json",
+        "metrics_json": "slurm_outputs/runs/20260409_211746_validate_google-gemma-3-27b-it/metrics.json",
+        "factscore_results_json": "slurm_outputs/runs/20260409_211746_validate_google-gemma-3-27b-it/factscore_results.json",
+        "factscore_with_context_results_json": "slurm_outputs/runs/20260409_211746_validate_google-gemma-3-27b-it/factscore_with_context_results.json"
+      }
+    },
+    {
+      "condition_name": "rag_few_shot_3",
+      "condition_index": 7,
+      "condition_overrides": {
+        "prompt_name": "rag_few_shot",
+        "use_rag": true,
+        "few_shot_k": 3,
+        "reinforcement": true,
+        "min_reinforcement": 1,
+        "notes": "ablation: few-shot (k=3) + RAG + reinforcement"
+      },
+      "condition_signature": {
+        "prompt_name": "rag_few_shot",
+        "use_rag": true,
+        "few_shot_k": 3,
+        "reinforcement": true,
+        "min_reinforcement": 1
+      },
+      "run_dir": "slurm_outputs/runs/20260409_234944_validate_google-gemma-3-27b-it",
+      "run_dir_name": "20260409_234944_validate_google-gemma-3-27b-it",
+      "timestamp": "2026-04-10T01:44:21+08:00",
+      "git_hash": "d85430ba2fc4dd1a25bcef47afe6c233643bc6b7",
+      "dataset_split": "validate",
+      "num_examples": 50,
+      "generation_model": "google/gemma-3-27b-it",
+      "backend": "openrouter",
+      "prompt_name": "rag_few_shot",
+      "linearizer_name": "raw",
+      "config": {
+        "dataset_root": "external/DataTales",
+        "report_filename": "reports.tsv",
+        "historical_span": "1day",
+        "split": "validate",
+        "max_examples": 50,
+        "prepared_dataset_path": "outputs/prepared_datasets/datatales",
+        "backend": "openrouter",
+        "model": "google/gemma-3-27b-it",
+        "prompt_name": "rag_few_shot",
+        "linearizer_name": "raw",
+        "temperature": 0.1,
+        "max_tokens": 5000,
+        "timeout": 60,
+        "seed": 42,
+        "judge_model": null,
+        "news_model": null,
+        "few_shot_k": 3,
+        "use_rag": true,
+        "reinforcement": true,
+        "min_reinforcement": 1,
+        "notes": "ablation: few-shot (k=3) + RAG + reinforcement"
+      },
+      "runtime": {
+        "wall_time_sec": 6876.9872104169335,
+        "wall_time_min": 114.61645350694889,
+        "average_model_latency_sec": 34.74855992914643,
+        "successful_examples": 50,
+        "failed_examples": 0
+      },
+      "metrics": {
+        "style": {
+          "metric": "BLEU-4",
+          "score": 0.48455315362280466,
+          "num_predictions": 50,
+          "implementation_note": "Matches the paper's style category."
+        },
+        "factuality": {
+          "metric": "paper_numeric_next_token_accuracy",
+          "score": 0.7066929133858267,
+          "correct_numeric_mentions": 359,
+          "total_numeric_mentions": 508,
+          "skipped_predictions": 0,
+          "implementation_note": "Implements the paper's factuality procedure: use Stanza NER to identify numeric entities in the generated report, truncate before each numeric mention, and ask the evaluator model to predict the next numeric token from table context plus sentence prefix."
+        },
+        "insightfulness": {
+          "metric": "llm_judge_insightfulness",
+          "judge_model": "google/gemma-3-27b-it",
+          "average_impact": 4.32,
+          "average_significance": 4.28,
+          "num_predictions": 50,
+          "skipped_predictions": 0,
+          "implementation_note": "The paper uses human evaluation for insightfulness. This repository replaces that step with LLM-as-a-judge scoring."
+        },
+        "factscore": {
+          "metric": "FActScore",
+          "score": 0.5608488433669786,
+          "init_score": 0.5608488433669786,
+          "num_facts_per_response": 30.62,
+          "n_examples": 50,
+          "model": "openai/gpt-oss-120b",
+          "gamma": 10,
+          "retrieval_method": "none"
+        },
+        "factscore_with_context": {
+          "metric": "FActScore (with RAG context)",
+          "score": 0.9451168613589903,
+          "init_score": 0.9451168613589903,
+          "num_facts_per_response": 30.62,
+          "n_examples": 50,
+          "model": "openai/gpt-oss-120b",
+          "gamma": 10,
+          "retrieval_method": "none"
+        }
+      },
+      "artifact_summaries": {
+        "factscore_results": {
+          "metric": "FActScore",
+          "model": "openai/gpt-oss-120b",
+          "gamma": 10,
+          "retrieval_method": "none",
+          "score": 0.5608488433669786,
+          "init_score": 0.5608488433669786,
+          "respond_ratio": 1.0,
+          "num_facts_per_response": 30.62,
+          "n_examples": 50,
+          "skipped_predictions": 0
+        },
+        "factscore_with_context_results": {
+          "metric": "FActScore (with RAG context)",
+          "model": "openai/gpt-oss-120b",
+          "gamma": 10,
+          "retrieval_method": "none",
+          "score": 0.9451168613589903,
+          "init_score": 0.9451168613589903,
+          "respond_ratio": 1.0,
+          "num_facts_per_response": 30.62,
+          "n_examples": 50,
+          "skipped_predictions": 0
+        }
+      },
+      "artifact_presence": {
+        "run_metadata_json": true,
+        "metrics_json": true,
+        "factscore_results_json": true,
+        "factscore_with_context_results_json": true
+      },
+      "artifact_paths": {
+        "run_metadata_json": "slurm_outputs/runs/20260409_234944_validate_google-gemma-3-27b-it/run_metadata.json",
+        "metrics_json": "slurm_outputs/runs/20260409_234944_validate_google-gemma-3-27b-it/metrics.json",
+        "factscore_results_json": "slurm_outputs/runs/20260409_234944_validate_google-gemma-3-27b-it/factscore_results.json",
+        "factscore_with_context_results_json": "slurm_outputs/runs/20260409_234944_validate_google-gemma-3-27b-it/factscore_with_context_results.json"
+      }
+    }
+  ]
+}

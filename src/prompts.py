@@ -191,10 +191,61 @@ Table:
     ]
 
 
+def build_rag_few_shot_prompt(example: Example, linearized_table: str, config: RunConfig) -> list[dict[str, str]]:
+    """Build a prompt combining RAG context with few-shot examples."""
+
+    system_message = (
+        "You are an expert financial market analyst. "
+        "Write one professional market report using the provided table data, supplemental news context, and reference examples. "
+        "Do not invent facts, causes, events, or entities that are not supported by the input. "
+        "Prefer precise numeric statements over vague descriptions. "
+        "Avoid filler, bullet points, headings, and self-referential language. "
+        "Return only the final report text."
+    )
+
+    shots = example.extra_context.get("few_shot_examples", [])
+
+    examples_block = ""
+    for i, shot in enumerate(shots, start=1):
+        examples_block += (
+            f"--- Example {i} ---\n"
+            f"Table:\n{shot['linearized_table']}\n"
+            f"Report: {shot['reference_report']}\n\n"
+        )
+
+    user_message = f"""Generate a concise market report from the structured market table, recent news, and reference examples below.
+
+Market: {example.metadata.get("market", "unknown")}
+Source: {example.metadata.get("source", "unknown")}
+Report date: {example.metadata.get("date", "unknown")}
+Historical span: {example.metadata.get("historical_span", "unknown")}
+
+Requirements:
+- Stay grounded in the table and news context.
+- Highlight the most important supported movements, comparisons, and trends.
+- Use exact prices, changes, percentages, or volumes when they are clearly available.
+- Do not speculate beyond the provided data.
+- Use the following news context to provide relevant narrative color and explanations for possible market movements.
+- Write one coherent paragraph in a professional market-recap style.
+
+{examples_block}--- Now generate the report for this table ---
+Table:
+{linearized_table}
+
+{example.extra_context.get("context", "")}
+"""
+
+    return [
+        {"role": "system", "content": system_message},
+        {"role": "user", "content": user_message},
+    ]
+
+
 PROMPT_BUILDERS: dict[str, Callable[[Example, str, RunConfig], list[dict[str, str]]]] = {
     "baseline_zero_shot": build_baseline_prompt,
     "rag": build_rag_prompt,
     "few_shot": build_few_shot_prompt,
+    "rag_few_shot": build_rag_few_shot_prompt,
 }
 
 def get_prompt_builder(name: str) -> Callable[[Example, str, RunConfig], list[dict[str, str]]]:

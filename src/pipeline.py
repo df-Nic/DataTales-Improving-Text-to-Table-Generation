@@ -76,7 +76,7 @@ def run_generation(
                 if not queries or len(queries) == 0:
                     example.extra_context["context"] = "No context available."
                     continue
-                
+
                 LOGGER.info(f"\n\nRetrieving information for {market} {date} {span}\n\n")
                 linearise_response = retrieval_agent.get_information(queries)
                 LOGGER.info(f"\n\nLinearised response for {market} {date} {span}\n\n")
@@ -107,6 +107,9 @@ def run_generation(
     total_latency = 0.0
 
     for example in tqdm(examples, desc="Generating reports", unit="example"):
+        example.extra_context.setdefault("queries", [])
+        example.extra_context.setdefault("context", "")
+        example.extra_context.setdefault("feedback", [])
         tries = 1
         if (config.reinforcement): # Only if we enable reinforcement learning using AI then we increase the number of runs
             tries += config.min_reinforcement
@@ -139,48 +142,43 @@ def run_generation(
                 source_path=example.source_path,
             )
 
-            # Iterative Refinement Logic
             if (i != tries - 1) and config.use_rag:
                 LOGGER.info(f"Iteration {i+1} complete. Getting AI feedback for {example.example_id}...")
-                
-                # Evaluate the current report
+
                 feedback = evaluator_agent.evaluate(example.table, parsed_output["report_text"])
                 example.extra_context["feedback"].append(feedback)
 
                 LOGGER.info("Feedback received")
-                
+
                 if "NO FEEDBACK" not in feedback.upper():
-                    # Get past queries to avoid duplicates
                     past_queries = example.extra_context.get("queries", [])
-                    
-                    # 3. Generate new queries based on feedback
+
                     try:
                         new_queries = question_agent.refine_queries(
-                            market_type=example.metadata["market"], 
-                            date=example.metadata["date"], 
-                            historical_span=example.metadata["historical_span"], 
+                            market_type=example.metadata["market"],
+                            date=example.metadata["date"],
+                            historical_span=example.metadata["historical_span"],
                             data_table=example.table,
                             feedback=feedback,
-                            past_queries=past_queries
+                            past_queries=past_queries,
                         )
-                        
+
                         if new_queries:
-                            LOGGER.info(f"Generated new refinement queries.")
+                            LOGGER.info("Generated new refinement queries.")
                             LOGGER.info(new_queries)
-                            # Append the new queries to our tracking list
                             example.extra_context["queries"].extend(new_queries)
-                            
-                            # Retrieve new context
+
                             new_context = retrieval_agent.get_information(new_queries)
-                            
-                            # Append the new context to the existing context for the next loop
+
                             existing_context = example.extra_context.get("context", "")
                             example.extra_context["context"] = f"{existing_context}\n{new_context}"
-                            
+
                             LOGGER.info(f"Context successfully updated for iteration {i+2}")
                         else:
-                            LOGGER.info("No new queries generated. Proceeding to next iteration with existing context.")
-                    
+                            LOGGER.info(
+                                "No new queries generated. Proceeding to next iteration with existing context."
+                            )
+
                     except Exception as e:
                         LOGGER.error(f"Error during refinement: {str(e)}")
                 else:

@@ -49,7 +49,7 @@ class RetrievalAgent:
     def __init__(self):
 
         self.model = init_chat_model(
-            model = "openai/gpt-oss-120b:free",
+            model = "openai/gpt-oss-120b",
             model_provider = "openai",
             temperature = 0,
             max_tokens = 4096,
@@ -72,7 +72,7 @@ class RetrievalAgent:
         # Format our user query first
         fomatted_query = ""
         for i in range(len(queries)):
-            fomatted_query += f"{i+1}. {queries[i]["query"]}\n"
+            fomatted_query += f"{i+1}. {queries[i]['query']}\n"
         
         # Format our user prompt
         query = self.user_prompt.format(queries = fomatted_query)

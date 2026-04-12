@@ -1,0 +1,29 @@
+# FActScore dependencies
+# Core LM backend (OpenRouter via httpx)
+httpx>=0.27
+python-dotenv>=1.0
+
+# Atomic fact generation
+numpy>=1.24
+nltk>=3.8
+spacy>=3.5
+rank-bm25>=0.2.2
+
+# Retrieval & document stores
+sentence-transformers>=2.2
+langchain>=0.2
+langchain-text-splitters>=0.2
+pandas>=2.0
+tqdm>=4.60
+
+# VectorDB (optional, only needed for vector-based retrieval)
+chromadb>=0.4
+langchain-community>=0.2
+langchain-openai>=0.1
+
+# Local Llama backend (optional, only needed for CLM)
+torch>=2.0
+transformers>=4.30
+
+# Technical analysis (optional, for technical_analysis.py / technical_insights.py)
+ta>=0.10
