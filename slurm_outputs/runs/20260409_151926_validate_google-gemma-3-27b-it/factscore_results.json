@@ -1,0 +1,5636 @@
+{
+  "metric": "FActScore",
+  "model": "openai/gpt-oss-120b",
+  "gamma": 10,
+  "retrieval_method": "none",
+  "score": 0.9574324150057099,
+  "init_score": 0.9574324150057099,
+  "respond_ratio": 1.0,
+  "num_facts_per_response": 26.36,
+  "n_examples": 50,
+  "skipped_predictions": 0,
+  "per_example": [
+    {
+      "example_id": "validate:leaprate:gold:2021-06-24",
+      "factscore": 1.0,
+      "num_facts": 27,
+      "decisions": [
+        {
+          "atom": "The date was June 24, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) closed at 1,774.63 on June 24, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) closed at 1,778.16 on June 23, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The June 24, 2021 close of gold (XAUUSD) was 3.53 points lower than its June 23, 2021 close.",
+          "is_supported": true
+        },
+        {
+          "atom": "The difference between the two closing prices was 3.53 points.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold is identified by the ticker symbol XAUUSD.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold traded in a range between 1773.39 and 1787.3.",
+          "is_supported": true
+        },
+        {
+          "atom": "The low end of the range was 1773.39.",
+          "is_supported": true
+        },
+        {
+          "atom": "The high end of the range was 1787.3.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold’s trading volume was 6062.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior day’s trading volume was 6165.",
+          "is_supported": true
+        },
+        {
+          "atom": "The current volume (6062) was slightly lower than the prior day’s volume (6165).",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index is identified by the ticker symbol DXY00.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index increased by 0.012 points.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index closed at 91.814 on June 24, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index was at 91.802 on June 23, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "No volume was reported for the Dollar Index on June 24, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "No volume was reported for the Dollar Index on June 23, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) closed at 25.934 on June 24 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The June 24 2021 close price for Silver (XAGUSD) was 25.934.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) closed at 25.867 on June 23 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The June 23 2021 close price for Silver (XAGUSD) was 25.867.",
+          "is_supported": true
+        },
+        {
+          "atom": "The June 24 2021 close price was up 0.067 points from the June 23 2021 close price.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) saw a volume increase to 5,021 on June 24 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Silver (XAGUSD) on June 24 2021 was 5,021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Silver (XAGUSD) on June 23 2021 was 4,995.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume increased from 4,995 to 5,021.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:gold:2021-06-29",
+      "factscore": 1.0,
+      "num_facts": 16,
+      "decisions": [
+        {
+          "atom": "The date is June 29, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "On June 29 2021, gold closed at 1760.92 (price per ounce).",
+          "is_supported": true
+        },
+        {
+          "atom": "The June 29 2021 closing price of gold was 17.38 lower than the previous day's closing price.",
+          "is_supported": true
+        },
+        {
+          "atom": "The previous day's (June 28 2021) gold closing price was 1778.3 (price per ounce).",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for gold on June 29 2021 was 6299 (units of volume as reported).",
+          "is_supported": true
+        },
+        {
+          "atom": "The daily high for gold was 1778.52.",
+          "is_supported": true
+        },
+        {
+          "atom": "The daily low for gold was 1752.19.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index increased.",
+          "is_supported": true
+        },
+        {
+          "atom": "On June 28 2021, the Dollar Index was 91.887.",
+          "is_supported": true
+        },
+        {
+          "atom": "On June 29 2021, the Dollar Index was 92.049.",
+          "is_supported": true
+        },
+        {
+          "atom": "The increase was from 91.887 to 92.049 between June 28 2021 and June 29 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver decreased.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of silver on June 28 2021 was 26.098.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of silver on June 29 2021 was 25.754.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price decreased from 26.098 to 25.754.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for silver on June 29 2021 was 5,109.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:gold:2021-06-30",
+      "factscore": 0.8518518518518519,
+      "num_facts": 27,
+      "decisions": [
+        {
+          "atom": "The date is June 30 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold is represented by the ticker symbol **XAUUSD**.",
+          "is_supported": true
+        },
+        {
+          "atom": "On June 30 2021, gold (XAUUSD) closed at **1769.71**.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of gold on June 30 2021 was **1769.71**.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior‑day (June 29 2021) close of gold (XAUUSD) was **1760.92**.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price on June 30 2021 (**1769.71**) was higher than the prior‑day close (**1760.92**).",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold’s price increased from **1760.92** to **1769.71**.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading instrument is gold.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading day referenced is June 29 2021.",
+          "is_supported": false
+        },
+        {
+          "atom": "Gold’s trading range for the day was between a low of 1 753.31 and a high of 1 772.81.",
+          "is_supported": true
+        },
+        {
+          "atom": "The low price for gold on that day was 1 753.31.",
+          "is_supported": true
+        },
+        {
+          "atom": "The high price for gold on that day was 1 772.81.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for gold increased to 6 445 on June 29 2021.",
+          "is_supported": false
+        },
+        {
+          "atom": "The trading volume for gold before the increase was 6 299.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume change on June 29 2021 was an increase from 6 299 to 6 445.",
+          "is_supported": false
+        },
+        {
+          "atom": "The Dollar Index is abbreviated DXY00.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index increased.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index closed at 92.436 on June 30 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index closed at 92.049 on June 29 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing value on June 30 2021 (92.436) was higher than the closing value on June 29 2021 (92.049).",
+          "is_supported": true
+        },
+        {
+          "atom": "No trading volume was reported for the Dollar Index on June 30 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "No trading volume was reported for the Dollar Index on June 29 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "There was no reported volume for either day (June.",
+          "is_supported": false
+        },
+        {
+          "atom": "Silver is represented by the ticker symbol **XAGUSD**.",
+          "is_supported": true
+        },
+        {
+          "atom": "On **June 30 2021**, Silver (XAGUSD) **closed at 26.11**.",
+          "is_supported": true
+        },
+        {
+          "atom": "On **June 29 2021**, Silver (XAGUSD) **closed at 25.754**.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of Silver (XAGUSD) **increased** from 25.754 on June 29 2021 to 26.11 on June.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:gold:2021-07-06",
+      "factscore": 0.96,
+      "num_facts": 25,
+      "decisions": [
+        {
+          "atom": "The date is July 6, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold is represented by the ticker symbol XAUUSD.",
+          "is_supported": true
+        },
+        {
+          "atom": "On July 6, 2021, gold closed at 1,796.58.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior day’s (July 5, 2021) close for gold was 1,791.59.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold increased from the prior day’s close of 1,791.59 to 1,796.58.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for gold increased to 6,360.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for gold was 5,776 before the increase.",
+          "is_supported": true
+        },
+        {
+          "atom": "The increase in trading volume occurred on July 5 2021.",
+          "is_supported": false
+        },
+        {
+          "atom": "The high price for gold on July 6 was 1813.92.",
+          "is_supported": true
+        },
+        {
+          "atom": "The low price for gold on July 6 was 1791.07.",
+          "is_supported": true
+        },
+        {
+          "atom": "The commodity referenced is gold.",
+          "is_supported": true
+        },
+        {
+          "atom": "The date referenced is July 6.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index is also known as DXY00.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index increased.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index closed at 92.546 on July 6.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index closed at 92.212 on July 5.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing value on July 6 (92.546) is higher than the closing value on July 5 (92.212).",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver trades under the symbol XAGUSD.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver decreased from a closing price of 26.461 on July 5 to 26.136 on July 6.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of Silver on July 5 was 26.461.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of Silver on July 6 was 26.136.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume of Silver on July 5 was 4,558.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume of Silver on July 6 was 5,340.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver’s trading volume increased from 4,558 to 5,340.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver’s price fell between July 5 and July 6.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:gold:2021-07-09",
+      "factscore": 0.8846153846153846,
+      "num_facts": 26,
+      "decisions": [
+        {
+          "atom": "The date is July 9, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold is represented by the ticker symbol XAUUSD.",
+          "is_supported": true
+        },
+        {
+          "atom": "On July 9, 2021, gold (XAUUSD) closed at 1807.72.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior day’s (July 8, 2021) close for gold was 1801.86.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of 1807.72 is higher than the prior day’s close of 1801.86.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold increased from the prior day’s close to the close on July 9, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for gold rose to 6943.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for gold rose from 6041.",
+          "is_supported": true
+        },
+        {
+          "atom": "The change occurred on July 8, 2021.",
+          "is_supported": false
+        },
+        {
+          "atom": "On July 8, 2021, the trading volume for gold was 6943 (up from 6041).",
+          "is_supported": false
+        },
+        {
+          "atom": "The Dollar Index has the ticker symbol DXY00.",
+          "is_supported": true
+        },
+        {
+          "atom": "On July 8 2021, the Dollar Index (DXY00) was 92.417.",
+          "is_supported": true
+        },
+        {
+          "atom": "On July 9 2021, the Dollar Index (DXY00) was 92.13.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) decreased from 92.417 on July 8 2021 to 92.13 on July 9 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume for the Dollar Index (DXY00) was 0 on July 8 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume for the Dollar Index (DXY00) was 0 on July 9 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume for the Dollar.",
+          "is_supported": false
+        },
+        {
+          "atom": "Silver (XAGUSD) increased in price.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) closed at 26.086 on July 9 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) closed at 25.921 on July 8 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Silver (XAGUSD) on July 9 2021 was 5,540.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Silver (XAGUSD) on July 8 2021 was 5,073.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume increased from 5,073 to 5,540 between July 8 2021 and July 9 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price increase was accompanied by an increase in volume.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold’s daily high was 1811.88.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold’s daily low was 1796.66.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:gold:2021-07-15",
+      "factscore": 1.0,
+      "num_facts": 22,
+      "decisions": [
+        {
+          "atom": "The date is July 15, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "On July 15, 2021, gold closed at 1829.32.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior day’s (July 14, 2021) gold close was 1827.48.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold’s price increased from the prior day’s close to the July 15 close.",
+          "is_supported": true
+        },
+        {
+          "atom": "The increase amount was 1.84 (1829.32 − 1827.48).",
+          "is_supported": true
+        },
+        {
+          "atom": "Intraday trading had a high of 1832.87.",
+          "is_supported": true
+        },
+        {
+          "atom": "Intraday trading had a low of 1820.92.",
+          "is_supported": true
+        },
+        {
+          "atom": "Intraday trading had a volume of 6120.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index exhibited an increase.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index closed at 92.624 on July 15th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index closed at 92.41 on July 14th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing value on July 15th (92.624) is higher than the closing value on July 14th (92.41).",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index traded with a volume of 0 on July 15th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index traded with a volume of 0 on July 14th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index traded with a volume of 0 on both July 14th and July 15th.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver increased.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver closed at 26.329 on July 15th.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver closed at 26.232 on July 14th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price on July 15th was higher than the closing price on July 14th.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver’s trading volume increased to 5,000.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume was 4,925 before the increase.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume increased from 4,925 to 5,000.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:gold:2021-07-20",
+      "factscore": 1.0,
+      "num_facts": 23,
+      "decisions": [
+        {
+          "atom": "The date is July 20 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (ticker XAUUSD) closed at 1 810 on July 20 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price decreased by 2.49 from the prior day’s close.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior day’s close was 1 812.49.",
+          "is_supported": true
+        },
+        {
+          "atom": "Intraday trading saw a high of 1823.69.",
+          "is_supported": true
+        },
+        {
+          "atom": "Intraday trading saw a low of 1805.77.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold volume increased to 6590.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold volume was 5946 before the increase.",
+          "is_supported": true
+        },
+        {
+          "atom": "The increase occurred on July 19, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index is identified as DXY00.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index increased between July 19 2021 and July 20 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "On July 19 2021, the Dollar Index value was 92.891.",
+          "is_supported": true
+        },
+        {
+          "atom": "On July 20 2021, the Dollar Index value was 92.973.",
+          "is_supported": true
+        },
+        {
+          "atom": "The increase in the Dollar Index between July 19 2021 and July 20 2021 was from 92.891 to 92.973.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for the Dollar Index was 0 on July 19 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for the Dollar Index was 0 on July 20 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume remained at 0.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) closed at 24.913 on July 20, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) closed at 25.165 on July 19, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price on July 20, 2021 was lower than the closing price on July 19, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Silver (XAGUSD) on July 20, 2021 was 5 118.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Silver (XAGUSD) on July 19, 2021 was 4 819.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume increased from 4 819 to 5 118.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:gold:2021-07-22",
+      "factscore": 1.0,
+      "num_facts": 22,
+      "decisions": [
+        {
+          "atom": "The date is July 22, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) closed at 1806.41 on July 22, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior day’s close for gold (XAUUSD) was 1803.15.",
+          "is_supported": true
+        },
+        {
+          "atom": "The close on July 22, 2021 was higher than the prior day’s close.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) increased from 1803.",
+          "is_supported": true
+        },
+        {
+          "atom": "Intraday trading had a high of 1807.58.",
+          "is_supported": true
+        },
+        {
+          "atom": "Intraday trading had a low of 1793.41.",
+          "is_supported": true
+        },
+        {
+          "atom": "Intraday trading had a volume of 6187.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index is identified by the ticker symbol DXY00.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) closed at 92.822 on July 22, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) closed at 92.754 on July 21, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing value on July 22, 2021 (92.822) was higher than the closing value on July 21, 2021 (92.754).",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) increased.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) closed at 25.403 on July 22 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) closed at 25.257 on July 21 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price on July 22 2021 (25.403) was higher than the closing price on July 21 2021 (25.257).",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Silver (XAGUSD) on July 22 2021 was 4,928.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold volume decreased.",
+          "is_supported": true
+        },
+        {
+          "atom": "The decrease was slight.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold volume was 6202 at the earlier reported date.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold volume was 6187 at the later reported date.",
+          "is_supported": true
+        },
+        {
+          "atom": "The decrease occurred between the two reported dates.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:gold:2021-07-26",
+      "factscore": 0.9411764705882353,
+      "num_facts": 17,
+      "decisions": [
+        {
+          "atom": "The date was July 26, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The instrument was gold futures, symbol XAUUSD.",
+          "is_supported": false
+        },
+        {
+          "atom": "Gold futures (XAUUSD) closed at 1 797.22 on that date.",
+          "is_supported": true
+        },
+        {
+          "atom": "During the trading session, the low price was 1 796.47.",
+          "is_supported": true
+        },
+        {
+          "atom": "During the trading session, the high price was 1 810.88.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume was 6 352.",
+          "is_supported": true
+        },
+        {
+          "atom": "The opening price for gold was 1801.68.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index is identified as DXY00.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index opened at 92.89.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index reached a high of 92.959.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index reached a low of 92.531.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index closed at 92.649.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index had zero reported volume.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) traded within a range of 25.137 to 25.413.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) opened at 25.163.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) closed at 25.171.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) had a trading volume of 4,834.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:gold:2021-07-29",
+      "factscore": 1.0,
+      "num_facts": 22,
+      "decisions": [
+        {
+          "atom": "The date is July 29 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold futures (ticker XAUUSD) closed at 1,827.74 on July 29 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior day’s close for gold futures (XAUUSD) was 1,806.65.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of 1,827.74 represents an increase from the prior day’s close of 1,806.65.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for gold increased.",
+          "is_supported": true
+        },
+        {
+          "atom": "The increased trading volume for gold was 6,548.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for gold before the increase was 6,444.",
+          "is_supported": true
+        },
+        {
+          "atom": "The increase occurred on July 28, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The high for gold on July 29 was 1832.17.",
+          "is_supported": true
+        },
+        {
+          "atom": "The low for gold on July 29 was 1805.47.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index is identified by the ticker symbol **DXY00**.",
+          "is_supported": true
+        },
+        {
+          "atom": "On **July 28 2021**, the Dollar Index (DXY00) closed at **92.322**.",
+          "is_supported": true
+        },
+        {
+          "atom": "On **July 29 2021**, the Dollar Index (DXY00) closed at **91.864**.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) **decreased** from **92.322** to **91.864** between July 28 2021 and July 29 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "During this period, the **trading volume** for the Dollar Index (DXY00) **remained at 0**.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver futures (XAGUSD) increased.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver futures (XAGUSD) closed at 25.502 on July 29 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver futures (XAGUSD) closed at 24.957 on July 28 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price on July 29 2021 was higher than the closing price on July 28 2021 (25.502 > 24.957).",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume of Silver futures (XAGUSD) increased to 5 017.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume of Silver futures (XAGUSD) was 4 963 on July 28 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume increased from 4 963 to 5 017.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:gold:2021-07-30",
+      "factscore": 0.88,
+      "num_facts": 25,
+      "decisions": [
+        {
+          "atom": "The date is July 30 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) closed at 1813.78 on July 30 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of gold on July 30 2021 decreased from the prior day’s close.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior day’s close was 1827.74.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for gold increased.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for gold increased to 7348.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for gold increased from 6548.",
+          "is_supported": true
+        },
+        {
+          "atom": "The increase occurred on July 29 2021.",
+          "is_supported": false
+        },
+        {
+          "atom": "The trading volume for gold was 6548 before July 29 2021.",
+          "is_supported": false
+        },
+        {
+          "atom": "The trading volume for gold was 7348 on July 29 202.",
+          "is_supported": false
+        },
+        {
+          "atom": "The high for gold on July 30 was 1830.86.",
+          "is_supported": true
+        },
+        {
+          "atom": "The low for gold on July 30 was 1810.39.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) increased.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) had a close of 91.864 on July 29, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) had a close of 92.174 on July 30, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) increased from 91.864 to 92.174.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume for the Dollar Index (DXY00) was 0 on July 29, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume for the Dollar Index (DXY00) was 0 on July 30, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume remained at 0 for both days.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) closed at 25.473 on July 30, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) closed at 25.502 on July 29, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price on July 30, 2021 was lower than the closing price on July 29, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Silver (XAGUSD) on July 30, 2021 was 5,300.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Silver (XAGUSD) on July 29, 2021 was 5,017.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume increased from 5,017 on July 29, 2021 to 5,300 on July 30, 2021.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:gold:2021-08-02",
+      "factscore": 1.0,
+      "num_facts": 15,
+      "decisions": [
+        {
+          "atom": "The date is August 2, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold is identified by the ticker XAUUSD.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) traded on August 2, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "On August 2, 2021, gold (XAUUSD) had a low price of 1806.56.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for gold reached 6,493.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index is identified by the ticker symbol DXY00.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index opened at 92.109.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index reached a high of 92.171.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index reached a low of 91.912.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index closed at 92.048.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index had a trading volume of 0.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) experienced trading.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading range was between 25.318 and 25.583.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price was 25.388.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume was 5,074.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:gold:2021-08-06",
+      "factscore": 0.9565217391304348,
+      "num_facts": 23,
+      "decisions": [
+        {
+          "atom": "The date is August 6, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold is represented by the ticker symbol XAUUSD.",
+          "is_supported": true
+        },
+        {
+          "atom": "On August 6, 2021, gold (XAUUSD) closed at 1,763.16.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior day’s (August 5, 2021) close for gold (XAUUSD) was 1,803.86.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) decreased from the prior day’s close to its August 6, 2021 close.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for gold decreased.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for gold decreased to 6,977.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for gold decreased from 7,159.",
+          "is_supported": true
+        },
+        {
+          "atom": "The previous (higher) trading volume for gold was 7,159.",
+          "is_supported": true
+        },
+        {
+          "atom": "The new (lower) trading volume for gold was 6,977.",
+          "is_supported": true
+        },
+        {
+          "atom": "The decrease occurred on August 5, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The date of the change was August 5, 2021.",
+          "is_supported": false
+        },
+        {
+          "atom": "The daily high for gold was 1804.45.",
+          "is_supported": true
+        },
+        {
+          "atom": "The daily low for gold was 1759.06.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index is identified by the ticker symbol **DXY00**.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) **increased** between August 5 2021 and August 6.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) decreased.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) closed at 24.306 on August 6 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) closed at 25.14 on August 5 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price on August 6 2021 was lower than the closing price on August 5 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Silver (XAGUSD) on August 6 2021 decreased to 5,154.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Silver (XAGUSD) on August 5 2021 was 5,311.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume on August 6 2021 was lower than the volume on August 5 2021.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:gold:2021-08-09",
+      "factscore": 0.9523809523809523,
+      "num_facts": 21,
+      "decisions": [
+        {
+          "atom": "The date is August 9, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (ticker XAUUSD) traded on August 9, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The daily volume for gold (XAUUSD) on August 9, 2021 was 7099.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) opened at 1763.2 on August 9, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) closed at 1729.29 on August 9, 2021.",
+          "is_supported": true
+        },
+        {
+          "atom": "Intraday price movement had a high of 1763.43.",
+          "is_supported": true
+        },
+        {
+          "atom": "Intraday price movement had a low of 1693.69.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price range for the intraday movement was from 1763.43 to 1693.69.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) opened at 92.779.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) reached a high of 92.97.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) reached a low of 92.719.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) closed at 92.945.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) had a volume of 0.",
+          "is_supported": true
+        },
+        {
+          "atom": "The opening, high, low, close, and volume values occurred simultaneously.",
+          "is_supported": false
+        },
+        {
+          "atom": "Silver is identified by the ticker symbol XAGUSD.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) exhibited a trading range between 23.022 and 24.326.",
+          "is_supported": true
+        },
+        {
+          "atom": "The low point of the trading range was 23.022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The high point of the trading range was 24.326.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) opened at 24.307.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) closed at 23.427.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Silver (XAGUSD) was 5,486.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:gold:2022-02-17",
+      "factscore": 0.8095238095238095,
+      "num_facts": 21,
+      "decisions": [
+        {
+          "atom": "February 17, 2022 is a date.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (ticker X.",
+          "is_supported": false
+        },
+        {
+          "atom": "This represents a gain of 17.93.",
+          "is_supported": false
+        },
+        {
+          "atom": "The gain is measured relative to the prior day.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior day serves as the reference point for the gain.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold traded within a price range of 1867.94 to 1900.28.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Gold decreased to 6270.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume had previously been 6450.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume decrease (from 6450 to 6270) occurred on February 16, 2022.",
+          "is_supported": false
+        },
+        {
+          "atom": "The Dollar Index (DXY00) increased.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) was 95.701 on February 16 , 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) was 95.8 on February 17 , 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The increase was from 95.701 to 95.8.",
+          "is_supported": true
+        },
+        {
+          "atom": "The increase occurred between February 16 , 2022 and February 17 , 2022.",
+          "is_supported": false
+        },
+        {
+          "atom": "Silver (ticker XAGUSD) increased.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) closed at 23.821 on February 17 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "On February 16 2022, Silver (XAGUSD) closed at 23.566.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price on February 17 2022 was higher than the closing price on February 16 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for Silver (XAGUSD) on February 17 2022 was 5 038.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for Silver (XAGUSD) on February 16 2022 was 4 986.",
+          "is_supported": true
+        },
+        {
+          "atom": "Volume on February 17 2022 rose to 5 038 from 4 986 on February 16 2022.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:gold:2022-02-18",
+      "factscore": 0.9130434782608695,
+      "num_facts": 23,
+      "decisions": [
+        {
+          "atom": "The date is February 18, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold is represented by the ticker symbol XAUUSD.",
+          "is_supported": true
+        },
+        {
+          "atom": "On February 18, 2022, gold (XAUUSD) closed at 1 897.05.",
+          "is_supported": true
+        },
+        {
+          "atom": "The February 18, 2022 close of gold (XAUUSD) was 0.90 points lower than the previous day’s close.",
+          "is_supported": true
+        },
+        {
+          "atom": "On February 17, 2022, gold (XAUUSD) closed at 1 897.95.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price change from February 17, 2022 to February 18, 2022 was a decrease of 0.90 points.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold traded in a range between 1887.17 and 1902.01.",
+          "is_supported": false
+        },
+        {
+          "atom": "The lower bound of the gold price range was 1887.17.",
+          "is_supported": true
+        },
+        {
+          "atom": "The upper bound of the gold price range was 1902.01.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for gold increased to 6,465.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for gold on the prior day was 6,270.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold’s volume increased from 6,270 to 6,465.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index is abbreviated as DXY00.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index increased by 0.271 points.",
+          "is_supported": false
+        },
+        {
+          "atom": "On February 18 2022, the Dollar Index closed at 96.043.",
+          "is_supported": true
+        },
+        {
+          "atom": "On February 18 2022, the Dollar Index opened at 95.831.",
+          "is_supported": true
+        },
+        {
+          "atom": "On February 18 2022, the Dollar Index reached a high of 96.165.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) closed at 23.896 on February 18 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of Silver (XAGUSD) on February 17 2022 was 23.821.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price on February 18 2022 was an increase of 0.075 points from the February 17 2022 closing price.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for Silver (XAGUSD) on February 18 2022 was 5,077.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for Silver (XAGUSD) on February 17 2022 was 5,038.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume on February 18 2022 rose to 5,077 from 5,038 on February 17 2022.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:gold:2022-03-01",
+      "factscore": 0.9130434782608695,
+      "num_facts": 23,
+      "decisions": [
+        {
+          "atom": "The date was March 1, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) closed at 1,944.72 on March 1, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price on March 1, 2022 was higher than the closing price on February 28, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) closed at 1,908.49 on February 28, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price of gold increased from 1,908.49 to 1,944.72 between February 28, 2022 and March 1, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The intraday high for gold was 1946.95.",
+          "is_supported": true
+        },
+        {
+          "atom": "The intraday low for gold was 1901.88.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold volume decreased to 6,160.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold volume decreased from 6,425.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior day’s gold volume was 6,425.",
+          "is_supported": true
+        },
+        {
+          "atom": "The decrease occurred on the prior day.",
+          "is_supported": false
+        },
+        {
+          "atom": "The Dollar Index is identified by the ticker DXY00.",
+          "is_supported": true
+        },
+        {
+          "atom": "On February 28 2022 the Dollar Index closed at 96.707.",
+          "is_supported": true
+        },
+        {
+          "atom": "On March 1 2022 the Dollar Index closed at 97.409.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index increased from 96.707 to 97.409 between February 28 2022 and March 1 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "During that period the Dollar Index’s trading range was between 96.626 and 97.576.",
+          "is_supported": false
+        },
+        {
+          "atom": "The low point of the trading range was 96.626.",
+          "is_supported": true
+        },
+        {
+          "atom": "The high point of the trading range was 97.576.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) increased.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) closed at 25.372 on March 1 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) closed at 24.437 on February 28 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price of Silver (XAGUSD) rose from 24.437 on February 28 2022 to 25.372 on March 1 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Silver (XAGUSD) on March 1 2022 was 5,099.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:gold:2022-03-09",
+      "factscore": 0.95,
+      "num_facts": 20,
+      "decisions": [
+        {
+          "atom": "The date was March 9, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold futures (ticker XAUUSD) closed at 1,991.43 on March 9, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior‑day close of gold futures (XAUUSD) was 2,049.84.",
+          "is_supported": true
+        },
+        {
+          "atom": "The March 9, 2022 closing price was 58.41 lower than the prior‑day close.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for gold was 5,880.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for gold was 5,978 on March 8, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume of 5,880 is slightly lower than the trading volume of 5,978 recorded on March 8, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The high for gold on March 9th was 2056.82.",
+          "is_supported": true
+        },
+        {
+          "atom": "The low for gold on March 9th was 1980.45.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index is also known as DXY00.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) opened at 99.105 on March 9 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) closed at 97.968 on March 9 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) decreased by 1.108 points on March 9 2022.",
+          "is_supported": false
+        },
+        {
+          "atom": "Silver futures have the ticker symbol XAGUSD.",
+          "is_supported": true
+        },
+        {
+          "atom": "On March 9 2022, Silver futures (XAGUSD) closed at a price of 25.766.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of 25.766 was 0.606 lower than the previous close.",
+          "is_supported": true
+        },
+        {
+          "atom": "The previous close price was 26.372.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Silver futures (XAGUSD) increased to 5,432.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior trading volume was 5,365.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume change was an increase from 5,365 to 5,432.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:gold:2022-03-10",
+      "factscore": 0.9629629629629629,
+      "num_facts": 27,
+      "decisions": [
+        {
+          "atom": "The date is March 10, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) is a financial instrument (the market symbol for gold).",
+          "is_supported": true
+        },
+        {
+          "atom": "On March 10, 2022, gold (XAUUSD) closed at 1995.81.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior day’s close for gold (XAUUSD) was 1991.43.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) increased from the prior day’s close of 1991.43 to 1995.81.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for gold rose to 6122.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for gold rose from 5880.",
+          "is_supported": true
+        },
+        {
+          "atom": "The previous trading volume for gold was 5880.",
+          "is_supported": true
+        },
+        {
+          "atom": "The new trading volume for gold is 6122.",
+          "is_supported": true
+        },
+        {
+          "atom": "The change occurred on March 9, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for gold increased on March 9, 2022.",
+          "is_supported": false
+        },
+        {
+          "atom": "The high price for gold on March 10 was 2007.06.",
+          "is_supported": true
+        },
+        {
+          "atom": "The low price for gold on March 10 was 1970.94.",
+          "is_supported": true
+        },
+        {
+          "atom": "The values refer to gold’s price (presumably per ounce).",
+          "is_supported": true
+        },
+        {
+          "atom": "The date of the price observation is March 10.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) increased.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) had a close of 97.968 on March 9, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) had a close of 98.507 on March 10, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) increased from 97.968 on March 9, 2022, to 98.507 on March 10, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume for the Dollar Index (DXY00) was 0 on March 9, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume for the Dollar Index (DXY00) was 0 on March 10, 202.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) closed at 25.895 on March 10, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) closed at 25.766 on March 9, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price on March 10, 2022 was higher than the closing price on March 9, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Silver (XAGUSD) on March 9, 2022 was 5,432.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Silver (XAGUSD) on March 10, 2022 was 5,539.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume increased from 5,432 to 5,539.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:oil:2022-03-10",
+      "factscore": 0.9629629629629629,
+      "num_facts": 27,
+      "decisions": [
+        {
+          "atom": "The date is March 10, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Brent Crude Oil (ticker BZ:NMX) closed at 109.33 on March 10, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Brent Crude Oil (BZ:NMX) closed at 111.14 on March 9, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The March 10, 2022 close (109.33) was 1.81 % lower than the March 9, 2022 close (111.14).",
+          "is_supported": false
+        },
+        {
+          "atom": "The trading range for Brent Crude Oil.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume for Brent Crude Oil decreased.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume for Brent Crude Oil decreased to 30,024.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume for Brent Crude Oil decreased from 41,687.",
+          "is_supported": true
+        },
+        {
+          "atom": "The current volume for Brent Crude Oil is 30,024.",
+          "is_supported": true
+        },
+        {
+          "atom": "The previous volume for Brent Crude Oil was 41,687.",
+          "is_supported": true
+        },
+        {
+          "atom": "Natural Gas (NG:NMX) increased in price.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of Natural Gas on March 9 2022 was 4.526.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price of Natural Gas on March 10 2022 was 4.631.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price increase occurred from March 9 2022 to March 10 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume of Natural Gas declined.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume on March 9 2022 was 87,262.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume on March 10 2022 was 75,295.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume decline was from 87,262 to 75,295.",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI Crude Oil has the ticker symbol **CL:NMX**.",
+          "is_supported": true
+        },
+        {
+          "atom": "On **March 10 2022**, WTI Crude Oil (CL:NMX) **closed at 106.02**.",
+          "is_supported": true
+        },
+        {
+          "atom": "On **March 9 2022**, WTI Crude Oil (CL:NMX) **closed at 108.7**.",
+          "is_supported": true
+        },
+        {
+          "atom": "The **closing price on March 10 2022 (106.02) was lower than** the closing price on March 9 2022 (108.7).",
+          "is_supported": true
+        },
+        {
+          "atom": "On **March 10 2022**, WTI Crude Oil (CL:NMX) **traded between 105.53 and 114.88**.",
+          "is_supported": true
+        },
+        {
+          "atom": "The **low price** for WTI Crude Oil (CL:N.",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI Crude Oil volume decreased.",
+          "is_supported": true
+        },
+        {
+          "atom": "The initial volume was 566,583.",
+          "is_supported": true
+        },
+        {
+          "atom": "The final volume was 401,484.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:oil:2022-03-18",
+      "factscore": 0.8888888888888888,
+      "num_facts": 27,
+      "decisions": [
+        {
+          "atom": "The date was March 18, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The commodity was Brent Crude Oil.",
+          "is_supported": true
+        },
+        {
+          "atom": "The ticker symbol for Brent Crude Oil was BZ:NMX.",
+          "is_supported": true
+        },
+        {
+          "atom": "Brent Crude Oil closed at 107.93 on March 18, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Brent Crude Oil opened at 107.24 on March 18, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior‑day close for Brent Crude Oil was 106.64.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price (107.93) was higher than the opening price (107.24).",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price (107.93) was higher than the prior‑day close (106.64).",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Brent Crude Oil decreased.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Brent Crude Oil decreased to 9,584.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Brent Crude Oil decreased from 14,363.",
+          "is_supported": true
+        },
+        {
+          "atom": "The decrease in trading volume occurred on March 17, 2022.",
+          "is_supported": false
+        },
+        {
+          "atom": "On March 17, 2022, the trading volume for Brent Crude Oil was 9,584.",
+          "is_supported": false
+        },
+        {
+          "atom": "Prior to the decrease (the reference point), the trading volume for Brent Crude Oil was 14,363.",
+          "is_supported": true
+        },
+        {
+          "atom": "Natural Gas has the ticker NG:NMX.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of Natural Gas on March 17, 2022 was 4.99.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of Natural Gas on March 18, 2022 was 4.863.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price decreased from 4.99 on March 17, 2022 to 4.",
+          "is_supported": false
+        },
+        {
+          "atom": "WTI Crude Oil has the ticker symbol CL:NMX.",
+          "is_supported": true
+        },
+        {
+          "atom": "On March 18 2022, WTI Crude Oil closed at 104.7.",
+          "is_supported": true
+        },
+        {
+          "atom": "On March 18 2022, WTI Crude Oil opened at 103.62.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior‑day close (March 17 2022) for WTI Crude Oil was 102.98.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of 104.7 on March 18 2022 was higher than the opening price of 103.62.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of 104.7 on March 18 2022 was higher than the prior‑day close of 102.98.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for WTI Crude Oil on March 18 2022 was 57,288.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for WTI Crude Oil on the previous day was 184,057.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume on March 18 2022 (57,288) was lower than the volume on the prior day (184,057).",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:oil:2022-03-21",
+      "factscore": 0.95,
+      "num_facts": 20,
+      "decisions": [
+        {
+          "atom": "The date was March 21, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Oil markets existed on March 21, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Oil markets experienced price increases on March 21, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price increases experienced by oil markets on that date were notable.",
+          "is_supported": true
+        },
+        {
+          "atom": "Brent Crude Oil closed at 115.62.",
+          "is_supported": true
+        },
+        {
+          "atom": "Brent Crude Oil opened at 107.37.",
+          "is_supported": true
+        },
+        {
+          "atom": "Brent Crude Oil rose from its opening price to its closing price.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price increase from opening to closing was 8.25 (115.62 − 107.37).",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Brent Crude Oil was 10,885.",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI Crude Oil exhibited a similar trend.",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI Crude Oil opened at 105.13.",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI Crude Oil closed at 112.12.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of WTI Crude Oil (112.12) occurred after the opening price (105.13).",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI Crude Oil was traded with a volume of 39,803.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for WTI Crude Oil was 39.",
+          "is_supported": false
+        },
+        {
+          "atom": "Natural Gas closed at 4.9.",
+          "is_supported": true
+        },
+        {
+          "atom": "Natural Gas opened at 4.909.",
+          "is_supported": true
+        },
+        {
+          "atom": "Natural Gas had a trading volume of 63,531.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price movement of Natural Gas was modest.",
+          "is_supported": true
+        },
+        {
+          "atom": "The highest price reached during the day for Brent Cr.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:oil:2022-04-07",
+      "factscore": 0.9130434782608695,
+      "num_facts": 23,
+      "decisions": [
+        {
+          "atom": "On April 7 2022, Brent Crude Oil (ticker BZ:NMX) closed at 100.58.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price on April 7 2022 decreased by 0.49 points from the prior day.",
+          "is_supported": true
+        },
+        {
+          "atom": "On April 6 2022, Brent Crude Oil (BZ:NMX) closed at 101.07.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Brent Crude Oil on April 7 2022 was 17,331.",
+          "is_supported": true
+        },
+        {
+          "atom": "Brent Crude Oil is identified by the ticker symbol BZ:NMX.",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI Crude Oil (ticker CL:NMX) closed at 96.03.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior‑day closing price for WTI Crude Oil (CL:NMX) was 96.23.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of 96.03 represents a decrease of 0.20 points from the prior‑day close of 96.23.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price change between the two days was a decrease of 0.20 points.",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI Crude Oil (CL:NMX) traded with a volume of 326,388.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for WTI Crude Oil (CL:NMX) was 326,388 units (contracts).",
+          "is_supported": true
+        },
+        {
+          "atom": "Natural Gas has the ticker symbol NG:NMX.",
+          "is_supported": true
+        },
+        {
+          "atom": "On April 7 2022, Natural Gas (NG:NMX) closed at a price of 6.359.",
+          "is_supported": true
+        },
+        {
+          "atom": "On April 6 2022, Natural Gas (NG:NMX) closed at a price of 6.029.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price of Natural Gas (NG:NMX) increased by 0.330 points from April 6 2022 to April 7 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "On April 7 2022, the trading volume of Natural Gas (NG:NMX) was 176,401.",
+          "is_supported": true
+        },
+        {
+          "atom": "On April 6 2022, the trading volume of Natural Gas (NG:NMX) was 157,158.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume of Natural Gas (NG:NMX) increased from 157,158 to 176,401 between April 6 2022 and April 7 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for WTI Crude Oil decreased by 7,361 contracts.",
+          "is_supported": false
+        },
+        {
+          "atom": "The decrease in WTI Crude Oil volume occurred between April 6 and April 7.",
+          "is_supported": true
+        },
+        {
+          "atom": "Brent Crude Oil volume decreased by 1,877 contracts.",
+          "is_supported": true
+        },
+        {
+          "atom": "The decrease in Brent Crude Oil volume occurred over the same period (between April 6 and April 7).",
+          "is_supported": true
+        },
+        {
+          "atom": "The period “the same period” refers to the interval from April 6 to April 7.",
+          "is_supported": false
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:oil:2022-04-14",
+      "factscore": 0.9565217391304348,
+      "num_facts": 23,
+      "decisions": [
+        {
+          "atom": "The date was April 14, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Oil products were traded on LeapRate on April 14, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The oil products traded on LeapRate showed increases across the board on April 14, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The oil products showed increases across the board.",
+          "is_supported": true
+        },
+        {
+          "atom": "Brent Crude Oil has the ticker symbol BZ:NMX.",
+          "is_supported": true
+        },
+        {
+          "atom": "The opening price of Brent Crude Oil was 108.37.",
+          "is_supported": true
+        },
+        {
+          "atom": "Brent Crude Oil closed at 111.7.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of 111.7 was higher than the opening price of 108.37 (it rose from the opening price).",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior day’s close for Brent Crude Oil was 108.78.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of 111.7 represented a gain of 3.33 from the prior day’s close of 108.78.",
+          "is_supported": false
+        },
+        {
+          "atom": "Natural Gas (ticker NG:NMX) increased to a closing price of 7.3.",
+          "is_supported": true
+        },
+        {
+          "atom": "On April 13, Natural Gas (NG:NMX) had a closing price of 6.997.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price increased from 6.997 to 7.3.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for Natural Gas (NG:NMX) increased to 206,395.",
+          "is_supported": true
+        },
+        {
+          "atom": "The previous trading volume was 192,002.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume increased from 192,002 to 206,395.",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI Crude Oil (ticker CL:NMX) closed at 106.95.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of 106.95 is higher than the April 13 close.",
+          "is_supported": true
+        },
+        {
+          "atom": "The April 13 close was 104.25.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price increase from April 13 to the current close is 2.70 (106.95 − 104.25).",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume decreased to 211,055.",
+          "is_supported": true
+        },
+        {
+          "atom": "The previous volume (on April 13) was 271,093.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume decrease from April 13 to the current session is 60,038 (271,093 − 211,055).",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:oil:2022-05-04",
+      "factscore": 1.0,
+      "num_facts": 20,
+      "decisions": [
+        {
+          "atom": "Natural Gas has the ticker symbol NG:NMX.",
+          "is_supported": true
+        },
+        {
+          "atom": "Natural Gas finished the day at a price of 8.415.",
+          "is_supported": true
+        },
+        {
+          "atom": "On May 3, 2022, Natural Gas was priced at 7.954.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price of Natural Gas increased from 7.954 on May 3, 2022 to 8.415.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Natural Gas decreased to 127,096.",
+          "is_supported": true
+        },
+        {
+          "atom": "The previous trading volume for Natural Gas was 148,764.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume of Natural Gas fell from 148,764 to 127,096.",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI Crude Oil has the ticker symbol **CL:NMX**.",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI Crude Oil **saw the largest volume change** (among the instruments being considered).",
+          "is_supported": true
+        },
+        {
+          "atom": "The **trading volume increased to 258,895** units.",
+          "is_supported": true
+        },
+        {
+          "atom": "The **trading volume increased from 224,561** units.",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI Crude Oil **closed at 107.81** (price).",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price **was a 5.40‑point increase** from its previous closing price on May 3, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The **closing price on May 3, 2022 was 102.41**.",
+          "is_supported": true
+        },
+        {
+          "atom": "Both Brent crude oil and WTI crude oil reached higher daily highs on May 4th.",
+          "is_supported": true
+        },
+        {
+          "atom": "Brent crude oil reached a daily high on May 4th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The daily high for Brent crude oil on May 4th was 111.",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI crude oil reached a daily high on May 4th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The daily high for WTI crude oil on May 4th was 108.61.",
+          "is_supported": true
+        },
+        {
+          "atom": "The values 111 and 108.61 correspond respectively to Brent and WTI crude oil.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:oil:2022-05-13",
+      "factscore": 1.0,
+      "num_facts": 27,
+      "decisions": [
+        {
+          "atom": "The date is May 13, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Oil products demonstrated price increases.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price increases of oil products occurred on May 13, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Brent Crude Oil has the ticker symbol BZ:NMX.",
+          "is_supported": true
+        },
+        {
+          "atom": "Brent Crude Oil closed at 111.55.",
+          "is_supported": true
+        },
+        {
+          "atom": "Brent Crude Oil opened at 108.",
+          "is_supported": true
+        },
+        {
+          "atom": "Brent Crude Oil reached a high of 111.69.",
+          "is_supported": true
+        },
+        {
+          "atom": "Brent Crude Oil was traded with a volume of 23,459.",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI Crude Oil has the ticker symbol **CL:NMX**.",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI Crude Oil **experienced a more substantial increase** (relative to a prior reference point).",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI Crude Oil **opened** at **106.65**.",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI Crude Oil **reached a high** of **110.64** during the session.",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI Crude Oil **closed** at **110.49**.",
+          "is_supported": true
+        },
+        {
+          "atom": "The **trading volume** for WTI Crude Oil was **215,051** units.",
+          "is_supported": true
+        },
+        {
+          "atom": "Natural Gas (NG:NMX) saw a slight decrease.",
+          "is_supported": true
+        },
+        {
+          "atom": "Natural Gas (NG:NMX) closed at 7.663 on May 13th.",
+          "is_supported": true
+        },
+        {
+          "atom": "Natural Gas (NG:NMX) closed at 7.739 on May 12th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price on May 13th (7.663) is lower than the closing price on May 12th (7.739).",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for Natural Gas (NG:NMX) decreased from 96,489 to 80,231.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume on May 12th was 96,489.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume on May 13th was 80,231.",
+          "is_supported": true
+        },
+        {
+          "atom": "Volume on May 13th is lower than volume on May 12th.",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI Crude Oil recorded a trading volume.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume recorded by WTI Crude Oil was the highest.",
+          "is_supported": true
+        },
+        {
+          "atom": "The highest trading volume recorded was 290,935.",
+          "is_supported": true
+        },
+        {
+          "atom": "The recording of this highest trading volume occurred on May 12th.",
+          "is_supported": true
+        },
+        {
+          "atom": "On May 12th, WTI Crude Oil’s trading volume was 290,935.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:currency:2022-05-17",
+      "factscore": 1.0,
+      "num_facts": 38,
+      "decisions": [
+        {
+          "atom": "The date is May 17, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Australian Dollar (AUDUSD) closed at 0.7028 on May 17, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The opening price of the Australian Dollar (AUDUSD) on May 17, 2022 was 0.697.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price increased from the opening price.",
+          "is_supported": true
+        },
+        {
+          "atom": "The net change for the Australian Dollar (AUDUSD) on May 17, 2022 was 0.0058.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound is represented by the currency pair GBPUSD.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound exhibited a more substantial increase.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound opened at 1.2319.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound closed at 1.2491.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price (1.2491) was higher than the opening price (1.2319).",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index is abbreviated as DXY00.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index decreased.",
+          "is_supported": true
+        },
+        {
+          "atom": "The opening value of the Dollar Index was 104.164.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing value of the Dollar Index was 103.36.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index decreased from an opening of 104.164 to a close of 103.36.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) is a currency pair.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) increased to a closing price of 1.055.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of the Euro (EURUSD) was 1.055.",
+          "is_supported": true
+        },
+        {
+          "atom": "On May 16th, the Euro (EURUSD) had a price of 1.0429.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) was up from 1.0429 on May 16th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price change represents an increase from 1.0429 to 1.055.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) decreased.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) closed at 1 824.29 on May 16.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) was priced at 1 814.66 on May 17.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price on May 17 was lower than the close on May 16 (a decrease from 1 824.29 to 1 814.66).",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume increased for AUDUSD.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume increased for GBPUSD.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume increased for EURUSD.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume increased for USDJPY.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for AUDUSD rose to 243,966.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for GBPUSD rose to 304,300.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for EURUSD rose to 272,235.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for USDJPY rose to 306,576.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume increased for XAUUSD.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for XAUUSD rose to 7,013.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index reported zero volume.",
+          "is_supported": true
+        },
+        {
+          "atom": "The reporting occurred on both days.",
+          "is_supported": true
+        },
+        {
+          "atom": "Both days had zero volume reported for the Dollar Index.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:currency:2022-05-19",
+      "factscore": 1.0,
+      "num_facts": 34,
+      "decisions": [
+        {
+          "atom": "The date was May 19, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Australian Dollar (AUDUSD) opened at 0.6952 on May 19, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Australian Dollar (AUDUSD) closed at 0.7046 on May 19, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of 0.7046 was higher than the opening price of 0.6952.",
+          "is_supported": true
+        },
+        {
+          "atom": "The daily high for the Australian Dollar (AUDUSD) on May 19, 2022 was 0.7072.",
+          "is_supported": true
+        },
+        {
+          "atom": "The daily low for the Australian Dollar (AUDUSD) on May 19, 2022 was 0.6951.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for the Australian Dollar (AUDUSD) on May 19, 2022 reached 315,290.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound is represented by the currency pair GBPUSD.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound experienced an upward trend.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound opened at 1.234.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound closed at 1.2464.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound peaked at 1.2524.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound traded as low as 1.2335.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound had a trading volume of 348,767.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (ticker DXY00) is a financial index.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) decreased during the session.",
+          "is_supported": true
+        },
+        {
+          "atom": "The opening price of the Dollar Index (DXY00) was 103.808.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of the Dollar Index (DXY00) was 102.724.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) reached a high of 103.877.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) reached a low of 102.657.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for the Dollar Index (DXY00) remained.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro is represented by the ticker EURUSD.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro opened at a price of 1.046.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro closed at a price of 1.0581.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro’s price increased from the open (1.046) to the close (1.0581).",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro reached a high price of 1.0607 during the session.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro’s trading volume for the session was 299,596.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold is represented by the ticker XAUUSD.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold increased from 1816.52 to 1841.75.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume of Gold trading decreased to 6920.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) closed at 127.792.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) opened at 128.213.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of the Japanese Yen (USDJPY) was lower than its opening price.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for the Japanese Yen (USDJPY) increased to 443,545.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:currency:2022-05-20",
+      "factscore": 0.9714285714285714,
+      "num_facts": 35,
+      "decisions": [
+        {
+          "atom": "The date is May 20, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The instrument is the Australian Dollar (AUDUSD).",
+          "is_supported": true
+        },
+        {
+          "atom": "On May 20, 2022, the Australian Dollar (AUDUSD) closed at 0.6996.",
+          "is_supported": true
+        },
+        {
+          "atom": "The close price on May 20, 2022 was 0.6996.",
+          "is_supported": true
+        },
+        {
+          "atom": "The close price on May 19, 2022 was 0.7046.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price on May 20, 2022 decreased by 0.0050 from the May 19, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) experienced a marginal increase.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) closed at 1.2489.",
+          "is_supported": true
+        },
+        {
+          "atom": "On May 19 2022, the British Pound (GBPUSD) closed at 1.2464.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for the British Pound (GBPUSD) declined to 294 361.",
+          "is_supported": true
+        },
+        {
+          "atom": "The previous trading volume for the British Pound (GBPUSD) was.",
+          "is_supported": false
+        },
+        {
+          "atom": "The Dollar Index is identified by the ticker symbol **DXY00**.",
+          "is_supported": true
+        },
+        {
+          "atom": "On **May 20, 2022**, the Dollar Index closed at **103.15**.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index **rose** to that closing price of **103.15** on May 20 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "On **May 19, 2022**, the Dollar Index was recorded at **102.724**.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price on May 20 2022 (**103.15**) was **higher** than the price recorded on May 19 2022 (**102.724**).",
+          "is_supported": true
+        },
+        {
+          "atom": "While reaching the 103.15 closing price on May 20 2022, the Dollar Index **maintained zero trading volume**.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) closed at 1.0562 on May 20, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The close of 1.0562 was a decrease of 0.0019 from the prior day’s close.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior day’s close was 1.0581.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume was 253,758.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) is a financial instrument (commodity/asset).",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of Gold (XAUUSD) on May 19 2022 was 1841.75.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of Gold (XAUUSD) on May 20 2022 was 1846.07.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of Gold (XAUUSD) increased from 1841.75 to 1846.07 between May 19 2022 and May 20 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume of Gold (XAUUSD) on May 19 2022 was 6 920.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume of Gold (XAUUSD) on May 20 2022 was 7 363.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume of Gold (XAUUSD) increased from 6 920 to 7 363 between May 19 2022 and May 20 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The increase in Gold’s closing price on May 20 2022 was accompanied by an increase in its trading volume.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) closed at 127.848 on May 20 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) closed at 127.792 on May 19 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price on May 20 2022 was lower than the closing price on May 19 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for USDJPY on May 20 2022 was 365,589.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for USDJPY on May 19 2022 was 443,545.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume decreased from 443,545 on May 19 2022 to 365,589 on May 20 2022.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:currency:2022-05-24",
+      "factscore": 0.9545454545454546,
+      "num_facts": 22,
+      "decisions": [
+        {
+          "atom": "The date is **May 24 2022**.",
+          "is_supported": true
+        },
+        {
+          "atom": "**Australian Dollar (AUDUSD)** is.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) experienced a decrease.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) closed at 1.253.",
+          "is_supported": true
+        },
+        {
+          "atom": "On May 23 2022, the British Pound (GBPUSD) was 1.2586.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume increased to 291 555.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index is identified by the ticker symbol DXY00.",
+          "is_supported": true
+        },
+        {
+          "atom": "On May 24 2022, the Dollar Index closed at 101.857.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price on the prior day (May 23 2022) was 102.076.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index’s price on May 24 2022 was lower than its price on the prior day.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for the Dollar Index on May 24 2022 was 0.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for the Dollar Index on the prior day was also 0 (i.e., the volume “remained at 0”).",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) increased to a closing price of 1.0726 on May 24 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) had a closing price of 1.069 on May 23 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price rose from 1.069 to 1.0726 between May 23 2022 and May 24 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume rose to 251.",
+          "is_supported": false
+        },
+        {
+          "atom": "Gold (XAUUSD) is a financial instrument/commodity.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) had a closing price of 1853.48 on May 23 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) increased to a closing price of 1866.2 on May 24 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price increase for Gold (XAUUSD) from May 23 2022 to May 24 2022 was from 1853.48 to 1866.2.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Gold (XAUUSD) increased to 7,446 (units) on May 24 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) closed at 126.71 on May 24,.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:currency:2022-05-25",
+      "factscore": 0.9642857142857143,
+      "num_facts": 28,
+      "decisions": [
+        {
+          "atom": "The date is May 25 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "On May 25 2022, the Australian Dollar (AUDUSD) closed at 0.7085.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Australian Dollar (AUDUSD) closed at 0.7097 on May 24 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The May 25 2022 close of 0.7085 is a decrease of 0.0012 from the May 24 2022 close of 0.7097.",
+          "is_supported": true
+        },
+        {
+          "atom": "The daily trading volume on May 25 2022 increased to 235,999.",
+          "is_supported": true
+        },
+        {
+          "atom": "The daily trading volume on May 24 2022 was 232,349.",
+          "is_supported": true
+        },
+        {
+          "atom": "The May 25 2022 volume of 235,999 is an increase of 3,650 from the May 24 2022 volume of 232,349.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) experienced a more pronounced increase.",
+          "is_supported": false
+        },
+        {
+          "atom": "The British Pound closed at 1.2562 on May 25th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound closed at 1.253 on May 24th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price on May 25th (1.2562) was higher than the closing price on May 24th (1.253).",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for GBPUSD decreased slightly to 288,710.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume on May 25th was 288,710.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index has the ticker symbol DXY00.",
+          "is_supported": true
+        },
+        {
+          "atom": "On May 25th, the Dollar Index closed at a value of 102.056.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index rose to a closing value of 102.056 on May 25th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) decreased from a close of 1.0726 on May 24th to a close of 1.0672 on May 25th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) closed at 1.0726 on May 24th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) closed at 1.0672 on May 25th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume increased to 255,991.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) decreased from 1866.2 to 1853.2.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) increased.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen increased from a close of 126.71 on May 24th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen increased to 127.179 on May 25th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The close price on May 24th was 126.71.",
+          "is_supported": true
+        },
+        {
+          "atom": "The close price on May 25th was 127.179.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume decreased to 329,266.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume on May 25th was 329,266.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:currency:2022-05-26",
+      "factscore": 1.0,
+      "num_facts": 29,
+      "decisions": [
+        {
+          "atom": "The date is May 26 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "On May 26 2022, the Australian Dollar (AUDUSD) closed at 0.7098.",
+          "is_supported": true
+        },
+        {
+          "atom": "On May 26 2022, the Australian Dollar (AUDUSD) increased 0.19 % from its previous close.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Australian Dollar (AUDUSD) close on May 25 2022 was 0.7085.",
+          "is_supported": true
+        },
+        {
+          "atom": "On May 26 2022, the trading volume for AUDUSD decreased to 195,074.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for AUDUSD on May 25 2022 was 235,999.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume on May 26 2022 decreased from 235,999 to 195,074.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) experienced a 0.32 % increase.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) closed at 1.2602.",
+          "is_supported": true
+        },
+        {
+          "atom": "On May 25th, the British Pound (GBPUSD) closed at 1.2562.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index is identified by the ticker DXY00.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index decreased by 0.23%.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index closed at 101.829.",
+          "is_supported": true
+        },
+        {
+          "atom": "On the prior day, the Dollar Index closed at 102.056.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for the Dollar Index remained at 0.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) increased to a closing price of 1.0716 on May 26th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of the Euro (EURUSD) on May 26th was 1.0716.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) was up from a previous price of 1.0672.",
+          "is_supported": true
+        },
+        {
+          "atom": "The previous price of the Euro (EURUSD) before the increase was 1.0672.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for the Euro (EURUSD) on May 26th was 234 154.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume for the Euro (EURUSD) on that day was 234 154.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) closed at 1850.7.",
+          "is_supported": true
+        },
+        {
+          "atom": "The previous day’s close for Gold (XAUUSD) was 1853.2.",
+          "is_supported": true
+        },
+        {
+          "atom": "The close of 1850.7 is a decrease from the previous day’s close of 1853.2.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Gold (XAUUSD) was 7352.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) closed at 127.02.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) was down from 127.179.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) volume decreased to 318,654.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:oil:2022-05-31",
+      "factscore": 1.0,
+      "num_facts": 28,
+      "decisions": [
+        {
+          "atom": "The date is May 31 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Oil market activity occurred on May 31 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Oil market activity showed varied performance across products.",
+          "is_supported": true
+        },
+        {
+          "atom": "The performance of oil market activity was varied across products.",
+          "is_supported": true
+        },
+        {
+          "atom": "Brent Crude Oil closed at 122.84.",
+          "is_supported": true
+        },
+        {
+          "atom": "Brent Crude Oil had a trading range between 119.36 and 124.13.",
+          "is_supported": true
+        },
+        {
+          "atom": "The lower bound of the trading range was 119.36.",
+          "is_supported": true
+        },
+        {
+          "atom": "The upper bound of the trading range was 124.13.",
+          "is_supported": true
+        },
+        {
+          "atom": "Brent Crude Oil had a volume of 615.",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI Crude Oil experienced a decrease.",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI Crude Oil opened at 114.96.",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI Crude Oil closed at 114.67.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price (114.67) was lower than the opening price (114.96).",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading range for WTI Crude Oil was 114.15 to 119.98.",
+          "is_supported": true
+        },
+        {
+          "atom": "The low end of the trading range was 114.15.",
+          "is_supported": true
+        },
+        {
+          "atom": "The high end of the trading range was 119.98.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for WTI Crude Oil was 423,538.",
+          "is_supported": true
+        },
+        {
+          "atom": "Natural Gas demonstrated a decline.",
+          "is_supported": true
+        },
+        {
+          "atom": "Natural Gas opened at 8.874.",
+          "is_supported": true
+        },
+        {
+          "atom": "Natural Gas closed at 8.145.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price (8.145) was lower than the opening price (8.874).",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading range for Natural Gas was 8.118 to 8.916.",
+          "is_supported": true
+        },
+        {
+          "atom": "The low end of the trading range was 8.118.",
+          "is_supported": true
+        },
+        {
+          "atom": "The high end of the trading range was 8.916.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Natural Gas was 119,734.",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI Crude Oil recorded a volume of 423,538.",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI Crude Oil had the highest volume among the three products.",
+          "is_supported": true
+        },
+        {
+          "atom": "There are three products being compared.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:currency:2022-06-08",
+      "factscore": 0.967741935483871,
+      "num_facts": 31,
+      "decisions": [
+        {
+          "atom": "On June 8 2022, the Australian Dollar (AUD USD) closed at 0.7186.",
+          "is_supported": true
+        },
+        {
+          "atom": "The June 8 2022 closing price of 0.7186 was 0.0040 lower than the prior day’s close.",
+          "is_supported": true
+        },
+        {
+          "atom": "The June 7 2022 closing price was 0.7226.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume on June 8 2022 was 182 637 units.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume on June 8 2022 decreased relative to the prior day.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume on June 7 2022 was 205 244 units.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume drop from June 7 to June 8 2022 was 22 607 units.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound is represented by the ticker symbol GBPUSD.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound experienced a decrease in price.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound closed at 1.2531 (at the time of the decrease).",
+          "is_supported": true
+        },
+        {
+          "atom": "On June 7 2022, the British Pound closed at 1.2586.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for the British Pound fell to 247,496.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume had previously been 271,592.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume reduction was from 271,592 to 247,496.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (ticker DXY00) closed at 102.542 on June 8, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior‑day close of the Dollar Index (DXY00) was 102.318.",
+          "is_supported": true
+        },
+        {
+          "atom": "The June 8, 2022 close was a 0.224‑point increase from the prior‑day close.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume remained at 0.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro is denoted as EURUSD.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro increased to a closing price of 1.0716 on June 8 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of the Euro on June 8 2022 was 1.0716.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro’s price increased from 1.0692 to 1.0716.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro’s price on June 8 2022 was.",
+          "is_supported": false
+        },
+        {
+          "atom": "Gold (XAUUSD) closed at 1852.68.",
+          "is_supported": true
+        },
+        {
+          "atom": "The previous day’s close for Gold (XAUUSD) was 1852.09.",
+          "is_supported": true
+        },
+        {
+          "atom": "The close of 1852.68 is an increase of 0.59 relative to the previous day’s close of 1852.09.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for Gold (XAUUSD) increased to 7,666.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) saw a significant increase.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) closed at 134.199 on June 8 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) closed at 132.516 on June 7 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for USDJPY increased to 322,021.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:currency:2022-06-09",
+      "factscore": 0.9772727272727273,
+      "num_facts": 44,
+      "decisions": [
+        {
+          "atom": "The date is June 9 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Australian Dollar (AUDUSD) closed at 0.7096 on June 9 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The close of 0.7096 on June 9 2022 is a decrease of 0.0090 from the previous day’s close.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Australian Dollar (AUDUSD) closed at 0.7186 on June 8 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for AUDUSD on June 9 2022 increased to 214,002.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for AUDUSD on June 8 2022 was 182,637.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume increased by 31.",
+          "is_supported": false
+        },
+        {
+          "atom": "The British Pound (GBPUSD) decreased.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) closed at 1.2491 on June 9th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) closed at 1.2531 on June 8th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price on June 9th (1.2491) was lower than the closing price on June 8th (1.2531).",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for GBPUSD increased to 298,071 on June 9th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for GBPUSD was 247,496 on June 8th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume on June 9th (298,071) was higher than the volume on June 8th (247,496).",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) increased from a close of 102.542 to 103.223.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) had a close of 102.542.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) had a close of 103.223.",
+          "is_supported": true
+        },
+        {
+          "atom": "Volume remained at 0 for both days.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume on the first day was 0.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume on the second day was 0.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) experienced a decrease.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) closed at 1.0618 on June 9th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) closed at 1.0716 on June 8th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price on June 9th (1.0618) was lower than the closing price on June 8th (1.0716).",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for EURUSD rose to 270,462 on June 9th.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for EURUSD was 195,161 on June 8th.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume increased from 195,161 to 270,462 between June 8th and June 9th.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold is represented by the ticker symbol XAUUSD.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) had a closing price of 1852.68.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) later had a price of 1847.8.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) decreased from 1852.68 to 1847.8.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price change for Gold (XAUUSD) was a decrease.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Gold (XAUUSD) decreased from 7666 to 7562.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume before the decrease was 7666.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume after the decrease was 7562.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) showed minimal change.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) closed at 134.288 on June 9.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) closed at 134.199 on June 8.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price on June 9 (134.288) was higher than the closing price on June 8 (134.199).",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for the Japanese Yen (USDJPY) increased to 351,539.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume increased from 322,021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume on June 9 was 351,539.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume on June 8 was 322,021.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:currency:2022-06-13",
+      "factscore": 0.9666666666666667,
+      "num_facts": 30,
+      "decisions": [
+        {
+          "atom": "The date was June 13, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) demonstrated the most significant movement on June 13, 2022.",
+          "is_supported": false
+        },
+        {
+          "atom": "The opening value of the Dollar Index on June 13, 2022 was 104.209.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing value of the Dollar Index on June 13, 2022 was 105.078.",
+          "is_supported": true
+        },
+        {
+          "atom": "The daily high of the Dollar Index on June 13, 2022 was 105.285.",
+          "is_supported": true
+        },
+        {
+          "atom": "The daily low of the Dollar Index on June 13, 2022 was 104.208.",
+          "is_supported": true
+        },
+        {
+          "atom": "The reported trading volume.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) experienced a decline.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound opened at 1.2324.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound closed at 1.2122.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound reached a low of 1.2107.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Australian Dollar (AUDUSD) decreased.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Australian Dollar (AUDUSD) closed at 0.6921.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Australian Dollar (AUDUSD) opened at 0.7038.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Australian Dollar (AUDUSD) had a daily low of 0.6912.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) is a currency pair consisting of the Euro and the US dollar.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) finished the day at an exchange rate of 1.0405.",
+          "is_supported": true
+        },
+        {
+          "atom": "The opening price of the Euro (EURUSD) for the day was 1.0515.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) closed lower than it opened (it was down from its opening price).",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of 1.0405 is less than the opening price of 1.0515.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) saw a substantial decrease.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) opened at 1871.12.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) closed at 1819.1.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of Gold (XAUUSD) was 1819.1.",
+          "is_supported": true
+        },
+        {
+          "atom": "The opening price of Gold (XAUUSD) was 1871.12.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) fluctuated.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) closed at 134.421.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) opened at 134.335.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price (134.421) was slightly above the opening price (134.335).",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for the Japanese Yen (USDJPY) was 403,773.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:oil:2022-06-14",
+      "factscore": 1.0,
+      "num_facts": 24,
+      "decisions": [
+        {
+          "atom": "The date is June 14, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Brent crude oil experienced a price decline on June 14, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI crude oil experienced a price decline on June 14, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Both Brent and WTI crude oil experienced price declines on June 14, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Brent Crude Oil (ticker BZ:NMX) closed at 121.17.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of 121.17 was down 1.10 from its June 13 2022 close.",
+          "is_supported": true
+        },
+        {
+          "atom": "The June 13 2022 close for Brent Crude Oil (BZ:NMX) was 122.27.",
+          "is_supported": true
+        },
+        {
+          "atom": "Brent Crude Oil (BZ:NMX) volume increased to 26,925.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume increase was from 20,110.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior volume (before the increase) was 20,110.",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI Crude Oil (ticker CL:NMX) closed at 118.93.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of 118.93 is a decrease of 2.00 from the prior day’s close.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior day’s close was 120.93.",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI Crude Oil (CL:NMX) traded on a volume of 332,250.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume of 332,250 is slightly lower than the volume recorded on June 13, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume recorded on June 13, 2022 was 333,150.",
+          "is_supported": true
+        },
+        {
+          "atom": "Natural Gas (NG:NMX) experienced a price decrease.",
+          "is_supported": true
+        },
+        {
+          "atom": "Natural Gas (NG:NMX) closed at 7.189 on June 14, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Natural Gas (NG:NMX) closed at 8.609 on June 13, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price on June 14, 2022 was lower than the closing price on June 13, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Natural Gas (NG:NMX) rose significantly.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume increased from 152,721 to 266,662.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume on June 13, 2022 was 152,721.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume on June 14, 2022 was 266,662.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:currency:2022-06-15",
+      "factscore": 0.96875,
+      "num_facts": 32,
+      "decisions": [
+        {
+          "atom": "The date is June 15 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Australian Dollar (AUDUSD) increased on June 15 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The.",
+          "is_supported": false
+        },
+        {
+          "atom": "The British Pound (GBPUSD) appreciated.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) opened at 1.1994.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) closed at 1.2169.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of the British Pound (GBPUSD) was higher than its opening price.",
+          "is_supported": true
+        },
+        {
+          "atom": "There was a volume increase for the British Pound (GBPUSD).",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume for the British Pound (GBPUSD) increased to 428,664.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index is identified by the ticker DXY00.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index experienced a decrease.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index opened at 105.298.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index closed at 105.158.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing value (105.158) is lower than the opening value (105.298).",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for the Dollar Index was 0.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume remained at 0.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) saw a substantial increase.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) opened at 1808.36.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) closed at 1833.83.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of Gold (XAUUSD) was 1833.83 after opening at 1808.36.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Gold (XAUUSD) was 7,196.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) decreased from an open of 135.466 to a close of 133.734.",
+          "is_supported": true
+        },
+        {
+          "atom": "The open price of the Japanese Yen (USDJPY) was 135.466.",
+          "is_supported": true
+        },
+        {
+          "atom": "The close price of the Japanese Yen (USDJPY) was 133.734.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price of the Japanese Yen (USDJPY) decreased.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for the Japanese Yen (USDJPY) increased to 476,761.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume for the Japanese Yen (USDJPY) was 476,761.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) closed at 1.0439.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) opened at 1.0415.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) rose from its opening price.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume increased to 414,237.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume was 414,237.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:currency:2022-06-16",
+      "factscore": 0.9117647058823529,
+      "num_facts": 34,
+      "decisions": [
+        {
+          "atom": "The date is June 16 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Australian Dollar (AUDUSD) is a currency pair.",
+          "is_supported": true
+        },
+        {
+          "atom": "On June 16 2022, the Australian Dollar (AUDUSD) closed at 0.7025.",
+          "is_supported": true
+        },
+        {
+          "atom": "On June 16 2022, the Australian Dollar (AUDUSD) opened at 0.7001.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of 0.7025 is higher than the opening price of 0.7001.",
+          "is_supported": true
+        },
+        {
+          "atom": "The increase from the opening price to the closing price is 0.0024.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior day’s (June 15 2022) close was 0.7001.",
+          "is_supported": true
+        },
+        {
+          "atom": "The gain of 0.0024 represents the difference between the June 16 2022 close (0.7025) and the prior day’s close (0.7001).",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound is represented by the ticker GBPUSD.",
+          "is_supported": true
+        },
+        {
+          "atom": "GBPUSD experienced an increase.",
+          "is_supported": true
+        },
+        {
+          "atom": "GBPUSD opened at 1.2169.",
+          "is_supported": true
+        },
+        {
+          "atom": "GBPUSD closed at 1.2349.",
+          "is_supported": true
+        },
+        {
+          "atom": "The increase was a rise of 0.0180.",
+          "is_supported": true
+        },
+        {
+          "atom": "The increase was described as a more substantial increase.",
+          "is_supported": false
+        },
+        {
+          "atom": "The Dollar Index is identified by the ticker symbol **DXY00**.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index **decreased**.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index’s **opening price** was **104.803**.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index’s **closing price** was **103.631**.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index’s **price change** was **‑1.173**.",
+          "is_supported": false
+        },
+        {
+          "atom": "The Euro (EURUSD) increased.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) closed at 1.0543.",
+          "is_supported": true
+        },
+        {
+          "atom": "On June 15th, the Euro (EURUSD) closed at 1.0439.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of 1.0543 is higher than the closing price of 1.0439 on June 15th.",
+          "is_supported": false
+        },
+        {
+          "atom": "Gold is represented by the ticker XAUUSD.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) saw a significant increase.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) closed at 1856.69.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) was up from 1833.83 the previous day.",
+          "is_supported": true
+        },
+        {
+          "atom": "The previous day, Gold (XAUUSD) was at 1833.83.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for Gold was 7,196 on June 15th.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for Gold was 7,029 on June 16th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) closed at 132.14.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) decreased from 133.734.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume increased from 476,761.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume increased to 487,827.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:currency:2022-06-23",
+      "factscore": 0.9285714285714286,
+      "num_facts": 28,
+      "decisions": [
+        {
+          "atom": "The date is June 23 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Australian Dollar (AUDUSD) closed at 0.6884 on June 23 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior close of the Australian Dollar (AUDUSD) was 0.6925.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Australian Dollar (AUDUSD) decreased 0.41 % from its prior close of 0.6925 on June 23 2022.",
+          "is_supported": false
+        },
+        {
+          "atom": "The trading volume for the Australian Dollar (AUDUSD) increased to 251,781 on June 23 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume was 251,781.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) experienced a minimal change.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) closed at 1.2253.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) closed at 1.2254 on June 22.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of 1.2253 is compared to the June 22 closing price of 1.2254.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) had a volume increase to 351,209.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index is abbreviated as DXY00.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index closed at 104.431.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of 104.431 represents a 0.23 % increase from 104.197.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior level was 104.197.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index maintained a volume of 0.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) decreased to a closing price of 1.0515.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) decreased from 1.0565.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume rose to 338,302.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) decreased by 1.36 percent.",
+          "is_supported": false
+        },
+        {
+          "atom": "Gold (XAUUSD) closed at 1822.63.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Gold (XAUUSD) increased to 7,374.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen is represented by the currency pair code USDJPY.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen saw a more substantial decrease.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen closed at 134.931.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen’s closing price was down from 136.105.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price of the Japanese Yen decreased from 136.105 to 134.931.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for the Japanese Yen increased to 456,202.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:currency:2022-06-24",
+      "factscore": 1.0,
+      "num_facts": 36,
+      "decisions": [
+        {
+          "atom": "The date is June 24th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Australian Dollar (AUDUSD) increased on June 24th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The opening price of AUDUSD on June 24th was 0.6884.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of AUDUSD on June 24th was 0.6922.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price of AUDUSD increased from 0.6884 to 0.6922 on June 24th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for AUDUSD on June 24th was 215,640.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for AUDUSD on June 23rd was 251,781.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume on June 24th was lower than the volume on June 23rd.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) closed at 1.227.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) opened at 1.2254.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price of GBPUSD rose from its open of 1.2254 to its close of 1.227.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for GBPUSD decreased to 289,017.",
+          "is_supported": true
+        },
+        {
+          "atom": "The previous trading volume for GBPUSD was 351,209.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume decreased from 351,209 to 289,017.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index is identified as DXY00.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index experienced a decrease.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index opened at 104.403.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index closed at 104.185.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index had zero trading volume on the day it opened.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index had zero trading volume on the day it closed.",
+          "is_supported": true
+        },
+        {
+          "atom": "The opening price (104.403) was higher than the closing price (104.185).",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) showed marginal movement.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) opened at 1.0516.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) closed at 1.0518.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of 1.0518 versus the opening price of 1.0516 indicates marginal movement.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for the Euro (EURUSD) was 260,341.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) increased in price.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) had a closing price of 1822.63 on June 23rd.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) had a closing price of 1826.89 on June 24th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price change was an increase from 1822.63 on June 23rd to 1826.89 on June 24th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume increased slightly to 7522.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume of 7522 was recorded on June 24th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) is a currency.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) closed at 135.14.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) was up from 134.931.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for the Japanese Yen (USDJPY) decreased from 456,202 to 371,411.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:currency:2022-06-27",
+      "factscore": 0.9642857142857143,
+      "num_facts": 28,
+      "decisions": [
+        {
+          "atom": "The date is June 27, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Australian Dollar (AUDUSD) closed at 0.6916 on June 27, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The low price for AUDUSD on June 27, 2022 was 0.6907.",
+          "is_supported": true
+        },
+        {
+          "atom": "The high price for AUDUSD on June 27, 2022 was 0.6958.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for AUDUSD on June 27, 2022 was 227,857.",
+          "is_supported": true
+        },
+        {
+          "atom": "AUDUSD is the ticker symbol for the Australian Dollar exchange rate.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound is represented by the ticker symbol GBPUSD.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound exhibited a wider daily range.",
+          "is_supported": false
+        },
+        {
+          "atom": "The British Pound closed at 1.2265.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound traded between 1.2238 and 1.2332.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound had a trading volume of 290,390.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index is identified by the ticker symbol DXY00.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index decreased in price.",
+          "is_supported": true
+        },
+        {
+          "atom": "The opening price of the Dollar Index was 104.117.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of the Dollar Index was 103.939.",
+          "is_supported": true
+        },
+        {
+          "atom": "The decrease was from an opening of 104.117 to a closing of 103.939.",
+          "is_supported": true
+        },
+        {
+          "atom": "No trading volume was reported for the Dollar Index.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) closed at 1.058.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) moved between 1.0548 and 1.0615.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) recorded a volume of 253,139.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) decreased.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) closed at 1822.72.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) reached a high of 1839.58.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Gold (XAUUSD) was 6,743.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) closed at 135.42.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) had a high of 135.548.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) had a low of 134.521.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) had a volume of 353571.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:currency:2022-06-28",
+      "factscore": 0.9411764705882353,
+      "num_facts": 34,
+      "decisions": [
+        {
+          "atom": "On June 28 2022, the Australian Dollar (AUD USD) closed at 0.6902.",
+          "is_supported": true
+        },
+        {
+          "atom": "The June 28 2022 close of 0.6902 was 0.14 points lower than the previous day’s close.",
+          "is_supported": false
+        },
+        {
+          "atom": "On June 27 2022, the Australian Dollar (AUD USD) closed at 0.6916.",
+          "is_supported": true
+        },
+        {
+          "atom": "On June 28 2022, the trading volume was 234,333.",
+          "is_supported": true
+        },
+        {
+          "atom": "On June 27 2022, the trading volume was 227,857.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume increased from 227,857 to 234,333 between June 27 and June 28 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) experienced a decline.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) closed at 1.2184 on June 28.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of 1.2184 was down 0.0081 points from the previous level of 1.2265.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for the British Pound (GBPUSD) increased to 305,860.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) rose to a closing value of 104.506 on June 28th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing value of the Dollar Index was 104.506.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index increased by 0.567 points from its previous level of 103.939.",
+          "is_supported": true
+        },
+        {
+          "atom": "The previous value of the Dollar Index was 103.939.",
+          "is_supported": true
+        },
+        {
+          "atom": "The increase in the Dollar Index was 0.567 points.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume for the Dollar Index remained at 0.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume of the Dollar Index was 0.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) is a currency pair.",
+          "is_supported": true
+        },
+        {
+          "atom": "On June 28th, the Euro (EURUSD) decreased to 1.0517.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) previously traded at 1.058.",
+          "is_supported": true
+        },
+        {
+          "atom": "The change from 1.058 to 1.0517 is a decrease of 0.0063 points.",
+          "is_supported": true
+        },
+        {
+          "atom": "On June 28th, the trading volume for EURUSD increased to 274,851.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) is a financial instrument that tracks the price of gold in U.S. dollars.",
+          "is_supported": true
+        },
+        {
+          "atom": "On June 28th, Gold (XAUUSD) decreased to 1820.25.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price on June 28th was down 2.47 points from the previous level of 1822.72.",
+          "is_supported": true
+        },
+        {
+          "atom": "The previous price before the decrease was 1822.72.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price change of ‑2.47 points represents a decline from 1822.72 to 1820.25.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Gold (XAUUSD) increased to 7,283.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume prior to the increase was less than 7,283.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen is abbreviated as USDJPY.",
+          "is_supported": false
+        },
+        {
+          "atom": "On June 28th, the Japanese Yen increased to a closing price of 136.069.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of 136.069 was up 0.649 points from the prior price of 135.42.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior price of the Japanese Yen was 135.42.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume increased to 370,050.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:oil:2022-06-29",
+      "factscore": 0.96,
+      "num_facts": 25,
+      "decisions": [
+        {
+          "atom": "The date is June 29 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Brent Crude Oil is identified by the ticker symbol BZ:NMX.",
+          "is_supported": true
+        },
+        {
+          "atom": "On June 29 2022, Brent Crude Oil (BZ:NMX) closed at 116.26.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior day’s (June 28 2022) close for Brent Crude Oil (BZ:NMX) was 117.98.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price on June 29 2022 decreased by 1.72 from the prior day’s close.",
+          "is_supported": true
+        },
+        {
+          "atom": "The decrease amount is 1.72.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of 116.26 is lower than the prior day’s close of 117.98.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for Brent Crude Oil decreased.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for Brent Crude Oil decreased to 2,364.",
+          "is_supported": true
+        },
+        {
+          "atom": "Trading volume for Brent Crude Oil decreased from 4,668.",
+          "is_supported": true
+        },
+        {
+          "atom": "The previous trading volume for Brent Crude Oil was 4,668.",
+          "is_supported": true
+        },
+        {
+          "atom": "The new trading volume for Brent Crude Oil is 2,364.",
+          "is_supported": true
+        },
+        {
+          "atom": "Natural Gas (NG:NMX) closed at 6.498.",
+          "is_supported": true
+        },
+        {
+          "atom": "On June 28, Natural Gas (NG:NMX) closed at 6.551.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price on the current day (6.498) differs from the June 28 closing price (6.551).",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Natural Gas (NG:NMX) increased to 78,257.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Natural Gas (NG:NMX) was previously 2,342.",
+          "is_supported": false
+        },
+        {
+          "atom": "The volume increase was significant, rising from 2,342 to 78,257.",
+          "is_supported": true
+        },
+        {
+          "atom": "Natural Gas (NG:NMX) experienced an increase (in trading volume).",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI Crude Oil (ticker CL:NMX) closed at 109.78.",
+          "is_supported": true
+        },
+        {
+          "atom": "The close of 109.78 is down 1.98 from the June 28 close.",
+          "is_supported": true
+        },
+        {
+          "atom": "The June 28 close was 111.76.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume increased to 301,016.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume increased from 294,630.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior volume (on the previous day) was 294,630.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:currency:2022-06-30",
+      "factscore": 1.0,
+      "num_facts": 38,
+      "decisions": [
+        {
+          "atom": "The date is June 30, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Australian Dollar (AUDUSD) is a currency.",
+          "is_supported": true
+        },
+        {
+          "atom": "On June 30, 2022, the Australian Dollar (AUDUSD) opened at 0.6871.",
+          "is_supported": true
+        },
+        {
+          "atom": "On June 30, 2022, the Australian Dollar (AUDUSD) closed at 0.69.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior‑day close of the Australian Dollar (AUDUSD) was 0.6871.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of 0.69 is higher than the opening price of 0.6871.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) experienced a rise.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) closed at 1.2174.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) closed at 1.2117 on June 29th.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price on June 29th was 1.2117.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) traded on a volume of 336,414.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume was 336,414.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index is identified by the ticker symbol DXY00.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index decreased.",
+          "is_supported": true
+        },
+        {
+          "atom": "The decrease was from a close of 105.106 to a close of 104.685.",
+          "is_supported": true
+        },
+        {
+          "atom": "The close of 105.106 occurred on June 29.",
+          "is_supported": true
+        },
+        {
+          "atom": "The close of 104.685 occurred on the following day (the day after June 29).",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for the Dollar Index was 0 on June 29.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for the Dollar Index was 0 on the following day.",
+          "is_supported": true
+        },
+        {
+          "atom": "Volume remained at 0 for both days.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) increased to a closing price of 1.0483.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) increased from a price of 1.0439.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of the Euro (EURUSD) was 1.0483.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior price of the Euro (EURUSD) was 1.0439.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for the Euro (EURUSD) increased to 311,817.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume of trades for the Euro (EURUSD) was 311,817.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold is identified by the ticker symbol XAUUSD.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold’s price was 1817.82 before the change.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold’s price decreased to 1807.12.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price change represents a decrease of 10.70 (from 1817.82 to 1807.12).",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Gold decreased slightly.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume reached 7,321.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen is represented by the currency pair USDJPY.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen decreased from 136.572.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen decreased to 135.579.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen decreased from 136.572 to 135.579.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen traded on a volume of 402,373.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:currency:2022-07-11",
+      "factscore": 0.9230769230769231,
+      "num_facts": 26,
+      "decisions": [
+        {
+          "atom": "The date was July 11 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) demonstrated the most significant movement on that date.",
+          "is_supported": false
+        },
+        {
+          "atom": "The Dollar Index (DXY00) opened at 106.932.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) closed at 108.021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) increased from an opening of 106.932 to a closing price of 108.021.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for the Dollar Index (DXY00) was 0.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen is represented by the ticker USDJPY.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen experienced a substantial rise.",
+          "is_supported": false
+        },
+        {
+          "atom": "The Japanese Yen opened at 135.943.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen closed at 137.402.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen had a volume of 305,750.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Australian Dollar is represented by the currency pair code AUDUSD.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Australian Dollar (AUDUSD) decreased.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Australian Dollar (AUDUSD) decreased from 0.6854 to 0.6731.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound is represented by the currency pair code GBPUSD.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) fell.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) fell from 1.2011 to 1.1886.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) declined.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) opened at 1.0173.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) closed at 1.0035.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of the Euro (EURUSD) was lower than its opening price.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) experienced a modest decrease.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) opened at 1741.91.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) closed at 1733.83.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of Gold (XAUUSD) (1733.83) was lower than its opening price (1741.91).",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) had a trading volume of 6,899.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:investrade:gold:2022-07-12",
+      "factscore": 0.9,
+      "num_facts": 20,
+      "decisions": [
+        {
+          "atom": "On July 12 2022, gold closed at 1726.",
+          "is_supported": true
+        },
+        {
+          "atom": "On July 12 2022, gold’s closing price decreased by 7.83 from the previous day’s close.",
+          "is_supported": true
+        },
+        {
+          "atom": "The previous day’s (July 11 2022) gold close was 1733.83.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume on July 12 2022 was 7022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The high for gold on July 12 was 1738.16.",
+          "is_supported": true
+        },
+        {
+          "atom": "The low for gold on July 12 was 1723.86.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index increased.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index increased from 108.021 on July 11.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index increased to 108.072 on July 12.",
+          "is_supported": true
+        },
+        {
+          "atom": "On July 11, the Dollar Index was 108.021.",
+          "is_supported": true
+        },
+        {
+          "atom": "On July 12, the Dollar Index was 108.072.",
+          "is_supported": true
+        },
+        {
+          "atom": "The increase occurred between July 11 and July 12.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver’s closing price on July 11 was 19.108.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver’s closing price on July 12 was 18.926.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver’s price decreased from July 11 to July 12.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Silver on July 12 was 6,104.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver’s high on July 12 was 19.189.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver’s low on July 12 was 18.795.",
+          "is_supported": true
+        },
+        {
+          "atom": "The date referenced for these prices is July 12.",
+          "is_supported": false
+        },
+        {
+          "atom": "The subject of the measurements is the metal silver.",
+          "is_supported": false
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:oil:2022-07-12",
+      "factscore": 0.96,
+      "num_facts": 25,
+      "decisions": [
+        {
+          "atom": "The date is July 12, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Oil markets experienced significant movement.",
+          "is_supported": true
+        },
+        {
+          "atom": "Oil markets experienced significant movement on July 12, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Significant movement occurred in oil markets on July 12, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Brent Crude Oil (ticker BZ:NMX) closed at 99.49.",
+          "is_supported": true
+        },
+        {
+          "atom": "Brent Crude Oil’s closing price decreased by 7.61 from its prior close.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior close (on July 11 2022) was 107.10.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Brent Crude Oil increased to 22,379.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume increased from 17,016.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior trading volume (on July 11 2022) was 17,016.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume increase amount was 22,379 − 17.",
+          "is_supported": false
+        },
+        {
+          "atom": "WTI Crude Oil (CL:NMX) decreased by 8.25.",
+          "is_supported": true
+        },
+        {
+          "atom": "WTI Crude Oil (CL:NMX) closed at 95.84.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior‑day closing price of WTI Crude Oil (CL:NMX) was 104.09.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of 95.84 is lower than the prior‑day price of 104.09.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for WTI Crude Oil (CL:NMX) increased to 363,513.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior‑day trading volume for WTI Crude Oil (CL:NMX) was 298,389.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume increase was from 298,389 to 363,513.",
+          "is_supported": true
+        },
+        {
+          "atom": "Natural Gas (ticker NG:NMX) declined.",
+          "is_supported": true
+        },
+        {
+          "atom": "Natural Gas (NG:NMX) closed at 6.163 on July 12, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Natural Gas (NG:NMX) closed at 6.426 on July 11, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price on July 12, 2022 (6.163) was lower than the closing price on July 11, 2022 (6.426).",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Natural Gas (NG:NMX) on July 12, 2022 was 124 456.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Natural Gas (NG:NMX) on July 11, 2022 was 100 594.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume rose from 100 594 to 124 456.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:leaprate:currency:2022-07-13",
+      "factscore": 1.0,
+      "num_facts": 28,
+      "decisions": [
+        {
+          "atom": "The date is July 13 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Australian Dollar (AUDUSD) opened at 0.6753 on July 13 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Australian Dollar (AUDUSD) closed at 0.6757 on July 13 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of 0.6757 is higher than the opening price of 0.6753.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Australian Dollar (AUDUSD) increased from its opening price to its closing price on July 13 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The daily trading volume for the Australian Dollar (AUDUSD) on July 13 2022 was 295,964.",
+          "is_supported": true
+        },
+        {
+          "atom": "The daily volume of 295,964 pertains to the Australian Dollar (AUDUSD) on July 13 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) exhibited a similar trend.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) closed at 1.1888.",
+          "is_supported": true
+        },
+        {
+          "atom": "The British Pound (GBPUSD) opened at 1.1885.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for the British Pound (GBPUSD) was 385,037.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) decreased.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) had an opening price of 108.208.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) had a closing price of 107.957.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) traded to a high of 108.583.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) traded to a low of 107.477.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index (DXY00) had a trading volume of 0.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) increased to 1.0053.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) increased from 1.0032.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Euro (EURUSD) increased to 1.0053 from 1.0032.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume associated with the Euro (EURUSD) was 342,659.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) closed at 1735.4.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) opened at 1726.01.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) rose from its opening price.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold (XAUUSD) traded with a volume of 6892.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) closed at 137.428.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) increased from 136.859.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Japanese Yen (USDJPY) recorded a volume of 382,010.",
+          "is_supported": true
+        }
+      ]
+    },
+    {
+      "example_id": "validate:investrade:gold:2022-07-14",
+      "factscore": 0.9655172413793104,
+      "num_facts": 29,
+      "decisions": [
+        {
+          "atom": "The date was July 14, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "Gold futures (XAUUSD) closed at 1,709.99 on July 14, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The prior‑day close of gold futures (XAUUSD) was 1,735.4.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price on July 14, 2022 decreased relative to the prior‑day close.",
+          "is_supported": true
+        },
+        {
+          "atom": "The decline amount was 25.41 points.",
+          "is_supported": true
+        },
+        {
+          "atom": "The decline of 25.41 points represents the difference between the prior‑day close (1,735.4) and the July 14, 2022 close (1,709.99).",
+          "is_supported": true
+        },
+        {
+          "atom": "Intraday trading for gold ranged between a high of 1735.93 and a low of 1698.7.",
+          "is_supported": true
+        },
+        {
+          "atom": "The high price of gold during the intraday session was 1735.93.",
+          "is_supported": true
+        },
+        {
+          "atom": "The low price of gold during the intraday session was 1698.7.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for gold decreased slightly.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume decreased to 6,847.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume decreased from 6,892.",
+          "is_supported": true
+        },
+        {
+          "atom": "This intraday trading activity occurred on July 13, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "On July 13, 2022, the gold trading volume was 6,847.",
+          "is_supported": false
+        },
+        {
+          "atom": "Prior to the decrease (on the same day or previous session), the gold trading volume was 6,892.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index is abbreviated DXY00.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index increased from 107.957 on July 13 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index closed at 108.544 on July 14 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The Dollar Index traded between 108.196 and 109.294.",
+          "is_supported": true
+        },
+        {
+          "atom": "No volume was reported for the Dollar Index during that period.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) decreased.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) closed at 18.419 on July 14, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The closing price of Silver (XAGUSD) on July 14, 2022 was 18.419.",
+          "is_supported": true
+        },
+        {
+          "atom": "Silver (XAGUSD) was priced at 19.202 on July 13, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The price on July 14, 2022 was lower than the price on July 13, 2022.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Silver (XAGUSD) decreased from 6,117 to 6,003.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume for Silver (XAGUSD) on July 13, 2022 was 6,117.",
+          "is_supported": true
+        },
+        {
+          "atom": "The volume for Silver (XAGUSD) on July 14, 2022 was 6,003.",
+          "is_supported": true
+        },
+        {
+          "atom": "The trading volume for Silver (XAGUSD) fell between July 13, 2022 and July 14, 2022.",
+          "is_supported": true
+        }
+      ]
+    }
+  ]
+}

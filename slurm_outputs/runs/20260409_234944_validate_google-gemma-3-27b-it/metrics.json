@@ -1,0 +1,45 @@
+{
+  "style": {
+    "metric": "BLEU-4",
+    "score": 0.48455315362280466,
+    "num_predictions": 50,
+    "implementation_note": "Matches the paper's style category."
+  },
+  "factuality": {
+    "metric": "paper_numeric_next_token_accuracy",
+    "score": 0.7066929133858267,
+    "correct_numeric_mentions": 359,
+    "total_numeric_mentions": 508,
+    "skipped_predictions": 0,
+    "implementation_note": "Implements the paper's factuality procedure: use Stanza NER to identify numeric entities in the generated report, truncate before each numeric mention, and ask the evaluator model to predict the next numeric token from table context plus sentence prefix."
+  },
+  "insightfulness": {
+    "metric": "llm_judge_insightfulness",
+    "judge_model": "google/gemma-3-27b-it",
+    "average_impact": 4.32,
+    "average_significance": 4.28,
+    "num_predictions": 50,
+    "skipped_predictions": 0,
+    "implementation_note": "The paper uses human evaluation for insightfulness. This repository replaces that step with LLM-as-a-judge scoring."
+  },
+  "factscore": {
+    "metric": "FActScore",
+    "score": 0.5608488433669786,
+    "init_score": 0.5608488433669786,
+    "num_facts_per_response": 30.62,
+    "n_examples": 50,
+    "model": "openai/gpt-oss-120b",
+    "gamma": 10,
+    "retrieval_method": "none"
+  },
+  "factscore_with_context": {
+    "metric": "FActScore (with RAG context)",
+    "score": 0.9451168613589903,
+    "init_score": 0.9451168613589903,
+    "num_facts_per_response": 30.62,
+    "n_examples": 50,
+    "model": "openai/gpt-oss-120b",
+    "gamma": 10,
+    "retrieval_method": "none"
+  }
+}
